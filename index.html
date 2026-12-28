@@ -156,6 +156,7 @@ main:focus { outline: none; }
 .btn--ghost:hover { color: var(--gold-pale); border-color: var(--gold-soft); background: rgba(229, 199, 123, 0.06); transform: translateY(-1px); }
 .btn--small { padding: 11px 16px; font-size: 0.82rem; }
 .btn--full { width: 100%; }
+.btn:disabled { cursor: not-allowed; opacity: 0.58; filter: none; transform: none; box-shadow: none; }
 .link-btn {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 0;
   border: 0; background: none; color: var(--gold-soft); font-size: 0.84rem; font-weight: 500;
@@ -392,7 +393,10 @@ main:focus { outline: none; }
 .filter.is-active .filter__count { background: rgba(11, 11, 12, 0.16); }
 .browser__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 14px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .browser__meta > p { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.browser__legends { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+.legend--blocs { gap: 6px 8px; }
+.legend--blocs li { padding: 4px 9px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--gold-pale); }
 .legend li { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .dot--available { background: var(--jade); box-shadow: 0 0 0 3px rgba(155, 201, 165, 0.13); }
@@ -437,6 +441,8 @@ main:focus { outline: none; }
 .seat--pending::after { background: var(--gold-soft); }
 .seat--allotted { border-color: rgba(208, 160, 147, 0.42); background: #171514; color: #9A8B84; }
 .seat--allotted::after { background: var(--rose); }
+.seat:disabled, .seat-card:disabled { cursor: not-allowed; }
+.seat:disabled:hover { transform: translate(-50%, -50%); border-color: rgba(208, 160, 147, 0.42); border-style: solid; box-shadow: none; color: #9A8B84; }
 .seat:hover, .seat:focus-visible { z-index: 8; transform: translate(-50%, -50%) scale(1.08); border-color: var(--gold-soft); border-style: solid; box-shadow: 0 0 0 4px rgba(229, 199, 123, 0.12), 0 12px 26px rgba(0, 0, 0, 0.5); color: var(--cream); }
 .seat:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
 .seat.is-selected { z-index: 7; border-color: #F4E3B2; border-style: solid; background: linear-gradient(145deg, #F0D995 0%, #D4AF37 58%, #BC9528 100%); color: #0B0B0C; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18), 0 12px 28px rgba(0, 0, 0, 0.55); }
@@ -476,7 +482,8 @@ main:focus { outline: none; }
 }
 .seat-card__top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
 .seat-card__code { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 26px; padding: 0 7px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--gold-pale); }
-.seat-card__name { font-family: var(--serif); font-size: 0.93rem; font-weight: 500; line-height: 1.32; color: var(--cream); }
+.seat-card__name { font-family: var(--serif); font-size: 0.93rem; font-weight: 500; line-height: 1.32; color: var(--cream); overflow-wrap: anywhere; }
+.seat-card__bloc { font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.45; text-transform: uppercase; color: var(--gold-soft); }
 .seat-card__status { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .seat-card--available { border-color: rgba(155, 201, 165, 0.3); }
 .seat-card--available .seat-card__code { border-color: var(--jade-line); color: var(--jade); }
@@ -489,6 +496,7 @@ main:focus { outline: none; }
 .seat-card--allotted .seat-card__name { color: #B5AA9D; }
 .seat-card--allotted .seat-card__status { color: var(--rose); }
 .seat-card:hover { border-color: var(--gold-soft); transform: translateY(-2px); }
+.seat-card:disabled:hover { transform: none; border-color: rgba(208, 160, 147, 0.24); }
 .seat-card.is-selected { border-color: var(--gold-soft); background: linear-gradient(160deg, rgba(229, 199, 123, 0.16), rgba(229, 199, 123, 0.04)); box-shadow: 0 0 0 1px var(--gold-soft), 0 12px 26px rgba(0, 0, 0, 0.35); }
 .seat-card.is-selected .seat-card__name { color: var(--gold-pale); }
 
@@ -536,7 +544,9 @@ main:focus { outline: none; }
 .status-badge--available { color: var(--jade); border-color: rgba(155, 201, 165, 0.38); background: var(--jade-bg); }
 .status-badge--pending { color: var(--gold-soft); border-color: rgba(229, 199, 123, 0.4); background: rgba(229, 199, 123, 0.08); }
 .status-badge--allotted { color: var(--rose); border-color: rgba(208, 160, 147, 0.36); background: var(--rose-bg); }
+.status-badge--bloc { color: var(--gold-pale); border-color: var(--line-strong); background: rgba(229, 199, 123, 0.06); }
 .status-badge .dot { width: 6px; height: 6px; box-shadow: none; }
+.placard__badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
 .placard__name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.65rem, 2.7vw, 2.25rem); line-height: 1.12; letter-spacing: -0.005em; color: var(--cream); overflow-wrap: anywhere; }
 .placard__section { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
 .placard__agenda { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.6; color: #D6CFC2; }
@@ -857,6 +867,8 @@ main:focus { outline: none; }
   .seat-card { min-height: 106px; padding: 12px 12px 11px; }
   .seat-card__name { font-size: 0.9rem; }
   .placard__content { padding: 19px 17px; }
+  .placard__topline { flex-wrap: wrap; row-gap: 8px; }
+  .placard__badges { justify-content: flex-start; }
   .placard__name { font-size: clamp(1.55rem, 7vw, 2rem); }
   .placard__quote p { font-size: 0.95rem; }
   .award { grid-template-columns: 34px minmax(0, 1fr); padding: 20px 18px; }
@@ -1133,7 +1145,7 @@ main:focus { outline: none; }
             </div>
             <div class="committee-brief__meta">
               <div><span class="mono-label">Portfolios</span><span class="committee-brief__stat"><strong id="committeeTotal">30</strong> curated</span></div>
-              <div><span class="mono-label">In this preview</span><span class="committee-brief__stat"><strong id="committeeLoaded">12</strong> seats loaded</span></div>
+              <div><span class="mono-label">In this committee</span><span class="committee-brief__stat"><strong id="committeeLoaded">30</strong> seats loaded</span></div>
             </div>
           </div>
 
@@ -1151,19 +1163,22 @@ main:focus { outline: none; }
                 <button class="search__clear" id="searchClear" type="button" aria-label="Clear search" hidden>×</button>
               </div>
               <div class="filters" role="group" aria-label="Filter portfolios by status">
-                <button class="filter is-active" type="button" data-status="all" aria-pressed="true">All <span class="filter__count" data-count="all">12</span></button>
-                <button class="filter" type="button" data-status="available" aria-pressed="false">Available <span class="filter__count" data-count="available">5</span></button>
-                <button class="filter" type="button" data-status="pending" aria-pressed="false">Pending <span class="filter__count" data-count="pending">4</span></button>
-                <button class="filter" type="button" data-status="allotted" aria-pressed="false">Allotted <span class="filter__count" data-count="allotted">3</span></button>
+                <button class="filter is-active" type="button" data-status="all" aria-pressed="true">All <span class="filter__count" data-count="all">30</span></button>
+                <button class="filter" type="button" data-status="available" aria-pressed="false">Available <span class="filter__count" data-count="available">30</span></button>
+                <button class="filter" type="button" data-status="pending" aria-pressed="false">Pending <span class="filter__count" data-count="pending">0</span></button>
+                <button class="filter" type="button" data-status="allotted" aria-pressed="false">Allotted <span class="filter__count" data-count="allotted">0</span></button>
               </div>
             </div>
             <div class="browser__meta">
-              <p id="resultSummary" aria-live="polite">Showing 12 of 12 loaded portfolios</p>
-              <ul class="legend" aria-label="Seat status legend">
-                <li><span class="dot dot--available" aria-hidden="true"></span>Available</li>
-                <li><span class="dot dot--pending" aria-hidden="true"></span>Pending</li>
-                <li><span class="dot dot--allotted" aria-hidden="true"></span>Allotted</li>
-              </ul>
+              <p id="resultSummary" aria-live="polite">Showing 30 of 30 portfolios</p>
+              <div class="browser__legends">
+                <ul class="legend legend--blocs" id="blocLegend" aria-label="AIPPM blocs" hidden></ul>
+                <ul class="legend" aria-label="Seat status legend">
+                  <li><span class="dot dot--available" aria-hidden="true"></span>Available</li>
+                  <li><span class="dot dot--pending" aria-hidden="true"></span>Pending</li>
+                  <li><span class="dot dot--allotted" aria-hidden="true"></span>Allotted</li>
+                </ul>
+              </div>
             </div>
 
             <div class="stage">
@@ -1553,11 +1568,11 @@ main:focus { outline: none; }
         skip it. For dropdown questions, the option text must match exactly.
 
    2. PORTFOLIOS
-      • Each committee starts with 12 realistic sample portfolios.
-      • Add the remaining 18 per committee to reach the full 30 (90 total) by
-        pasting objects in the same shape into each `portfolios` array:
-            { id: "disec-13", code: "CA", name: "Canada", status: "available", hook: "One sentence…" }
+      • Each committee holds its full 30-seat matrix (90 seats total), loaded
+        from the official Intra MUN 2027 Portfolio Matrix.
+      • AIPPM seats also carry a `bloc` ("Government / NDA" or "Opposition & Others").
       • `status` must be one of: "available" | "pending" | "allotted".
+        "allotted" (Taken/Allotted in the matrix) renders disabled and cannot be requested.
       • `id` must be unique within the site (the drawer tracks the selection by it).
       • `code` is the short 2–4 character token shown inside the seat / placard.
       • `hook` should be ONE ready-to-speak sentence for that country or party.
@@ -1581,12 +1596,12 @@ const CONFIG = {
   },
 
   googleForm: {
-    // Paste the official Google Form URL here (replace the placeholder):
-    url: "https://docs.google.com/forms/d/e/REPLACE_WITH_YOUR_FORM_ID/viewform",
-    // Optional entry IDs from Google Forms → "Get pre-filled link":
+    // Official registration form (pre-filled on submit):
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScwRxmhH4Nia40KvbDlaK-44BZnKIBFolhP1qPXWAd-M-WqcQ/viewform?usp=pp_url",
+    // Entry IDs from Google Forms → "Get pre-filled link":
     prefill: {
-      committee: "", // e.g. "entry.1234567890"
-      portfolio: "", // e.g. "entry.0987654321"
+      committee: "entry.1582078584",
+      portfolio: "entry.40338408",
       // Optional — carry the visitor's details across too:
       name: "",
       email: "",
@@ -1607,7 +1622,7 @@ const CONFIG = {
     },
     allotted: {
       label: "Allotted",
-      note: "Currently allotted — send a request to join the waitlist if it opens up."
+      note: "Currently allotted — requests are closed for this seat."
     }
   },
 
@@ -1642,28 +1657,28 @@ const CONFIG = {
       agenda: "Regulating lethal autonomous weapons systems (LAWS) and military AI",
       brief: "Who answers when a machine decides to use force? This committee is drafting the first guardrails for military AI.",
       totalPortfolios: 30,
-      // 12 sample seats loaded. Paste the remaining 18 in the same shape to reach 30.
+      // Full 30-seat DISEC matrix · all statuses mirrored from the official sheet.
       portfolios: [
         {
           id: "disec-us",
           code: "US",
-          name: "United States of America",
+          name: "United States",
           status: "available",
           hook: "The United States will not sign a blank cheque on autonomy: we will support a binding, verifiable ban on fully autonomous strike systems, provided clear human command-and-control red lines are written into the text."
-        },
-        {
-          id: "disec-cn",
-          code: "CN",
-          name: "China",
-          status: "pending",
-          hook: "China believes the question is not whether to govern military AI, but who writes the rules — we support a UN-centred framework that keeps human control over force and closes the loopholes that let autonomy slip through."
         },
         {
           id: "disec-ru",
           code: "RU",
           name: "Russian Federation",
-          status: "allotted",
+          status: "available",
           hook: "The Russian Federation warns against a treaty that targets some militaries while leaving others free to innovate — we will back only clear, universal rules that keep human operators accountable for every use of force."
+        },
+        {
+          id: "disec-cn",
+          code: "CN",
+          name: "People's Republic of China",
+          status: "available",
+          hook: "China believes the question is not whether to govern military AI, but who writes the rules — we support a UN-centred framework that keeps human control over force and closes the loopholes that let autonomy slip through."
         },
         {
           id: "disec-uk",
@@ -1676,7 +1691,7 @@ const CONFIG = {
           id: "disec-fr",
           code: "FR",
           name: "France",
-          status: "pending",
+          status: "available",
           hook: "France believes Europe’s voice must be heard in the room where military AI is written, so we will push for a legally binding instrument with common definitions, meaningful human control, and clear accountability for lethal autonomous weapons."
         },
         {
@@ -1690,22 +1705,8 @@ const CONFIG = {
           id: "disec-pk",
           code: "PK",
           name: "Pakistan",
-          status: "allotted",
-          hook: "Pakistan will not accept a framework that freezes today’s technological hierarchy in place, and we will press for a non-discriminatory treaty that prevents an AI arms race and keeps meaningful human control over the use of force."
-        },
-        {
-          id: "disec-jp",
-          code: "JP",
-          name: "Japan",
           status: "available",
-          hook: "Japan will work for a treaty that turns human control from a slogan into a standard — clear definitions, strict testing, and an independent review mechanism for every autonomous weapons system."
-        },
-        {
-          id: "disec-br",
-          code: "BR",
-          name: "Brazil",
-          status: "pending",
-          hook: "Brazil will insist that the rules for military AI are written by the many, not the few, and we support a UN treaty with a strong human-control requirement and capacity-building for developing countries."
+          hook: "Pakistan will not accept a framework that freezes today’s technological hierarchy in place, and we will press for a non-discriminatory treaty that prevents an AI arms race and keeps meaningful human control over the use of force."
         },
         {
           id: "disec-de",
@@ -1715,18 +1716,158 @@ const CONFIG = {
           hook: "Germany will support a legally binding instrument that draws a clear line around fully autonomous weapons, because human beings must retain meaningful control and states must be able to verify that they do."
         },
         {
+          id: "disec-jp",
+          code: "JP",
+          name: "Japan",
+          status: "available",
+          hook: "Japan will work for a treaty that turns human control from a slogan into a standard — clear definitions, strict testing, and an independent review mechanism for every autonomous weapons system."
+        },
+        {
+          id: "disec-ca",
+          code: "CA",
+          name: "Canada",
+          status: "available",
+          hook: "Canada will back a treaty with teeth — clear definitions, meaningful human control, and a verification regime — while insisting that allies and rivals alike are bound by the same rules."
+        },
+        {
           id: "disec-il",
           code: "IL",
           name: "Israel",
-          status: "allotted",
+          status: "available",
           hook: "Israel will not apologise for defending its citizens, but we will engage seriously on a framework that distinguishes lawful precision from unlawful autonomy, with clear human accountability and room for legitimate self-defence."
         },
         {
-          id: "disec-ke",
-          code: "KE",
-          name: "Kenya",
-          status: "pending",
-          hook: "Kenya speaks for the continent that is too often a testing ground and never a rule-maker, and we demand a binding treaty on LAWS with a strong human-control standard and real capacity support for the Global South."
+          id: "disec-ir",
+          code: "IR",
+          name: "Iran",
+          status: "available",
+          hook: "Iran will resist any framework that lets powerful states write exceptions for themselves, and we will support a universal, verifiable ban on fully autonomous weapons under UN auspices."
+        },
+        {
+          id: "disec-sa",
+          code: "SA",
+          name: "Saudi Arabia",
+          status: "available",
+          hook: "Saudi Arabia will engage on rules that keep human control at the core of any weapons system, provided the process is inclusive, evidence-based, and does not single out regional states for special scrutiny."
+        },
+        {
+          id: "disec-tr",
+          code: "TR",
+          name: "Turkey",
+          status: "available",
+          hook: "Turkey will defend the right of every state to modern defence capabilities while supporting a legally binding framework that keeps meaningful human control and closes the loopholes around fully autonomous systems."
+        },
+        {
+          id: "disec-ua",
+          code: "UA",
+          name: "Ukraine",
+          status: "available",
+          hook: "Ukraine knows firsthand what happens when accountability collapses, so we will support clear rules that keep humans in command of force while leaving no ambiguity that aggression and unlawful autonomy carry consequences."
+        },
+        {
+          id: "disec-by",
+          code: "BY",
+          name: "Belarus",
+          status: "available",
+          hook: "Belarus will oppose any treaty shaped as a political instrument against sovereign states, and we will work for equal, verifiable obligations that apply to every military without exception."
+        },
+        {
+          id: "disec-pl",
+          code: "PL",
+          name: "Poland",
+          status: "available",
+          hook: "Poland will support a strong, verifiable instrument on LAWS that keeps human command over lethal force and refuses to let technological gaps become a licence for impunity."
+        },
+        {
+          id: "disec-kp",
+          code: "KP",
+          name: "DPRK (North Korea)",
+          status: "available",
+          hook: "The Democratic People’s Republic of Korea will reject any framework that is used as a pretext for military pressure or interference in the sovereign affairs of states."
+        },
+        {
+          id: "disec-kr",
+          code: "KR",
+          name: "Republic of Korea (South Korea)",
+          status: "available",
+          hook: "The Republic of Korea will back a practical, legally binding framework on military AI that keeps human control, prevents miscalculation, and avoids turning the floor into a platform for strategic rivalry."
+        },
+        {
+          id: "disec-tw",
+          code: "TW",
+          name: "Taiwan (Observer) / Indonesia",
+          status: "available",
+          hook: "This seat will bring the Indo-Pacific’s frontline experience to the committee and push for clear human-control standards, open technical dialogue, and a framework that leaves no region voiceless."
+        },
+        {
+          id: "disec-br",
+          code: "BR",
+          name: "Brazil",
+          status: "available",
+          hook: "Brazil will insist that the rules for military AI are written by the many, not the few, and we support a UN treaty with a strong human-control requirement and capacity-building for developing countries."
+        },
+        {
+          id: "disec-za",
+          code: "ZA",
+          name: "South Africa",
+          status: "available",
+          hook: "South Africa will speak for Africa’s demand that the rules on LAWS be written multilaterally and implemented fairly, with human control at the centre and real capacity support for developing states."
+        },
+        {
+          id: "disec-eg",
+          code: "EG",
+          name: "Egypt",
+          status: "available",
+          hook: "Egypt will press for a comprehensive, non-discriminatory treaty on LAWS that prevents an unchecked AI arms race and keeps human responsibility clear for every lethal decision."
+        },
+        {
+          id: "disec-ng",
+          code: "NG",
+          name: "Nigeria",
+          status: "available",
+          hook: "Nigeria will bring the Global South’s security concerns to the table and demand a binding instrument on military AI that keeps human control, protects civilians, and includes concrete capacity-building commitments."
+        },
+        {
+          id: "disec-au",
+          code: "AU",
+          name: "Australia",
+          status: "available",
+          hook: "Australia will work for a rigorous, verifiable agreement on LAWS — clear definitions, strong testing standards, and unambiguous human control — that can be implemented in practice, not just praised on paper."
+        },
+        {
+          id: "disec-se",
+          code: "SE",
+          name: "Sweden",
+          status: "available",
+          hook: "Sweden will champion a legally binding instrument with robust verification and a precautionary approach, because when it comes to lethal autonomy, states must prove safety before they deploy, not after."
+        },
+        {
+          id: "disec-ch",
+          code: "CH",
+          name: "Switzerland",
+          status: "available",
+          hook: "Switzerland will insist that international humanitarian law remain the foundation of any deal, and we will push for binding rules that keep deliberate human judgement in every use of lethal force."
+        },
+        {
+          id: "disec-sy",
+          code: "SY",
+          name: "Syria",
+          status: "available",
+          hook: "Syria will oppose any selective or politicised process and will support a treaty that applies equally to all states, respects sovereignty, and keeps human accountability above technological ambition."
+        },
+        {
+          id: "disec-ye",
+          code: "YE",
+          name: "Yemen",
+          status: "available",
+          hook: "Yemen knows the cost when weapons outrun accountability, and we will demand a binding treaty on LAWS that puts human control and civilian protection ahead of the interests of arms industries."
+        },
+        {
+          id: "disec-ve",
+          code: "VE",
+          name: "Venezuela",
+          status: "available",
+          hook: "Venezuela will reject any framework designed to entrench military dominance, and we will support a universal treaty that keeps meaningful human control over force and offers fair access to peaceful technology."
         }
       ]
     },
@@ -1737,21 +1878,14 @@ const CONFIG = {
       agenda: "Eradicating statelessness and ensuring legal identity in the digital age",
       brief: "Millions live without a legal identity. This committee is designing a digital-age path from statelessness to belonging.",
       totalPortfolios: 30,
-      // 12 sample seats loaded. Paste the remaining 18 in the same shape to reach 30.
+      // Full 30-seat UNHCR matrix · all statuses mirrored from the official sheet.
       portfolios: [
         {
-          id: "unhcr-ke",
-          code: "KE",
-          name: "Kenya",
+          id: "unhcr-us",
+          code: "US",
+          name: "United States",
           status: "available",
-          hook: "Kenya has kept its doors open for generations, but responsibility cannot rest on the countries nearest the crisis — we will demand predictable, fair global sharing and a digital legal identity for every displaced child."
-        },
-        {
-          id: "unhcr-bd",
-          code: "BD",
-          name: "Bangladesh",
-          status: "pending",
-          hook: "Bangladesh will not let the world forget that hosting the displaced is not the same as ending their statelessness, and we call for a time-bound pathway to legal identity and citizenship for every person in our camps."
+          hook: "The United States will support practical, technology-neutral solutions to statelessness, but any digital identity framework must protect privacy, prevent exclusion, and be built with the countries that host the most displaced people."
         },
         {
           id: "unhcr-de",
@@ -1763,9 +1897,16 @@ const CONFIG = {
         {
           id: "unhcr-tr",
           code: "TR",
-          name: "Türkiye",
-          status: "allotted",
+          name: "Turkey",
+          status: "available",
           hook: "Türkiye has carried the largest refugee burden for more than a decade and will not accept a text that ignores that reality, so we demand burden-sharing, documentation, and a credible pathway to legal identity for all."
+        },
+        {
+          id: "unhcr-ir",
+          code: "IR",
+          name: "Iran",
+          status: "available",
+          hook: "Iran has sheltered millions of displaced Afghans for decades, and we will demand that international responsibility be shared fairly while digital identity systems are made accessible to every displaced person."
         },
         {
           id: "unhcr-co",
@@ -1775,32 +1916,46 @@ const CONFIG = {
           hook: "Colombia knows that statelessness can be cured with political will, so we will share our own path to regularisation and call for regional, interoperable digital identity systems that leave no displaced person invisible."
         },
         {
-          id: "unhcr-ug",
-          code: "UG",
-          name: "Uganda",
-          status: "pending",
-          hook: "Uganda gives refugees land, work, and hope, and we will press this Council to match that model with portable digital identity, birth registration, and legal status that survives displacement."
-        },
-        {
-          id: "unhcr-us",
-          code: "US",
-          name: "United States of America",
-          status: "allotted",
-          hook: "The United States will support practical, technology-neutral solutions to statelessness, but any digital identity framework must protect privacy, prevent exclusion, and be built with the countries that host the most displaced people."
-        },
-        {
-          id: "unhcr-se",
-          code: "SE",
-          name: "Sweden",
+          id: "unhcr-pk",
+          code: "PK",
+          name: "Pakistan",
           status: "available",
-          hook: "Sweden will speak plainly: statelessness is a legal vacuum, not a fact of nature, and we support binding national action plans and digital identity systems designed with the displaced, not merely for them."
+          hook: "Pakistan will press for predictable international burden-sharing and papers that work across borders, because no state should be left to carry the cost of displacement alone and no child should be born stateless."
         },
         {
-          id: "unhcr-in",
-          code: "IN",
-          name: "India",
-          status: "pending",
-          hook: "India, with a billion-plus digital identity story to share and a long tradition of sheltering the displaced, will argue that legal identity must be portable, inclusive, and never a tool of exclusion."
+          id: "unhcr-pl",
+          code: "PL",
+          name: "Poland",
+          status: "available",
+          hook: "Poland has opened its borders and its homes to those fleeing war, and we will call for a rights-based digital identity system that gives every displaced person legal certainty from the day they arrive."
+        },
+        {
+          id: "unhcr-uk",
+          code: "UK",
+          name: "United Kingdom",
+          status: "available",
+          hook: "The United Kingdom will support practical, rights-based action on statelessness, provided digital identity schemes are interoperable, privacy-protecting, and backed by credible development financing."
+        },
+        {
+          id: "unhcr-fr",
+          code: "FR",
+          name: "France",
+          status: "available",
+          hook: "France will push for a binding global compact on legal identity that closes the gap between registration and protection, with special attention to displaced children and people excluded by missing paperwork."
+        },
+        {
+          id: "unhcr-ca",
+          code: "CA",
+          name: "Canada",
+          status: "available",
+          hook: "Canada will back an ambitious, rights-based outcome — universal birth registration, portable digital identity, and a global compact that makes statelessness rare, brief, and always solvable."
+        },
+        {
+          id: "unhcr-jo",
+          code: "JO",
+          name: "Jordan",
+          status: "available",
+          hook: "Jordan has shown what hospitality looks like under pressure, and we will insist that host countries receive predictable financing and that every displaced person carries a portable legal identity."
         },
         {
           id: "unhcr-lb",
@@ -1810,18 +1965,130 @@ const CONFIG = {
           hook: "Lebanon has hosted displaced families for far longer than its infrastructure can bear, and we demand that registration, birth certificates, and digital identity be treated as urgent humanitarian infrastructure, backed by real international financing."
         },
         {
-          id: "unhcr-za",
-          code: "ZA",
-          name: "South Africa",
-          status: "allotted",
-          hook: "South Africa will bring the Global South’s experience to this floor: legal identity must be accessible offline as well as online, and no child may be made stateless by paperwork, borders, or displacement."
+          id: "unhcr-bd",
+          code: "BD",
+          name: "Bangladesh",
+          status: "available",
+          hook: "Bangladesh will not let the world forget that hosting the displaced is not the same as ending their statelessness, and we call for a time-bound pathway to legal identity and citizenship for every person in our camps."
         },
         {
-          id: "unhcr-ca",
-          code: "CA",
-          name: "Canada",
-          status: "pending",
-          hook: "Canada will back an ambitious, rights-based outcome — universal birth registration, portable digital identity, and a global compact that makes statelessness rare, brief, and always solvable."
+          id: "unhcr-mm",
+          code: "MM",
+          name: "Myanmar",
+          status: "available",
+          hook: "Myanmar will oppose any external prescription that infringes sovereignty, while recognising that documentation and citizenship rules must not be used to erase whole communities from legal existence."
+        },
+        {
+          id: "unhcr-af",
+          code: "AF",
+          name: "Afghanistan",
+          status: "available",
+          hook: "Afghanistan will remind this Council that displacement begins with conflict and fails when identity systems exclude women, returnees, and families who have lost their documents."
+        },
+        {
+          id: "unhcr-sy",
+          code: "SY",
+          name: "Syria",
+          status: "available",
+          hook: "Syria will call for reconstruction of civil records and a practical pathway to replace lost documents, so that displaced families can return with rights, not with new forms of exclusion."
+        },
+        {
+          id: "unhcr-ua",
+          code: "UA",
+          name: "Ukraine",
+          status: "available",
+          hook: "Ukraine knows that war can erase paperwork overnight, and we will press for digital identity and civil registration that continue to function through displacement, occupation, and return."
+        },
+        {
+          id: "unhcr-ve",
+          code: "VE",
+          name: "Venezuela",
+          status: "available",
+          hook: "Venezuela will support regional cooperation on civil registration and urge the international community to address the root causes that force families to leave their homes without documents."
+        },
+        {
+          id: "unhcr-se",
+          code: "SE",
+          name: "Sweden",
+          status: "available",
+          hook: "Sweden will speak plainly: statelessness is a legal vacuum, not a fact of nature, and we support binding national action plans and digital identity systems designed with the displaced, not merely for them."
+        },
+        {
+          id: "unhcr-no",
+          code: "NO",
+          name: "Norway",
+          status: "available",
+          hook: "Norway will back robust financing and measurable national action plans, because statelessness is not inevitable and a well-funded, rights-based identity system can end it within a generation."
+        },
+        {
+          id: "unhcr-sd",
+          code: "SD",
+          name: "Sudan",
+          status: "available",
+          hook: "Sudan hosts some of the world’s largest displacement crises and will demand that burden-sharing and digital legal identity be treated as emergency infrastructure, not distant promises."
+        },
+        {
+          id: "unhcr-ss",
+          code: "SS",
+          name: "South Sudan",
+          status: "available",
+          hook: "South Sudan will call for birth registration and nationality procedures that reach people beyond the capital and camps, so that a child’s legal identity does not depend on distance or displacement."
+        },
+        {
+          id: "unhcr-cd",
+          code: "CD",
+          name: "Democratic Republic of the Congo",
+          status: "available",
+          hook: "The Democratic Republic of the Congo will highlight the link between conflict, displacement, and missing civil records, and we call for inclusive legal identity systems that protect the displaced and their hosts alike."
+        },
+        {
+          id: "unhcr-et",
+          code: "ET",
+          name: "Ethiopia",
+          status: "available",
+          hook: "Ethiopia has sheltered millions of displaced people and will press for predictable financing, regional cooperation, and digital identity that works for refugees and host communities alike."
+        },
+        {
+          id: "unhcr-ke",
+          code: "KE",
+          name: "Kenya",
+          status: "available",
+          hook: "Kenya has kept its doors open for generations, but responsibility cannot rest on the countries nearest the crisis — we will demand predictable, fair global sharing and a digital legal identity for every displaced child."
+        },
+        {
+          id: "unhcr-ug",
+          code: "UG",
+          name: "Uganda",
+          status: "available",
+          hook: "Uganda gives refugees land, work, and hope, and we will press this Council to match that model with portable digital identity, birth registration, and legal status that survives displacement."
+        },
+        {
+          id: "unhcr-gr",
+          code: "GR",
+          name: "Greece",
+          status: "available",
+          hook: "Greece will speak to the frontline reality of displacement and call for a common European and global system of registration, identification, and fair burden-sharing."
+        },
+        {
+          id: "unhcr-it",
+          code: "IT",
+          name: "Italy",
+          status: "available",
+          hook: "Italy will support a practical, humane approach to legal identity that protects privacy, fights trafficking, and ensures that the displaced are not left in legal limbo while states argue over jurisdiction."
+        },
+        {
+          id: "unhcr-au",
+          code: "AU",
+          name: "Australia",
+          status: "available",
+          hook: "Australia will back a rights-based digital identity framework with strong privacy safeguards and will push for fair data governance, equitable burden-sharing, and results that reach the displaced themselves."
+        },
+        {
+          id: "unhcr-in",
+          code: "IN",
+          name: "India",
+          status: "available",
+          hook: "India, with a billion-plus digital identity story to share and a long tradition of sheltering the displaced, will argue that legal identity must be portable, inclusive, and never a tool of exclusion."
         }
       ]
     },
@@ -1832,91 +2099,247 @@ const CONFIG = {
       agenda: "Reviewing the framework of the Delimitation Bill 2026, balancing proportional representation, federal equity, and expedited women's reservation.",
       brief: "Seats, federal fairness, and women’s representation — three fault lines, one Bill, and every party in the room.",
       totalPortfolios: 30,
-      // 12 sample seats loaded. Paste the remaining 18 in the same shape to reach 30.
+      // Full 30-seat AIPPM matrix · 18 Government / NDA · 12 Opposition & Others.
       portfolios: [
         {
-          id: "aippm-bjp",
+          id: "aippm-01-modi",
           code: "BJP",
-          name: "Bharatiya Janata Party",
+          name: "Narendra Modi (BJP) – Prime Minister · Lok Sabha, Varanasi",
+          bloc: "Government / NDA",
           status: "available",
           hook: "The BJP comes to this House with a clear mandate: implement the Delimitation Bill 2026 without further delay, finish the women’s reservation rollout, and let every citizen — North or South — see fair, transparent representation."
         },
         {
-          id: "aippm-inc",
+          id: "aippm-02-shah",
+          code: "BJP",
+          name: "Amit Shah (BJP) – Home Minister · Lok Sabha, Gandhinagar",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "The Home Minister will not allow the Opposition to stall the national interest — delimitation will be transparent, time-bound, and fair, and women’s reservation will be rolled out without further delay."
+        },
+        {
+          id: "aippm-03-rajnath",
+          code: "BJP",
+          name: "Rajnath Singh (BJP) – Defence Minister · Lok Sabha, Lucknow",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "This House should treat delimitation as a routine constitutional exercise, not a regional threat, and I will vote for a Bill that strengthens national representation while protecting every state’s legitimate share."
+        },
+        {
+          id: "aippm-04-nadda",
+          code: "BJP",
+          name: "J. P. Nadda (BJP) – Leader of the House, Rajya Sabha · Gujarat",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "The Leader of the House will steer the Bill through the Upper House in line with the Constituent Assembly’s vision of a united India, with every region getting the representation its people deserve."
+        },
+        {
+          id: "aippm-05-gadkari",
+          code: "BJP",
+          name: "Nitin Gadkari (BJP) – MP, Lok Sabha · Nagpur, Maharashtra",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Nitin Gadkari will vote for a balanced Bill that links representation with development: no state that gets its infrastructure and welfare right should be made to feel penalised for success."
+        },
+        {
+          id: "aippm-06-chouhan",
+          code: "BJP",
+          name: "Shivraj Singh Chouhan (BJP) – MP, Lok Sabha · Vidisha, Madhya Pradesh",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Shivraj Singh Chouhan speaks for Madhya Pradesh’s growing population and will insist that any review of seats be transparent, constitutional, and accompanied by a clear timetable for women’s reservation."
+        },
+        {
+          id: "aippm-07-goyal",
+          code: "BJP",
+          name: "Piyush Goyal (BJP) – MP, Lok Sabha · Mumbai North, Maharashtra",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Piyush Goyal will press for a modern, data-driven delimitation that reflects India’s demographic reality and assures industrial and urban constituencies like Mumbai North that their voice will not be diluted."
+        },
+        {
+          id: "aippm-08-rijiju",
+          code: "BJP",
+          name: "Kiren Rijiju (BJP) – Parliamentary Affairs Minister · Lok Sabha, Arunachal West",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Kiren Rijiju will shepherd the Bill through the House in line with the Constitution and the 84th Amendment, ensuring that the Northeast and the Hill States are heard before any vote."
+        },
+        {
+          id: "aippm-09-gopi",
+          code: "BJP",
+          name: "Suresh Gopi (BJP) – MP, Lok Sabha · Thrissur, Kerala",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Suresh Gopi will not let Delhi’s arithmetic silence Kerala — the Bill must be transparent, must not punish states that succeeded in population control, and must still deliver women’s reservation on time."
+        },
+        {
+          id: "aippm-10-ranaut",
+          code: "BJP",
+          name: "Kangana Ranaut (BJP) – MP, Lok Sabha · Mandi, Himachal Pradesh",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Kangana Ranaut will push for greater representation for Himachal’s women, who are already a majority of the state’s voters, and will demand that delimitation be debated with facts, not region against region."
+        },
+        {
+          id: "aippm-11-devasish",
+          code: "BJP",
+          name: "Devasish Sharma (BJP) – MP, Lok Sabha · Nagaon, Assam",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Devasish Sharma will ask every party to look beyond north versus south, because Assam and the Northeast deserve fair representation in any delimitation that rewrites India’s electoral map."
+        },
+        {
+          id: "aippm-12-tawde",
+          code: "BJP",
+          name: "Vinod Tawde (BJP) – MP, Rajya Sabha · Maharashtra",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Vinod Tawde will canvass support for delimitation as a constitutional duty, not a conspiracy, and will argue that Maharashtra’s strength in Parliament should grow alongside its people."
+        },
+        {
+          id: "aippm-13-nabin",
+          code: "BJP",
+          name: "Nitin Nabin (BJP) – MP, Rajya Sabha · Bihar",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Nitin Nabin speaks for Bihar’s aspirations and will reject any attempt to freeze a demographic map that leaves a young, growing state with a shrinking voice."
+        },
+        {
+          id: "aippm-14-naidu",
+          code: "TDP",
+          name: "Kinjarapu Ram Mohan Naidu (TDP) – MP, Lok Sabha · Srikakulam, Andhra Pradesh",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "The TDP wants a settlement it can defend back home in Andhra Pradesh, so we will support delimitation only if it is transparent, funds population-sensitive planning, and guarantees women’s reservation in this term."
+        },
+        {
+          id: "aippm-15-devarayalu",
+          code: "TDP",
+          name: "Lavu Sri Krishna Devarayalu (TDP) – MP, Lok Sabha · Narasaraopet, Andhra Pradesh",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "The TDP will stand with the Government on women’s reservation but will not sign a blank cheque on delimitation — southern states must be compensated for population control, not punished for it."
+        },
+        {
+          id: "aippm-16-nitish",
+          code: "JDU",
+          name: "Nitish Kumar (JD(U)) – MP, Rajya Sabha · Bihar",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Nitish Kumar will not trade Bihar’s future for an arithmetic fixed by the few, and we will demand a transparent review that guarantees women’s reservation and fair representation for every state."
+        },
+        {
+          id: "aippm-17-shinde",
+          code: "SHS",
+          name: "Dr. Shrikant Shinde (Shiv Sena) – MP, Lok Sabha · Kalyan, Maharashtra",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "Shiv Sena will support a time-bound delimitation that expands women’s representation and backs the Government, provided every state’s share is determined transparently and not through political arithmetic in the dark."
+        },
+        {
+          id: "aippm-18-paswan",
+          code: "LJP",
+          name: "Chirag Paswan (LJP (RV)) – MP, Lok Sabha · Hajipur, Bihar",
+          bloc: "Government / NDA",
+          status: "available",
+          hook: "The LJP will vote for women’s reservation and a fair delimitation that recognises the changing population of states like Bihar, and we will oppose any attempt to dilute the Bill through endless delay."
+        },
+        {
+          id: "aippm-19-rahul",
           code: "INC",
-          name: "Indian National Congress",
-          status: "pending",
+          name: "Rahul Gandhi (INC) – Leader of the Opposition · Lok Sabha, Rae Bareli",
+          bloc: "Opposition & Others",
+          status: "available",
           hook: "The Congress will not trade federal equity for arithmetic convenience, and we demand a caste census, a transparent delimitation process, and a firm timeline for women’s reservation that does not penalise southern states."
         },
         {
-          id: "aippm-dmk",
-          code: "DMK",
-          name: "Dravida Munnetra Kazhagam",
-          status: "allotted",
-          hook: "The DMK’s red line is non-negotiable: no delimitation that shrinks Tamil Nadu’s voice — we will defend the federal principle of ‘one person, one vote’ and insist that any review of seat allocation protects states that got population control right."
-        },
-        {
-          id: "aippm-tmc",
-          code: "TMC",
-          name: "All India Trinamool Congress",
+          id: "aippm-20-kharge",
+          code: "INC",
+          name: "Mallikarjun Kharge (INC) – Leader of the Opposition, Rajya Sabha · Karnataka",
+          bloc: "Opposition & Others",
           status: "available",
-          hook: "For the Trinamool Congress, women’s reservation without sub-quotas for OBCs and minorities is an incomplete promise, and we will press for inclusive representation even as we resist any backdoor redrawing of India’s federal compact."
+          hook: "The Congress will defend the South’s voice in this House, and we will not permit a delimitation that rewrites the federal compact without a census, consensus, and a guarantee of women’s reservation."
         },
         {
-          id: "aippm-sp",
+          id: "aippm-21-priyanka",
+          code: "INC",
+          name: "Priyanka Gandhi Vadra (INC) – MP, Lok Sabha · Wayanad, Kerala",
+          bloc: "Opposition & Others",
+          status: "available",
+          hook: "Priyanka Gandhi Vadra will carry Kerala’s concern to the national stage and insist that delimitation cannot be used to shrink the representation of states that got population control right."
+        },
+        {
+          id: "aippm-22-tharoor",
+          code: "INC",
+          name: "Shashi Tharoor (INC) – MP, Lok Sabha · Thiruvananthapuram, Kerala",
+          bloc: "Opposition & Others",
+          status: "available",
+          hook: "Shashi Tharoor will bring the constitutional history and the fine print to this debate: any delimitation without a fresh census and a clear timeline for women’s reservation is not reform, it is manipulation."
+        },
+        {
+          id: "aippm-23-boudh",
+          code: "INC",
+          name: "Karamvir Singh Boudh (INC) – MP, Rajya Sabha · Haryana",
+          bloc: "Opposition & Others",
+          status: "available",
+          hook: "Karamvir Singh Boudh will demand that Haryana’s claim to fair representation be heard alongside the South’s, and that delimitation be conducted by an independent, transparent process that carries every state with it."
+        },
+        {
+          id: "aippm-24-akhilesh",
           code: "SP",
-          name: "Samajwadi Party",
-          status: "pending",
+          name: "Akhilesh Yadav (SP) – MP, Lok Sabha · Kannauj, Uttar Pradesh",
+          bloc: "Opposition & Others",
+          status: "available",
           hook: "The Samajwadi Party will support a delimitation that counts every community, not just every headcount, and we will not accept women’s reservation until it carries a clear sub-quota for OBCs, Dalits, and minorities."
         },
         {
-          id: "aippm-aap",
-          code: "AAP",
-          name: "Aam Aadmi Party",
+          id: "aippm-25-dimple",
+          code: "SP",
+          name: "Dimple Yadav (SP) – MP, Lok Sabha · Mainpuri, Uttar Pradesh",
+          bloc: "Opposition & Others",
           status: "available",
-          hook: "The Aam Aadmi Party stands for a time-bound delimitation and immediate implementation of women’s reservation, with full transparency, no partisan carve-outs, and a fair deal for every state."
+          hook: "Dimple Yadav will remind this House that women’s reservation without a sub-quota for OBC and Muslim women is only half a promise, and she will not support a Bill that leaves them behind."
         },
         {
-          id: "aippm-cpm",
-          code: "CPM",
-          name: "Communist Party of India (Marxist)",
-          status: "allotted",
-          hook: "The Left will resist any attempt to turn delimitation into a weapon against federalism, and we demand a transparent, data-driven process alongside the immediate operationalisation of women’s reservation with sub-quotas for OBCs and minorities."
+          id: "aippm-26-abhishek",
+          code: "AITC",
+          name: "Abhishek Banerjee (AITC) – MP, Lok Sabha · Diamond Harbour, West Bengal",
+          bloc: "Opposition & Others",
+          status: "available",
+          hook: "The Trinamool Congress will not let Delhi decide Bengal’s share behind closed doors, and we will press for women’s reservation with sub-quotas, an independent delimitation commission, and full transparency."
         },
         {
-          id: "aippm-ncp",
+          id: "aippm-27-supriyo",
+          code: "AITC",
+          name: "Babul Supriyo (AITC) – MP, Rajya Sabha · West Bengal",
+          bloc: "Opposition & Others",
+          status: "available",
+          hook: "Babul Supriyo will challenge every party in this House to state its position on sub-quotas for OBC women and on protecting Bengal’s fair share, and we will vote against any Bill that fails both tests."
+        },
+        {
+          id: "aippm-28-kanimozhi",
+          code: "DMK",
+          name: "Kanimozhi Karunanidhi (DMK) – MP, Lok Sabha · Thoothukkudi, Tamil Nadu",
+          bloc: "Opposition & Others",
+          status: "available",
+          hook: "The DMK’s red line is non-negotiable: no delimitation that shrinks Tamil Nadu’s voice — we will defend the federal principle of ‘one person, one vote’ and insist that any review of seat allocation protects states that got population control right."
+        },
+        {
+          id: "aippm-29-sule",
           code: "NCP",
-          name: "Nationalist Congress Party",
+          name: "Supriya Sule (NCP (SP)) – MP, Lok Sabha · Baramati, Maharashtra",
+          bloc: "Opposition & Others",
           status: "available",
           hook: "The NCP will negotiate for a balanced Bill that respects both federal equity and women’s political rights, because no state should lose its voice and no woman should wait another decade for a seat in this House."
         },
         {
-          id: "aippm-bjd",
-          code: "BJD",
-          name: "Biju Janata Dal",
-          status: "pending",
-          hook: "The Biju Janata Dal will ask one question of every party in this House: will this Bill protect Odisha’s rightful share of seats and finally make women’s reservation a reality?"
-        },
-        {
-          id: "aippm-tdp",
-          code: "TDP",
-          name: "Telugu Desam Party",
-          status: "allotted",
-          hook: "The Telugu Desam Party will support women’s reservation and a fair delimitation, provided the exercise is transparent, evidence-based, and does not punish states like Andhra Pradesh that have already shown what inclusive growth looks like."
-        },
-        {
-          id: "aippm-ysr",
-          code: "YSR",
-          name: "YSR Congress Party",
+          id: "aippm-30-sanjay",
+          code: "AAP",
+          name: "Sanjay Singh (AAP) – MP, Rajya Sabha",
+          bloc: "Opposition & Others",
           status: "available",
-          hook: "The YSR Congress Party will back any delimitation that is transparent, time-bound, and fair to the people of Andhra Pradesh, and we will demand that women’s reservation be implemented in this very term, without dilution."
-        },
-        {
-          id: "aippm-aim",
-          code: "AIM",
-          name: "All India Majlis-e-Ittehadul Muslimeen",
-          status: "pending",
-          hook: "The AIMIM will remind this House that delimitation is not just a question of seats but of who gets heard, and we will demand a transparent, equitable process with fair sub-quotas for Muslim women and other marginalised communities in women’s reservation."
+          hook: "The Aam Aadmi Party stands for a time-bound delimitation and immediate implementation of women’s reservation, with full transparency, no partisan carve-outs, and a fair deal for every state."
         }
       ]
     }
@@ -1974,6 +2397,10 @@ const CONFIG = {
 
   function statusMeta(status) {
     return CONFIG.statusMeta[status] || { label: status, note: "" };
+  }
+
+  function isDisabledPortfolio(portfolio) {
+    return Boolean(portfolio) && portfolio.status === "allotted";
   }
 
   function committeeLabel(committee) {
@@ -2089,6 +2516,20 @@ const CONFIG = {
   const tabs = $$(".tab");
   const committeePanel = $("#committeePanel");
 
+  function updateBlocLegend(committee) {
+    const legend = $("#blocLegend");
+    if (!legend) return;
+    const blocs = [];
+    committee.portfolios.forEach((portfolio) => {
+      if (!portfolio.bloc) return;
+      const existing = blocs.find((entry) => entry.name === portfolio.bloc);
+      if (existing) existing.count += 1;
+      else blocs.push({ name: portfolio.bloc, count: 1 });
+    });
+    legend.innerHTML = blocs.map((bloc) => `<li>${escapeHtml(bloc.name)} <span class="filter__count">${bloc.count}</span></li>`).join("");
+    legend.hidden = blocs.length === 0;
+  }
+
   function selectCommittee(key, options = {}) {
     const committee = getCommittee(key);
     if (!committee) return;
@@ -2113,6 +2554,7 @@ const CONFIG = {
     $("#committeeBrief").textContent = committee.brief || "";
     $("#committeeTotal").textContent = String(committee.totalPortfolios || committee.portfolios.length);
     $("#committeeLoaded").textContent = String(committee.portfolios.length);
+    updateBlocLegend(committee);
 
     const search = $("#seatSearch");
     search.value = "";
@@ -2274,7 +2716,7 @@ const CONFIG = {
       const matchesStatus = state.status === "all" || portfolio.status === state.status;
       if (!matchesStatus) return false;
       if (!query) return true;
-      const haystack = normalize(`${portfolio.name} ${portfolio.code}`);
+      const haystack = normalize(`${portfolio.name} ${portfolio.code} ${portfolio.bloc || ""}`);
       return haystack.includes(query);
     });
   }
@@ -2284,7 +2726,7 @@ const CONFIG = {
     committee.portfolios.forEach((portfolio) => {
       if (Object.prototype.hasOwnProperty.call(counts, portfolio.status)) counts[portfolio.status] += 1;
     });
-    $$(".filter__count").forEach((node) => {
+    $$(".filter .filter__count").forEach((node) => {
       node.textContent = String(counts[node.dataset.count] ?? 0);
     });
   }
@@ -2359,15 +2801,18 @@ const CONFIG = {
     layout.forEach(({ portfolio, ring, theta }) => {
       const meta = statusMeta(portfolio.status);
       const selected = portfolio.id === state.selectedId;
+      const disabled = isDisabledPortfolio(portfolio);
+      const blocLabel = portfolio.bloc ? `, ${portfolio.bloc}` : "";
       const button = document.createElement("button");
       button.type = "button";
       button.className = `seat seat--${portfolio.status}${selected ? " is-selected" : ""}`;
       button.dataset.portfolioId = portfolio.id;
       button.dataset.ring = ring;
       button.dataset.theta = String(theta);
+      button.disabled = disabled;
       button.setAttribute("aria-pressed", String(selected));
-      button.setAttribute("aria-label", `${portfolio.name} — ${meta.label}. Select portfolio.`);
-      button.innerHTML = `<span class="seat__code" aria-hidden="true">${escapeHtml(portfolio.code)}</span><span class="seat__tip" aria-hidden="true" data-pos="center">${escapeHtml(portfolio.name)}<small>${escapeHtml(meta.label)}</small></span>`;
+      button.setAttribute("aria-label", `${portfolio.name} — ${meta.label}${blocLabel}. ${disabled ? "Unavailable." : "Select portfolio."}`);
+      button.innerHTML = `<span class="seat__code" aria-hidden="true">${escapeHtml(portfolio.code)}</span><span class="seat__tip" aria-hidden="true" data-pos="center">${escapeHtml(portfolio.name)}<small>${escapeHtml(meta.label)}${portfolio.bloc ? ` · ${escapeHtml(portfolio.bloc)}` : ""}</small></span>`;
       hemiFragment.appendChild(button);
     });
     hemicycle.appendChild(hemiFragment);
@@ -2375,10 +2820,12 @@ const CONFIG = {
     seatGrid.innerHTML = visible.map((portfolio) => {
       const meta = statusMeta(portfolio.status);
       const selected = portfolio.id === state.selectedId;
+      const disabled = isDisabledPortfolio(portfolio);
       return `
-        <button class="seat-card seat-card--${portfolio.status}${selected ? " is-selected" : ""}" type="button" data-portfolio-id="${escapeHtml(portfolio.id)}" aria-pressed="${selected}">
+        <button class="seat-card seat-card--${portfolio.status}${selected ? " is-selected" : ""}" type="button" data-portfolio-id="${escapeHtml(portfolio.id)}" aria-pressed="${selected}"${disabled ? " disabled" : ""}>
           <span class="seat-card__top"><span class="seat-card__code" aria-hidden="true">${escapeHtml(portfolio.code)}</span><span class="dot dot--${portfolio.status}" aria-hidden="true"></span></span>
           <span class="seat-card__name">${escapeHtml(portfolio.name)}</span>
+          ${portfolio.bloc ? `<span class="seat-card__bloc">${escapeHtml(portfolio.bloc)}</span>` : ""}
           <span class="seat-card__status">${escapeHtml(meta.label)}</span>
         </button>`;
     }).join("");
@@ -2395,8 +2842,8 @@ const CONFIG = {
     updateFilterCounts(committee);
     searchClear.hidden = state.query === "";
     resultSummary.textContent = filtered
-      ? `${visible.length} of ${committee.portfolios.length} loaded portfolios match`
-      : `Showing ${visible.length} of ${committee.portfolios.length} loaded portfolios`;
+      ? `${visible.length} of ${committee.portfolios.length} portfolios match`
+      : `Showing ${visible.length} of ${committee.portfolios.length} portfolios`;
 
     renderSeats(committee, visible);
   }
@@ -2451,6 +2898,10 @@ const CONFIG = {
     const committee = getCommittee();
     const portfolio = getPortfolio(committee, id);
     if (!portfolio) return;
+    if (isDisabledPortfolio(portfolio)) {
+      showToast("This portfolio is already allotted.");
+      return;
+    }
     state.selectedId = id;
 
     $$(".seat, .seat-card").forEach((button) => {
@@ -2460,7 +2911,7 @@ const CONFIG = {
     });
 
     renderPlacard({ animate: true });
-    announce(`Placard updated: ${portfolio.name}, ${statusMeta(portfolio.status).label}, ${committee.code}.`);
+    announce(`Placard updated: ${portfolio.name}, ${portfolio.bloc ? `${portfolio.bloc}, ` : ""}${statusMeta(portfolio.status).label}, ${committee.code}.`);
 
     if (options.scroll && compactLayout.matches) {
       window.requestAnimationFrame(() => {
@@ -2481,9 +2932,13 @@ const CONFIG = {
     }
 
     const meta = statusMeta(portfolio.status);
+    const disabled = isDisabledPortfolio(portfolio);
     const index = committee.portfolios.indexOf(portfolio);
     const seatNumber = pad2(index + 1);
     const total = committee.totalPortfolios || committee.portfolios.length;
+    const blocBadge = portfolio.bloc
+      ? `<span class="status-badge status-badge--bloc">${escapeHtml(portfolio.bloc)}</span>`
+      : "";
 
     placardContent.innerHTML = `
       <div class="placard__eyebrow">
@@ -2495,7 +2950,10 @@ const CONFIG = {
           <span class="placard__committee-code">${escapeHtml(committee.code)}</span>
           <span class="placard__committee-name">${escapeHtml(committee.name)}</span>
         </div>
-        <span class="status-badge status-badge--${portfolio.status}"><span class="dot dot--${portfolio.status}" aria-hidden="true"></span>${escapeHtml(meta.label)}</span>
+        <div class="placard__badges">
+          ${blocBadge}
+          <span class="status-badge status-badge--${portfolio.status}"><span class="dot dot--${portfolio.status}" aria-hidden="true"></span>${escapeHtml(meta.label)}</span>
+        </div>
       </div>
       <h3 class="placard__name">${escapeHtml(portfolio.name)}</h3>
       <div class="placard__section">
@@ -2517,11 +2975,11 @@ const CONFIG = {
       </div>
       <div class="placard__foot">
         <p class="placard__statusnote">${escapeHtml(meta.note)}</p>
-        <button class="btn btn--gold btn--full placard__request" type="button" data-open-drawer>
-          Request This Portfolio
+        <button class="btn btn--gold btn--full placard__request" type="button" data-open-drawer${disabled ? " disabled" : ""}>
+          ${disabled ? "Allotted · Requests Closed" : "Request This Portfolio"}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
         </button>
-        <p class="placard__fine">Takes 30 seconds · we reply within 24 hours.</p>
+        <p class="placard__fine">${disabled ? "This seat is already allotted." : "Takes 30 seconds · we reply within 24 hours."}</p>
       </div>`;
 
     if (options.animate && !reduceMotion.matches) {
@@ -2622,13 +3080,16 @@ const CONFIG = {
   }
 
   function buildFormUrl(context) {
-    let url = String(CONFIG.googleForm.url || "").trim();
+    const raw = String(CONFIG.googleForm.url || "").trim();
+    if (!raw) return raw;
+    const target = new URL(raw, window.location.href);
     const prefill = CONFIG.googleForm.prefill || {};
-    const params = [];
+    let added = 0;
     const addParam = (entryKey, value) => {
       const key = String(entryKey || "").trim();
       if (!key || value === "" || value == null) return;
-      params.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`);
+      target.searchParams.set(key, value);
+      added += 1;
     };
     addParam(prefill.committee, committeeLabel(context.committee));
     addParam(prefill.portfolio, context.portfolio.name);
@@ -2637,10 +3098,8 @@ const CONFIG = {
     addParam(prefill.phone, drawerPhone.value.trim());
     addParam(prefill.experience, drawerExperience.value);
     addParam(prefill.notes, drawerNotes.value.trim());
-    if (params.length) {
-      url += (url.includes("?") ? "&" : "?") + "usp=pp_url&" + params.join("&");
-    }
-    return url;
+    if (added && !target.searchParams.has("usp")) target.searchParams.set("usp", "pp_url");
+    return target.toString();
   }
 
   function openDrawer(options = {}) {
@@ -2648,6 +3107,10 @@ const CONFIG = {
     const portfolio = getPortfolio(committee, options.portfolioId || state.selectedId)
       || (committee ? committee.portfolios.find((p) => p.status === "available") || committee.portfolios[0] : null);
     if (!committee || !portfolio) return;
+    if (isDisabledPortfolio(portfolio)) {
+      showToast("This portfolio is already allotted.");
+      return;
+    }
 
     if (state.drawerOpen) return;
     if (mobileNav && !mobileNav.hidden) setMobileNav(false);
@@ -2662,7 +3125,7 @@ const CONFIG = {
     const total = committee.totalPortfolios || committee.portfolios.length;
 
     $("#drawerSeatCode").textContent = portfolio.code;
-    $("#drawerTicketCommittee").textContent = `${committee.code} · ${committee.name}`;
+    $("#drawerTicketCommittee").textContent = `${committee.code} · ${committee.name}${portfolio.bloc ? ` · ${portfolio.bloc}` : ""}`;
     $("#drawerTicketName").textContent = portfolio.name;
     const badge = $("#drawerStatusBadge");
     badge.className = `status-badge status-badge--${portfolio.status}`;
@@ -2762,12 +3225,15 @@ const CONFIG = {
       `Portfolio request — ${CONFIG.event.name}`,
       "",
       `Committee: ${committee.code} — ${committee.name}`,
-      `Portfolio: ${portfolio.name} (Seat ${seatNumber} of ${total})`,
+      `Portfolio: ${portfolio.name} (Seat ${seatNumber} of ${total})`
+    ];
+    if (portfolio.bloc) lines.push(`Bloc: ${portfolio.bloc}`);
+    lines.push(
       `Current status: ${meta.label}`,
       "",
       `Name: ${drawerName.value.trim()}`,
       `Email: ${drawerEmail.value.trim()}`
-    ];
+    );
     const phone = drawerPhone.value.trim();
     if (phone) lines.push(`Phone: ${phone}`);
     lines.push(`MUN experience: ${drawerExperience.value}`);
