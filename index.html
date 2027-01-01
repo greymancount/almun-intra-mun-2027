@@ -471,6 +471,9 @@ main:focus { outline: none; }
 .prep-list li:last-child { padding-bottom: 2px; }
 .prep-list li span { flex: none; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.08em; color: var(--gold-soft); }
 .prep-list li p { margin: 0; }
+.handbook-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 3px; background: rgba(11, 11, 12, 0.28); }
+.handbook-cta .mono-label { margin-right: auto; color: var(--gold-soft); }
+.handbook-cta .btn { padding: 9px 12px; font-size: 0.78rem; white-space: normal; text-align: left; }
 
 /* Mobile / tablet seat grid (hidden on wide screens where hemicycle shows) */
 .seat-grid { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -960,6 +963,7 @@ main:focus { outline: none; }
         <a href="#awards">Awards</a>
         <a href="#note">Builder’s Note</a>
         <a href="#contact">Secretariat</a>
+        <a href="./delegate-handbook.pdf" target="_blank" rel="noopener">Handbook</a>
       </nav>
       <div class="header__actions">
         <button class="btn btn--small btn--gold header__cta" type="button" data-open-drawer>Request a seat</button>
@@ -976,6 +980,7 @@ main:focus { outline: none; }
         <a href="#awards">Awards &amp; Prize Pool <span>03</span></a>
         <a href="#note">Builder’s Note <span>04</span></a>
         <a href="#contact">Secretariat &amp; Contact <span>05</span></a>
+        <a href="./delegate-handbook.pdf" target="_blank" rel="noopener">Delegate Handbook <span>PDF</span></a>
       </div>
     </nav>
   </header>
@@ -1195,6 +1200,14 @@ main:focus { outline: none; }
                     <li><span>02</span><p>Copy the hook — it’s yours before you register.</p></li>
                     <li><span>03</span><p>Request the portfolio. We reply within 24 hours.</p></li>
                   </ol>
+                </div>
+                <div class="handbook-cta">
+                  <span class="mono-label">Delegate Handbook</span>
+                  <a class="link-btn" href="./delegate-handbook.pdf" target="_blank" rel="noopener">View PDF</a>
+                  <a class="btn btn--ghost btn--small" href="./delegate-handbook.pdf" download>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                    Download Delegate Handbook (PDF)
+                  </a>
                 </div>
               </div>
               <div class="stage__placard">
