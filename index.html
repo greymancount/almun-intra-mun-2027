@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ALMUN Intra MUN 2027 — 9–10 February 2027 · Shoranur</title>
-  <meta name="description" content="ALMUN Intra MUN 2027: three committees, 90 curated portfolios, and a ₹1,500 cash prize pool. Explore agendas, seats, and opening hooks before you register. Hosted by ALMUNsoc, Al-Ameen Law College, Kulappully, Shoranur, with Avenza Students Forum 2026–27.">
+  <meta name="description" content="ALMUN Intra MUN 2027: four committees, 90 curated portfolios across DISEC, UNHCR and AIPPM, and a ₹3,000 cash prize pool. Explore agendas, seats, and opening hooks before you register. Hosted by ALMUNsoc, Al-Ameen Law College, Kulappully, Shoranur, with Avenza Students Forum 2026–27.">
   <meta name="theme-color" content="#0B0B0C">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="ALMUN Intra MUN 2027 — The floor is yours.">
-  <meta property="og:description" content="9–10 February 2027 · Three committees · 90 curated portfolios · ₹1,500 cash prize pool. Explore the floor before you register.">
+  <meta property="og:description" content="9–10 February 2027 · Four committees · 90 curated portfolios · ₹3,000 cash prize pool. Explore the floor before you register.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='3' fill='%230B0B0C'/%3E%3Cpath d='M20 7L31 33h-5l-6-14.8L14 33h-5L20 7z' fill='%23E5C77B'/%3E%3C/svg%3E">
   <style>
@@ -313,10 +313,10 @@ main:focus { outline: none; }
 .glossary__def { margin: 0; font-size: 0.8rem; line-height: 1.58; color: var(--body); }
 
 /* ---------- Committee tabs ---------- */
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-bottom: 0; border-radius: 3px 3px 0 0; overflow: hidden; background: rgba(244, 239, 230, 0.015); }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-bottom: 0; border-radius: 3px 3px 0 0; overflow: hidden; background: rgba(244, 239, 230, 0.015); }
 .tab {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-  min-height: 98px; padding: 20px 22px 18px; border: 0; border-left: 1px solid var(--line);
+  min-height: 98px; padding: 20px 18px 18px; border: 0; border-left: 1px solid var(--line);
   background: transparent; text-align: left; color: var(--body);
   transition: background-color 0.24s var(--ease), color 0.24s var(--ease);
 }
@@ -344,6 +344,7 @@ main:focus { outline: none; }
 .committee-brief__meta { display: grid; gap: 18px; align-content: start; padding-left: clamp(16px, 2vw, 26px); border-left: 1px solid var(--line); }
 .committee-brief__stat { display: block; margin-top: 5px; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
 .committee-brief__stat strong { display: block; font-family: var(--mono); font-size: 1.25rem; font-weight: 500; color: var(--gold-soft); letter-spacing: -0.03em; }
+.committee-brief__stat--word strong { font-size: 0.98rem; letter-spacing: 0.01em; line-height: 1.35; }
 
 .how-it-runs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0; padding: 14px clamp(22px, 3vw, 34px); border-bottom: 1px solid var(--line); font-size: 0.83rem; line-height: 1.6; color: var(--muted); }
 .how-it-runs__label { flex: none; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
@@ -362,6 +363,19 @@ main:focus { outline: none; }
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
 }
 .tooltip strong { display: block; margin-bottom: 3px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-soft); }
+
+/* ---------- IPJ press corps ---------- */
+.press-corps { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(26px, 4vw, 56px); align-items: center; padding: clamp(28px, 4vw, 48px) clamp(22px, 3.4vw, 44px); }
+.press-corps__lead .mono-label { color: var(--gold-soft); }
+.press-corps__motto { margin: 14px 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.12; letter-spacing: -0.01em; color: var(--cream); }
+.press-corps__copy { max-width: 48ch; margin: 0; font-size: 0.93rem; line-height: 1.7; color: var(--muted); }
+.press-corps__side { display: grid; gap: 12px; }
+.press-corps__card { padding: 22px 22px 24px; border: 1px solid var(--line); border-left: 2px solid var(--line-strong); border-radius: 2px; background: linear-gradient(135deg, rgba(244, 239, 230, 0.025), rgba(244, 239, 230, 0.008)); }
+.press-corps__card--gold { border-left-color: var(--gold); background: linear-gradient(135deg, rgba(229, 199, 123, 0.09), rgba(229, 199, 123, 0.015)); }
+.press-corps__code { margin: 10px 0 4px; font-family: var(--serif); font-size: clamp(2.2rem, 3.4vw, 2.9rem); font-weight: 500; line-height: 1; letter-spacing: 0.04em; color: var(--gold-pale); }
+.press-corps__name { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--body); }
+.press-corps__role { margin: 10px 0 6px; font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.45rem); font-weight: 500; line-height: 1.3; color: var(--cream); }
+.press-corps__note { margin: 0; font-size: 0.83rem; line-height: 1.6; color: var(--muted); }
 
 /* ---------- Browser bar / filters ---------- */
 .browser { padding: clamp(18px, 2.6vw, 30px) clamp(16px, 2.6vw, 30px) clamp(20px, 2.8vw, 32px); }
@@ -745,6 +759,7 @@ main:focus { outline: none; }
   .faculty__grid { grid-template-columns: 1fr; }
   .person--faculty { min-height: 0; padding: 18px 20px; }
   .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .press-corps { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 760px) {
   .contact-channels { grid-template-columns: 1fr; }
@@ -786,8 +801,10 @@ main:focus { outline: none; }
   .proof__num { font-size: 2rem; }
   .section { padding: 62px 0; }
   .section-head { margin-bottom: 26px; }
-  .tabs { grid-template-columns: repeat(3, 1fr); }
+  .tabs { grid-template-columns: repeat(2, 1fr); }
   .tab { min-height: 76px; padding: 17px 13px 13px; gap: 4px; }
+  .tab:nth-child(odd) { border-left: 0; }
+  .tab:nth-child(n+3) { border-top: 1px solid var(--line); }
   .tab__index { top: 9px; right: 10px; font-size: 8.5px; }
   .tab__code { font-size: clamp(1.08rem, 4.6vw, 1.35rem); letter-spacing: 0.03em; }
   .tab__desc { display: none; }
@@ -796,6 +813,7 @@ main:focus { outline: none; }
   .committee-brief__meta { gap: 14px 28px; padding-top: 14px; }
   .committee-brief__code { font-size: 2.1rem; }
   .how-it-runs { padding: 13px 18px; }
+  .press-corps { padding: 24px 18px 26px; }
   .browser { padding: 16px 14px 20px; }
   .filters { gap: 5px; }
   .filter { height: 36px; padding: 0 10px; font-size: 0.76rem; }
@@ -925,7 +943,7 @@ main:focus { outline: none; }
         <div class="hero__copy">
           <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>ALMUNsoc presents · 9–10 February 2027</p>
           <h1 class="hero__title" id="heroTitle">The floor<br>is <span class="hero__title-accent">yours.</span></h1>
-          <p class="hero__lede">Intra MUN 2027 is where Al-Ameen’s next generation of negotiators learns by doing — two days, three hard agendas, and a real seat at the table.</p>
+          <p class="hero__lede">Intra MUN 2027 is where Al-Ameen’s next generation of negotiators learns by doing — two days, four committees, and a real seat at the table.</p>
           <div class="hero__hosted">
             <p>Hosted by <strong>ALMUNsoc</strong>, Al-Ameen Law College, Kulappully, Shoranur</p>
             <p>In collaboration with <strong>Avenza Students Forum 2026–27</strong></p>
@@ -981,16 +999,16 @@ main:focus { outline: none; }
       <div class="wrap">
         <div class="proof" aria-label="Intra MUN 2027 at a glance">
           <div class="proof__item">
-            <span class="proof__num">3</span>
-            <div><span class="proof__label">Committees</span><span class="proof__detail">DISEC · UNHCR · AIPPM</span></div>
+            <span class="proof__num">4</span>
+            <div><span class="proof__label">Committees</span><span class="proof__detail">DISEC · UNHCR · AIPPM · IPJ</span></div>
           </div>
           <div class="proof__item">
             <span class="proof__num">90</span>
-            <div><span class="proof__label">Curated Portfolios</span><span class="proof__detail">30 seats in each committee</span></div>
+            <div><span class="proof__label">Curated Portfolios</span><span class="proof__detail">30 seats in DISEC, UNHCR &amp; AIPPM</span></div>
           </div>
           <div class="proof__item">
-            <span class="proof__num"><span class="rupee">₹</span>1,500</span>
-            <div><span class="proof__label">Cash Prize Pool</span><span class="proof__detail">₹500 Best Delegate × 3</span></div>
+            <span class="proof__num"><span class="rupee">₹</span>3,000</span>
+            <div><span class="proof__label">Cash Prize Pool</span><span class="proof__detail">₹1,000 Best Delegate × 3</span></div>
           </div>
         </div>
       </div>
@@ -1002,7 +1020,7 @@ main:focus { outline: none; }
         <header class="section-head">
           <div class="section-head__main">
             <p class="eyebrow"><span class="eyebrow__num">02</span>The Committee Floor</p>
-            <h2 id="floorTitle">Three rooms.<br><span class="accent">One floor.</span></h2>
+            <h2 id="floorTitle">Four rooms.<br><span class="accent">One floor.</span></h2>
           </div>
           <div class="section-head__side">
             <p>Pick a committee, read the exact agenda, and find the seat you want to argue from. Every opening hook is yours to copy — before you register.</p>
@@ -1061,6 +1079,11 @@ main:focus { outline: none; }
             <span class="tab__code">AIPPM</span>
             <span class="tab__desc">Indian politics &amp; policy</span>
           </button>
+          <button class="tab" id="tab-ipj" type="button" role="tab" aria-selected="false" aria-controls="committeePanel" tabindex="-1" data-committee="ipj">
+            <span class="tab__index">04</span>
+            <span class="tab__code">IPJ</span>
+            <span class="tab__desc">Press &amp; journalism</span>
+          </button>
         </div>
 
         <div class="committee-panel" id="committeePanel" role="tabpanel" aria-labelledby="tab-disec" tabindex="0">
@@ -1076,8 +1099,8 @@ main:focus { outline: none; }
               <p class="committee-brief__brief" id="committeeBrief">Who answers when a machine decides to use force? This committee is drafting the first guardrails for military AI.</p>
             </div>
             <div class="committee-brief__meta">
-              <div><span class="mono-label">Portfolios</span><span class="committee-brief__stat"><strong id="committeeTotal">30</strong> curated</span></div>
-              <div><span class="mono-label">In this committee</span><span class="committee-brief__stat"><strong id="committeeLoaded">30</strong> seats loaded</span></div>
+              <div><span class="mono-label" id="committeeStatOneLabel">Portfolios</span><span class="committee-brief__stat" id="committeeStatOne"><strong id="committeeTotal">30</strong><span id="committeeTotalSuffix"> curated</span></span></div>
+              <div><span class="mono-label" id="committeeStatTwoLabel">In this committee</span><span class="committee-brief__stat" id="committeeStatTwo"><strong id="committeeLoaded">30</strong><span id="committeeLoadedSuffix"> seats loaded</span></span></div>
             </div>
           </div>
 
@@ -1086,7 +1109,7 @@ main:focus { outline: none; }
             <span class="how-it-runs__text">A session moves through the <button class="term" type="button" data-term="gsl" aria-describedby="termTooltip">GSL</button>, a <button class="term" type="button" data-term="moderated" aria-describedby="termTooltip">Moderated Caucus</button>, and an <button class="term" type="button" data-term="unmoderated" aria-describedby="termTooltip">Unmoderated Caucus</button>, then ends with a <button class="term" type="button" data-term="resolution" aria-describedby="termTooltip">Resolution</button>. Your <button class="term" type="button" data-term="portfolio" aria-describedby="termTooltip">Portfolio</button> is the seat you argue from.</span>
           </p>
 
-          <div class="browser">
+          <div class="browser" id="portfolioBrowser">
             <div class="browser__bar">
               <div class="search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
@@ -1152,7 +1175,27 @@ main:focus { outline: none; }
                 </div>
               </div>
             </div>
-            <noscript><p class="noscript">The portfolio explorer needs JavaScript. Email <a href="mailto:almunsoc2027@gmail.com">almunsoc2027@gmail.com</a> for the portfolio list, or explore the committee agendas above.</p></noscript>
+            <noscript><p class="noscript">The portfolio explorer needs JavaScript. Email <a href="mailto:almunsocqueries2027@gmail.com">almunsocqueries2027@gmail.com</a> for the portfolio list, or explore the committee agendas above.</p></noscript>
+          </div>
+
+          <div class="press-corps" id="pressCorps" hidden>
+            <div class="press-corps__lead">
+              <p class="mono-label">International Press Journalism</p>
+              <blockquote class="press-corps__motto">“Unfiltered,<br>Unbiased,<br><span class="accent">Unafraid.”</span></blockquote>
+              <p class="press-corps__copy">IPJ is the press corps of Intra ALMUN 2027 — the fourth committee, covering the floor, questioning the room, and reporting the story as it unfolds.</p>
+            </div>
+            <div class="press-corps__side">
+              <article class="press-corps__card">
+                <p class="mono-label">Committee IV</p>
+                <h3 class="press-corps__code">IPJ</h3>
+                <p class="press-corps__name">International Press Journalism</p>
+              </article>
+              <article class="press-corps__card press-corps__card--gold">
+                <p class="mono-label">Leadership</p>
+                <p class="press-corps__role">Editor-in-Chief and Head of IPJ</p>
+                <p class="press-corps__note">The press corps of Intra ALMUN 2027.</p>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -1167,7 +1210,7 @@ main:focus { outline: none; }
             <h2 id="awardsTitle">The prize is real.<br><span class="accent">So is the recognition.</span></h2>
           </div>
           <div class="section-head__side">
-            <p>Every committee crowns a Best Delegate with a cash prize, a badge, and a certificate. Strong diplomacy that doesn’t take the top spot still earns High Commendation or Special Mention.</p>
+            <p>DISEC, UNHCR and AIPPM each crown a Best Delegate with a cash prize, a badge, and a certificate. Strong diplomacy that doesn’t take the top spot still earns High Recommendation or Special Mention.</p>
           </div>
         </header>
 
@@ -1175,23 +1218,23 @@ main:focus { outline: none; }
           <div class="purse">
             <div>
               <p class="mono-label">Total cash prize pool</p>
-              <p class="purse__amount"><span class="rupee">₹</span>1,500</p>
-              <p class="purse__note">Three committees. Three Best Delegates. <span class="rupee">₹</span>500 each, in cash.</p>
+              <p class="purse__amount"><span class="rupee">₹</span>3,000</p>
+              <p class="purse__note">One Best Delegate in each of DISEC, UNHCR and AIPPM. <span class="rupee">₹</span>1,000 each, in cash.</p>
             </div>
             <ul class="purse__ledger" aria-label="Prize pool breakdown">
-              <li><span>Best Delegate cash</span><strong><span class="rupee">₹</span>500 × 3</strong></li>
+              <li><span>Best Delegate cash</span><strong><span class="rupee">₹</span>1,000 × 3</strong></li>
               <li><span>Committees</span><strong>DISEC · UNHCR · AIPPM</strong></li>
-              <li><span>Total cash pool</span><strong><span class="rupee">₹</span>1,500</strong></li>
+              <li><span>Total cash pool</span><strong><span class="rupee">₹</span>3,000</strong></li>
             </ul>
           </div>
           <ol class="award-list">
             <li class="award">
               <span class="award__num" aria-hidden="true">01</span>
               <div class="award__body">
-                <div class="award__top"><h3>Best Delegate</h3><span class="award__badge">In each committee</span></div>
-                <p class="award__desc">The top honour in the room, awarded to one delegate per committee.</p>
+                <div class="award__top"><h3>Best Delegate</h3><span class="award__badge">DISEC · UNHCR · AIPPM</span></div>
+                <p class="award__desc">The top honour in the room, awarded to one delegate in each of DISEC, UNHCR and AIPPM.</p>
                 <ul class="chips" aria-label="Best Delegate includes">
-                  <li class="chip chip--gold"><span class="rupee">₹</span>500 cash</li>
+                  <li class="chip chip--gold"><span class="rupee">₹</span>1,000 cash</li>
                   <li class="chip">Badge</li>
                   <li class="chip">Certificate</li>
                 </ul>
@@ -1200,9 +1243,9 @@ main:focus { outline: none; }
             <li class="award">
               <span class="award__num" aria-hidden="true">02</span>
               <div class="award__body">
-                <div class="award__top"><h3>High Commendation</h3><span class="award__badge">Recognition</span></div>
-                <p class="award__desc">For sharp argument, steady diplomacy, and a real command of the room.</p>
-                <ul class="chips" aria-label="High Commendation includes">
+                <div class="award__top"><h3>High Recommendation</h3><span class="award__badge">Recognition</span></div>
+                <p class="award__desc">For exceptional effort, skill and contribution to committee work.</p>
+                <ul class="chips" aria-label="High Recommendation includes">
                   <li class="chip">Badge</li>
                   <li class="chip">Certificate</li>
                 </ul>
@@ -1212,7 +1255,7 @@ main:focus { outline: none; }
               <span class="award__num" aria-hidden="true">03</span>
               <div class="award__body">
                 <div class="award__top"><h3>Special Mention</h3><span class="award__badge">Recognition</span></div>
-                <p class="award__desc">For a delegate who changed the debate — with a memorable idea or a crucial intervention.</p>
+                <p class="award__desc">For a distinctive and noteworthy performance in committee.</p>
                 <ul class="chips" aria-label="Special Mention includes">
                   <li class="chip">Badge</li>
                   <li class="chip">Certificate</li>
@@ -1221,7 +1264,7 @@ main:focus { outline: none; }
             </li>
           </ol>
         </div>
-        <p class="awards__foot"><span class="rupee">₹</span>1,500 total cash pool = 3 committees × <span class="rupee">₹</span>500 Best Delegate prize. High Commendation and Special Mention receive badges and certificates.</p>
+        <p class="awards__foot"><span class="rupee">₹</span>3,000 total cash pool = <span class="rupee">₹</span>1,000 Best Delegate prize in each of DISEC, UNHCR and AIPPM. High Recommendation and Special Mention receive badges and certificates.</p>
       </div>
     </section>
 
@@ -1289,7 +1332,7 @@ main:focus { outline: none; }
               <h3 class="person__name">Prof. Dr. Sunitha P N</h3>
             </article>
             <article class="person person--faculty">
-              <p class="person__role">Faculty Advisor</p>
+              <p class="person__role">Associate Professor &amp; Faculty Advisor</p>
               <h3 class="person__name">Prof. Dr. Rejita E</h3>
             </article>
           </div>
@@ -1316,18 +1359,18 @@ main:focus { outline: none; }
               <span class="person__name">Arjun I S</span>
               <span class="person__phone"><span class="person__phone-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone"/></svg>+91 73560 28882</span><svg class="person__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
             </a>
-            <a class="person person--contact" href="tel:+918848332187" aria-label="Call Anami V R, USG Delegate Affairs, at +91 88483 32187">
-              <span class="person__role">USG Delegate Affairs</span>
+            <a class="person person--contact" href="tel:+918848332187" aria-label="Call Anami V R, USG of Delegate Affairs, at +91 88483 32187">
+              <span class="person__role">USG of Delegate Affairs</span>
               <span class="person__name">Anami V R</span>
               <span class="person__phone"><span class="person__phone-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone"/></svg>+91 88483 32187</span><svg class="person__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
             </a>
-            <a class="person person--contact" href="tel:+916238755280" aria-label="Call Anjali Anil Kumar, USG Registration, at +91 62387 55280">
-              <span class="person__role">USG Registration</span>
+            <a class="person person--contact" href="tel:+916238755280" aria-label="Call Anjali Anil Kumar, USG of Registration, at +91 62387 55280">
+              <span class="person__role">USG of Registration</span>
               <span class="person__name">Anjali Anil Kumar</span>
               <span class="person__phone"><span class="person__phone-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone"/></svg>+91 62387 55280</span><svg class="person__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
             </a>
-            <a class="person person--contact" href="tel:+919744396896" aria-label="Call Muhsina, USG Delegate Queries, at +91 97443 96896">
-              <span class="person__role">USG Delegate Queries</span>
+            <a class="person person--contact" href="tel:+919744396896" aria-label="Call Muhsina, USG of Delegate Queries, at +91 97443 96896">
+              <span class="person__role">USG of Delegate Queries</span>
               <span class="person__name">Muhsina</span>
               <span class="person__phone"><span class="person__phone-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone"/></svg>+91 97443 96896</span><svg class="person__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
             </a>
@@ -1338,8 +1381,8 @@ main:focus { outline: none; }
           <div class="channel">
             <p class="mono-label">Email us</p>
             <div class="channel__row">
-              <a class="channel__value" href="mailto:almunsoc2027@gmail.com">almunsoc2027@gmail.com</a>
-              <button class="copy-btn" id="copyEmail" type="button" data-copy="almunsoc2027@gmail.com" aria-label="Copy email address almunsoc2027@gmail.com">
+              <a class="channel__value" href="mailto:almunsocqueries2027@gmail.com">almunsocqueries2027@gmail.com</a>
+              <button class="copy-btn" id="copyEmail" type="button" data-copy="almunsocqueries2027@gmail.com" aria-label="Copy email address almunsocqueries2027@gmail.com">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"/></svg>
                 <span>Copy email</span>
               </button>
@@ -1411,8 +1454,9 @@ main:focus { outline: none; }
         official ALMUNsoc Google Form and opens in a new tab.
 
    2. PORTFOLIOS
-      • Each committee holds its full 30-seat matrix (90 seats total), loaded
-        from the official Intra MUN 2027 Portfolio Matrix.
+      • DISEC, UNHCR and AIPPM each hold their full 30-seat matrix (90
+        seats total), loaded from the official Intra MUN 2027 Portfolio Matrix.
+      • IPJ is the press corps tab and carries no portfolio matrix.
       • Every committee seat carries a `bloc` label shown on its card, tooltip
         and placard.
       • `status` must be one of: "available" | "pending" | "allotted".
@@ -1436,7 +1480,7 @@ const CONFIG = {
   },
 
   contact: {
-    email: "almunsoc2027@gmail.com",
+    email: "almunsocqueries2027@gmail.com",
     instagram: "@almunsoc_2026"
   },
 
@@ -2231,6 +2275,14 @@ const CONFIG = {
           hook: "The Aam Aadmi Party stands for a time-bound delimitation and immediate implementation of women’s reservation, with full transparency, no partisan carve-outs, and a fair deal for every state."
         }
       ]
+    },
+    ipj: {
+      code: "IPJ",
+      name: "International Press Journalism",
+      agenda: "Unfiltered, Unbiased, Unafraid",
+      brief: "The press corps of Intra ALMUN 2027 · Editor-in-Chief and Head of IPJ.",
+      totalPortfolios: 0,
+      portfolios: []
     }
   }
 };
@@ -2422,7 +2474,10 @@ const CONFIG = {
     state.committeeKey = key;
     state.status = "all";
     state.query = "";
-    const defaultPortfolio = committee.portfolios.find((p) => p.status === "available") || committee.portfolios[0] || null;
+    const hasPortfolios = committee.portfolios.length > 0;
+    const defaultPortfolio = hasPortfolios
+      ? committee.portfolios.find((p) => p.status === "available") || committee.portfolios[0] || null
+      : null;
     state.selectedId = defaultPortfolio ? defaultPortfolio.id : null;
 
     tabs.forEach((tab) => {
@@ -2437,8 +2492,32 @@ const CONFIG = {
     $("#committeeName").textContent = committee.name;
     $("#committeeAgenda").textContent = committee.agenda;
     $("#committeeBrief").textContent = committee.brief || "";
-    $("#committeeTotal").textContent = String(committee.totalPortfolios || committee.portfolios.length);
-    $("#committeeLoaded").textContent = String(committee.portfolios.length);
+
+    const statOne = $("#committeeStatOne");
+    const statTwo = $("#committeeStatTwo");
+    if (hasPortfolios) {
+      $("#committeeStatOneLabel").textContent = "Portfolios";
+      $("#committeeTotal").textContent = String(committee.totalPortfolios || committee.portfolios.length);
+      $("#committeeTotalSuffix").textContent = " curated";
+      $("#committeeStatTwoLabel").textContent = "In this committee";
+      $("#committeeLoaded").textContent = String(committee.portfolios.length);
+      $("#committeeLoadedSuffix").textContent = " seats loaded";
+      statOne.classList.remove("committee-brief__stat--word");
+      statTwo.classList.remove("committee-brief__stat--word");
+    } else {
+      $("#committeeStatOneLabel").textContent = "Press corps";
+      $("#committeeTotal").textContent = committee.code;
+      $("#committeeTotalSuffix").textContent = " of Intra ALMUN 2027";
+      $("#committeeStatTwoLabel").textContent = "Leadership";
+      $("#committeeLoaded").textContent = "Editor-in-Chief";
+      $("#committeeLoadedSuffix").textContent = " and Head of IPJ";
+      statOne.classList.add("committee-brief__stat--word");
+      statTwo.classList.add("committee-brief__stat--word");
+    }
+
+    $("#howItRuns").hidden = !hasPortfolios;
+    $("#portfolioBrowser").hidden = !hasPortfolios;
+    $("#pressCorps").hidden = hasPortfolios;
     updateBlocLegend(committee);
 
     const search = $("#seatSearch");
@@ -2450,8 +2529,10 @@ const CONFIG = {
     });
 
     hideTermTooltip();
-    renderFloor();
-    renderPlacard({ animate: !options.initial });
+    if (hasPortfolios) {
+      renderFloor();
+      renderPlacard({ animate: !options.initial });
+    }
   }
 
   tabs.forEach((tab, index) => {
