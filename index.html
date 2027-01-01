@@ -83,7 +83,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
-body.is-locked { overflow: hidden; }
 ::selection { background: var(--gold); color: #0B0B0C; }
 [hidden] { display: none !important; }
 img, svg { display: block; }
@@ -570,8 +569,7 @@ main:focus { outline: none; }
 .placard__quote p { margin: 0; font-family: var(--sans); font-size: 0.96rem; font-weight: 400; line-height: 1.68; color: #E7E0D4; letter-spacing: 0.002em; }
 .placard__foot { margin-top: 15px; }
 .placard__statusnote { margin: 0 0 12px; font-size: 0.78rem; line-height: 1.55; color: var(--muted); }
-.placard__request { white-space: normal; }
-.placard__fine { margin: 9px 0 0; font-size: 0.72rem; line-height: 1.5; color: var(--faint); text-align: center; }
+.placard__fine { margin: 0; font-size: 0.72rem; line-height: 1.5; color: var(--faint); text-align: center; }
 .placard.is-swapping .placard__content { animation: placardSwap 0.26s var(--ease) both; }
 @keyframes placardSwap { from { opacity: 0.3; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .noscript { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 2px; font-size: 0.86rem; color: var(--gold-pale); }
@@ -693,65 +691,6 @@ main:focus { outline: none; }
 .footer__nav a:hover { color: var(--gold-pale); }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
 .footer__bottom p { margin: 0; font-family: var(--mono); font-size: 9.5px; line-height: 1.65; letter-spacing: 0.04em; color: var(--faint); }
-
-/* ---------- Registration drawer ---------- */
-.drawer-backdrop {
-  position: fixed; inset: 0; z-index: 90; background: rgba(4, 4, 5, 0.74);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease), visibility 0s linear 0.3s;
-}
-.drawer-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity 0.3s var(--ease), visibility 0s linear 0s; }
-.drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(548px, 100vw); height: 100dvh;
-  background: linear-gradient(170deg, #17140F 0%, #111113 34%, #0C0C0E 100%);
-  border-left: 1px solid var(--line-strong); box-shadow: -34px 0 90px rgba(0, 0, 0, 0.58);
-  transform: translateX(102%); visibility: hidden;
-  transition: transform 0.38s var(--ease), visibility 0s linear 0.38s;
-}
-.drawer.is-open { transform: translateX(0); visibility: visible; transition: transform 0.38s var(--ease), visibility 0s linear 0s; }
-.drawer__panel { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.drawer__panel:focus { outline: none; }
-.drawer__head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 26px 20px; border-bottom: 1px solid var(--line); }
-.drawer__head .mono-label { color: var(--gold-soft); margin-bottom: 7px; }
-.drawer__head h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.65rem, 3vw, 2rem); font-weight: 500; line-height: 1.1; color: var(--cream); }
-.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; color: var(--cream); transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease); }
-.icon-btn svg { width: 17px; height: 17px; }
-.icon-btn:hover { border-color: var(--gold-soft); color: var(--gold-pale); background: rgba(229, 199, 123, 0.08); }
-.drawer__body { flex: 1; padding: 22px 26px 26px; }
-.drawer__ticket { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 3px; background: linear-gradient(110deg, rgba(229, 199, 123, 0.085), rgba(229, 199, 123, 0.02)); }
-.drawer__seat { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 58px; height: 58px; flex: none; border: 1px solid var(--gold-soft); border-radius: 50%; background: rgba(11, 11, 12, 0.5); font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; line-height: 1; color: var(--gold-pale); text-align: center; }
-.drawer__seat .mono-label { margin-bottom: 4px; font-size: 7px; letter-spacing: 0.1em; color: var(--faint); }
-.drawer__ticket-committee { margin: 0; font-family: var(--mono); font-size: 9px; font-weight: 500; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.drawer__ticket-name { margin: 4px 0 6px; font-family: var(--serif); font-size: 1.18rem; font-weight: 500; line-height: 1.25; color: var(--cream); overflow-wrap: anywhere; }
-.drawer__ticket-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 0.77rem; line-height: 1.5; color: var(--muted); }
-.field { margin-bottom: 14px; min-width: 0; }
-.field label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 0.79rem; font-weight: 600; line-height: 1.4; color: var(--cream); }
-.field__lock, .field__optional { font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
-.field__lock { color: var(--gold-soft); }
-.field input, .field select, .field textarea {
-  display: block; width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 2px;
-  background-color: rgba(11, 11, 12, 0.58); color: var(--cream); font-family: var(--sans); font-size: 0.88rem; line-height: 1.45;
-  -webkit-appearance: none; appearance: none; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-.field input { height: 43px; }
-.field textarea { min-height: 74px; resize: vertical; }
-.field select {
-  padding-right: 34px; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23E5C77B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 12px center;
-}
-.field select option { background: #141416; color: #F4EFE6; }
-.field input::placeholder, .field textarea::placeholder { color: var(--faint); opacity: 1; }
-.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--line-strong); }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold-soft); background-color: rgba(11, 11, 12, 0.9); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12); }
-.field input[readonly] { background-color: rgba(229, 199, 123, 0.055); border-color: var(--line); color: var(--gold-pale); cursor: default; font-size: 0.82rem; text-overflow: ellipsis; }
-.field input[readonly]:focus { border-color: var(--line-strong); box-shadow: none; background-color: rgba(229, 199, 123, 0.055); }
-.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: #E3A092; box-shadow: 0 0 0 3px rgba(227, 160, 146, 0.12); }
-.field__error { margin: 6px 0 0; font-size: 0.74rem; line-height: 1.45; color: #F0A99B; }
-.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.drawer__fine { margin: 10px 0 0; font-size: 0.73rem; line-height: 1.55; color: var(--faint); text-align: center; }
-.drawer__foot { flex: none; padding: 14px 26px; border-top: 1px solid var(--line-soft); }
-.drawer__foot p { margin: 0; font-size: 0.73rem; line-height: 1.5; color: var(--faint); text-align: center; }
 
 .toast {
   position: fixed; left: 50%; bottom: 26px; z-index: 130; max-width: calc(100vw - 32px);
@@ -879,9 +818,6 @@ main:focus { outline: none; }
   .footer__top { grid-template-columns: 1fr; gap: 20px; }
   .footer__nav { grid-column: auto; }
   .footer__bottom { flex-direction: column; margin-top: 26px; }
-  .drawer__head { padding: 20px 20px 16px; }
-  .drawer__body { padding: 18px 20px 22px; }
-  .drawer__foot { padding: 12px 20px; }
 }
 @media (max-width: 620px) {
   .glossary { padding: 18px 16px 20px; }
@@ -891,15 +827,11 @@ main:focus { outline: none; }
 }
 @media (max-width: 480px) {
   .header__cta { padding: 10px 12px; font-size: 0.76rem; }
-  .field-row { grid-template-columns: 1fr; gap: 0; }
   .clock-card__foot { grid-template-columns: 1fr 1fr; row-gap: 12px; }
   .clock-card__foot > div:last-child { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--line-soft); }
   .seal { width: 68px; height: 68px; }
   .award__top { align-items: flex-start; }
   .channel { padding: 18px 16px; }
-  .drawer__ticket { padding: 13px; gap: 12px; }
-  .drawer__seat { width: 52px; height: 52px; font-size: 10px; }
-  .drawer__ticket-name { font-size: 1.08rem; }
 }
 @media (max-width: 360px) {
   .hero__actions .btn { flex-basis: 100%; }
@@ -941,7 +873,7 @@ main:focus { outline: none; }
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-8 8M10 6H5.5A1.5 1.5 0 004 7.5v11A1.5 1.5 0 005.5 20h11a1.5 1.5 0 001.5-1.5V14"/></symbol>
 </svg>
 
-<div id="pageShell">
+<div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
@@ -1464,79 +1396,6 @@ main:focus { outline: none; }
   </footer>
 </div>
 
-<!-- ================= REGISTRATION DRAWER ================= -->
-<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-<aside class="drawer" id="regDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
-  <div class="drawer__panel" id="drawerPanel" tabindex="-1">
-    <header class="drawer__head">
-      <div>
-        <p class="mono-label">Portfolio request</p>
-        <h2 id="drawerTitle">Take your seat.</h2>
-      </div>
-      <button class="icon-btn" id="drawerClose" type="button" aria-label="Close portfolio request">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-    </header>
-    <div class="drawer__body">
-      <div class="drawer__ticket">
-        <div class="drawer__seat" aria-hidden="true"><span class="mono-label">Seat</span><span id="drawerSeatCode">US</span></div>
-        <div>
-          <p class="drawer__ticket-committee" id="drawerTicketCommittee">DISEC · Disarmament and International Security Committee</p>
-          <p class="drawer__ticket-name" id="drawerTicketName">United States of America</p>
-          <p class="drawer__ticket-status"><span class="status-badge status-badge--available" id="drawerStatusBadge"><span class="dot dot--available" aria-hidden="true"></span><span id="drawerStatusText">Available</span></span><span id="drawerStatusNote">Open — send your request to claim it.</span></p>
-        </div>
-      </div>
-
-      <form id="requestForm" novalidate>
-        <div class="field">
-          <label for="drawerCommittee">Committee <span class="field__lock">pre-filled</span></label>
-          <input id="drawerCommittee" name="committee" type="text" readonly tabindex="-1">
-        </div>
-        <div class="field">
-          <label for="drawerPortfolio">Portfolio <span class="field__lock">pre-filled</span></label>
-          <input id="drawerPortfolio" name="portfolio" type="text" readonly tabindex="-1">
-        </div>
-        <div class="field">
-          <label for="drawerName">Full name</label>
-          <input id="drawerName" name="name" type="text" autocomplete="name" required placeholder="Your name as it should appear on the placard">
-          <p class="field__error" id="nameError" hidden>Please tell us your name.</p>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="drawerEmail">Email</label>
-            <input id="drawerEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-            <p class="field__error" id="emailError" hidden>Enter a valid email address.</p>
-          </div>
-          <div class="field">
-            <label for="drawerPhone">Phone <span class="field__optional">optional</span></label>
-            <input id="drawerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91">
-          </div>
-        </div>
-        <div class="field">
-          <label for="drawerExperience">Have you attended an MUN before?</label>
-          <select id="drawerExperience" name="experience">
-            <option value="No — this will be my first MUN">No — this will be my first</option>
-            <option value="Yes — one or two MUNs">Yes — one or two</option>
-            <option value="Yes — several MUNs">Yes — several</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="drawerNotes">Questions or access needs <span class="field__optional">optional</span></label>
-          <textarea id="drawerNotes" name="notes" rows="2" placeholder="Anything that would help you participate fully"></textarea>
-        </div>
-        <button class="btn btn--gold btn--full" id="drawerSubmit" type="submit">
-          <span id="drawerSubmitLabel">Continue to registration form</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-        </button>
-        <p class="drawer__fine" id="drawerFine">Opens the official ALMUNsoc registration form in a new tab.</p>
-      </form>
-    </div>
-    <footer class="drawer__foot">
-      <p>We reply within 24 hours. No commitment until your seat is confirmed.</p>
-    </footer>
-  </div>
-</aside>
-
 <div class="toast" id="toast" aria-hidden="true"></div>
 <div class="sr-only" id="srAnnouncer" aria-live="polite" aria-atomic="true"></div>
 <div class="tooltip" id="termTooltip" role="tooltip" hidden></div>
@@ -1547,20 +1406,19 @@ main:focus { outline: none; }
 
    CONFIG — EDIT THIS OBJECT TO UPDATE THE SITE
    --------------------------------------------------------------------------
-   1. GOOGLE FORM
-      • Paste your Google Form share link into `googleForm.url` below.
-      • All "Request a seat" links, portfolio requests and available/pending
-        seat clicks open the registration form in a new tab.
+   1. REGISTRATION
+      • The "Request a seat" link in the sticky header points directly to the
+        official ALMUNsoc Google Form and opens in a new tab.
 
    2. PORTFOLIOS
       • Each committee holds its full 30-seat matrix (90 seats total), loaded
         from the official Intra MUN 2027 Portfolio Matrix.
-      • Every committee seat carries a `bloc` label shown on its card, tooltip,
-        placard and drawer ticket.
+      • Every committee seat carries a `bloc` label shown on its card, tooltip
+        and placard.
       • `status` must be one of: "available" | "pending" | "allotted".
-        "available" and "pending" seats open the registration form; "allotted"
-        (Taken/Allotted in the matrix) renders disabled and cannot be requested.
-      • `id` must be unique within the site (the drawer tracks the selection by it).
+        "available" and "pending" seats can be selected; "allotted"
+        (Taken/Allotted in the matrix) renders disabled and cannot be selected.
+      • `id` must be unique within the site (seat selection tracks it by id).
       • `code` is the short 2–4 character token shown inside the seat / placard.
       • `hook` should be ONE ready-to-speak sentence for that country or party.
 
@@ -1580,11 +1438,6 @@ const CONFIG = {
   contact: {
     email: "almunsoc2027@gmail.com",
     instagram: "@almunsoc_2026"
-  },
-
-  googleForm: {
-    // Official registration form:
-    url: "https://forms.gle/iZGwZUXsiCYjNcUU6"
   },
 
   statusMeta: {
@@ -2393,7 +2246,6 @@ const CONFIG = {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const compactLayout = window.matchMedia("(max-width: 979px)");
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   const state = {
     committeeKey: "disec",
@@ -2401,9 +2253,6 @@ const CONFIG = {
     query: "",
     selectedId: null,
     firstTimer: false,
-    drawerOpen: false,
-    drawerContext: null,
-    drawerTrigger: null,
     activeTerm: null
   };
 
@@ -3012,16 +2861,7 @@ const CONFIG = {
       </div>
       <div class="placard__foot">
         <p class="placard__statusnote">${escapeHtml(meta.note)}</p>
-        ${disabled
-          ? `<button class="btn btn--gold btn--full placard__request" type="button" disabled>
-              Allotted · Requests Closed
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </button>`
-          : `<a class="btn btn--gold btn--full placard__request" href="${escapeHtml(CONFIG.googleForm.url)}" target="_blank" rel="noopener noreferrer">
-              Request This Portfolio
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-            </a>`}
-        <p class="placard__fine">${disabled ? "This seat is already allotted." : "Takes 30 seconds · we reply within 24 hours."}</p>
+        <p class="placard__fine">${disabled ? "This seat is already allotted." : "Use “Request a seat” in the header to register for this portfolio."}</p>
       </div>`;
 
     if (options.animate && !reduceMotion.matches) {
@@ -3039,10 +2879,7 @@ const CONFIG = {
     container.addEventListener("click", (event) => {
       const seat = event.target.closest("[data-portfolio-id]");
       if (!seat) return;
-      const committee = getCommittee();
-      const portfolio = selectPortfolio(seat.dataset.portfolioId, { scroll: container === seatGrid });
-      if (!committee || !portfolio) return;
-      launchRegistrationForm();
+      selectPortfolio(seat.dataset.portfolioId, { scroll: container === seatGrid });
     });
   });
 
@@ -3083,168 +2920,8 @@ const CONFIG = {
     if (finePointer.addEventListener) finePointer.addEventListener("change", () => { if (!finePointer.matches) resetTilt(); });
   }
 
-  /* ---------- Registration drawer ---------- */
-  const pageShell = $("#pageShell");
-  const drawer = $("#regDrawer");
-  const drawerPanel = $("#drawerPanel");
-  const drawerBackdrop = $("#drawerBackdrop");
-  const drawerClose = $("#drawerClose");
-  const requestForm = $("#requestForm");
-  const drawerCommittee = $("#drawerCommittee");
-  const drawerPortfolio = $("#drawerPortfolio");
-  const drawerName = $("#drawerName");
-  const drawerEmail = $("#drawerEmail");
-  const drawerPhone = $("#drawerPhone");
-  const drawerExperience = $("#drawerExperience");
-  const drawerNotes = $("#drawerNotes");
-  const nameError = $("#nameError");
-  const emailError = $("#emailError");
-
-  function isFormConfigured() {
-    const url = String((CONFIG.googleForm && CONFIG.googleForm.url) || "").trim();
-    return /^https?:\/\//i.test(url) && !/REPLACE_WITH/i.test(url);
-  }
-
-  function registrationFormUrl() {
-    return String(CONFIG.googleForm.url || "").trim();
-  }
-
-  function openFormInNewTab(url) {
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  }
-
-  function launchRegistrationForm() {
-    if (!isFormConfigured()) return false;
-    openFormInNewTab(registrationFormUrl());
-    showToast("Opening the official registration form in a new tab…");
-    return true;
-  }
-
-  function openDrawer(options = {}) {
-    const committee = getCommittee(options.committeeKey || state.committeeKey);
-    const portfolio = getPortfolio(committee, options.portfolioId || state.selectedId)
-      || (committee ? committee.portfolios.find((p) => p.status === "available") || committee.portfolios[0] : null);
-    if (!committee || !portfolio) return;
-    if (isDisabledPortfolio(portfolio)) {
-      showToast("This portfolio is already allotted.");
-      return;
-    }
-
-    if (state.drawerOpen) return;
-    if (mobileNav && !mobileNav.hidden) setMobileNav(false);
-    hideTermTooltip();
-
-    state.drawerContext = { committee, portfolio };
-    state.drawerTrigger = options.trigger || document.activeElement;
-
-    const meta = statusMeta(portfolio.status);
-    const seatNumber = pad2(committee.portfolios.indexOf(portfolio) + 1);
-    const total = committee.totalPortfolios || committee.portfolios.length;
-
-    $("#drawerSeatCode").textContent = portfolio.code;
-    $("#drawerTicketCommittee").textContent = `${committee.code} · ${committee.name}${portfolio.bloc ? ` · ${portfolio.bloc}` : ""}`;
-    $("#drawerTicketName").textContent = portfolio.name;
-    const badge = $("#drawerStatusBadge");
-    badge.className = `status-badge status-badge--${portfolio.status}`;
-    const dot = badge.querySelector(".dot");
-    if (dot) dot.className = `dot dot--${portfolio.status}`;
-    $("#drawerStatusText").textContent = meta.label;
-    $("#drawerStatusNote").textContent = meta.note;
-
-    drawerCommittee.value = committeeLabel(committee);
-    drawerPortfolio.value = `${portfolio.name} (Seat ${seatNumber} of ${total})`;
-
-    clearFieldError(drawerName, nameError);
-    clearFieldError(drawerEmail, emailError);
-
-    drawer.classList.add("is-open");
-    drawerBackdrop.classList.add("is-open");
-    drawer.removeAttribute("inert");
-    drawer.setAttribute("aria-hidden", "false");
-    drawerBackdrop.setAttribute("aria-hidden", "false");
-    pageShell.inert = true;
-    document.body.classList.add("is-locked");
-    state.drawerOpen = true;
-
-    // Flush styles so the drawer is focusable before moving focus into it.
-    void drawer.offsetWidth;
-    drawerPanel.focus({ preventScroll: true });
-  }
-
-  function closeDrawer() {
-    if (!state.drawerOpen) return;
-    state.drawerOpen = false;
-    drawer.classList.remove("is-open");
-    drawerBackdrop.classList.remove("is-open");
-    pageShell.inert = false;
-    document.body.classList.remove("is-locked");
-
-    // Move focus back to the trigger before hiding the dialog from assistive tech.
-    const trigger = state.drawerTrigger;
-    state.drawerTrigger = null;
-    if (trigger && typeof trigger.focus === "function" && document.contains(trigger)) {
-      trigger.focus({ preventScroll: true });
-    }
-
-    drawer.setAttribute("inert", "");
-    drawer.setAttribute("aria-hidden", "true");
-    drawerBackdrop.setAttribute("aria-hidden", "true");
-  }
-
-  function setFieldError(input, errorNode, invalid) {
-    input.setAttribute("aria-invalid", String(invalid));
-    errorNode.hidden = !invalid;
-    if (invalid) input.setAttribute("aria-describedby", errorNode.id);
-    else input.removeAttribute("aria-describedby");
-  }
-
-  function clearFieldError(input, errorNode) {
-    input.removeAttribute("aria-invalid");
-    errorNode.hidden = true;
-    input.removeAttribute("aria-describedby");
-  }
-
-  function validateForm() {
-    let valid = true;
-    const name = drawerName.value.trim();
-    const email = drawerEmail.value.trim();
-
-    if (name.length < 2) {
-      setFieldError(drawerName, nameError, true);
-      valid = false;
-    } else {
-      clearFieldError(drawerName, nameError);
-    }
-
-    if (!EMAIL_RE.test(email)) {
-      setFieldError(drawerEmail, emailError, true);
-      valid = false;
-    } else {
-      clearFieldError(drawerEmail, emailError);
-    }
-
-    if (!valid) {
-      const firstInvalid = drawer.querySelector('[aria-invalid="true"]');
-      if (firstInvalid) firstInvalid.focus();
-      announce("Please check the highlighted fields.");
-    }
-    return valid;
-  }
-
+  /* ---------- Copy actions ---------- */
   document.addEventListener("click", (event) => {
-    const opener = event.target.closest("[data-open-drawer]");
-    if (opener) {
-      event.preventDefault();
-      openDrawer({ trigger: opener });
-      return;
-    }
-
     const copyHookButton = event.target.closest("[data-copy-hook]");
     if (copyHookButton) {
       const committee = getCommittee();
@@ -3271,45 +2948,6 @@ const CONFIG = {
           showToast(`Couldn’t copy automatically. The address is ${CONFIG.contact.email}.`);
         }
       });
-    }
-  });
-
-  drawerClose.addEventListener("click", closeDrawer);
-  drawerBackdrop.addEventListener("click", closeDrawer);
-
-  drawerName.addEventListener("input", () => { if (drawerName.value.trim().length >= 2) clearFieldError(drawerName, nameError); });
-  drawerEmail.addEventListener("input", () => { if (EMAIL_RE.test(drawerEmail.value.trim())) clearFieldError(drawerEmail, emailError); });
-
-  requestForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!validateForm()) return;
-    const context = state.drawerContext;
-    if (!context) return;
-    if (!launchRegistrationForm()) {
-      showToast("The registration form is not configured yet.");
-    }
-  });
-
-  drawer.addEventListener("keydown", (event) => {
-    if (event.key !== "Tab") return;
-    const focusable = $$('a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
-      .filter((element) => !element.hidden && element.offsetParent !== null && !element.closest("[hidden]"));
-    if (!focusable.length) {
-      event.preventDefault();
-      drawerPanel.focus();
-      return;
-    }
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    const active = document.activeElement;
-    if (event.shiftKey) {
-      if (active === first || active === drawerPanel || !drawer.contains(active)) {
-        event.preventDefault();
-        last.focus();
-      }
-    } else if (active === last) {
-      event.preventDefault();
-      first.focus();
     }
   });
 
@@ -3347,10 +2985,7 @@ const CONFIG = {
   /* ---------- Global keyboard shortcuts ---------- */
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    if (state.drawerOpen) {
-      event.preventDefault();
-      closeDrawer();
-    } else if (state.activeTerm) {
+    if (state.activeTerm) {
       hideTermTooltip();
     } else if (mobileNav && !mobileNav.hidden) {
       setMobileNav(false);
