@@ -966,7 +966,7 @@ main:focus { outline: none; }
         <a href="./delegate-handbook.pdf" target="_blank" rel="noopener">Handbook</a>
       </nav>
       <div class="header__actions">
-        <button class="btn btn--small btn--gold header__cta" type="button" data-open-drawer>Request a seat</button>
+        <a class="btn btn--small btn--gold header__cta" href="https://docs.google.com/forms/d/e/1FAIpQLScwRxmhH4Nia40KvbDlaK-44BZnKIBFolhP1qPXWAd-M-WqcQ/viewform?usp=pp_url" target="_blank" rel="noopener noreferrer">Request a seat</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
           <span class="nav-toggle__bar" aria-hidden="true"></span>
           <span class="nav-toggle__bar" aria-hidden="true"></span>
@@ -3021,10 +3021,15 @@ const CONFIG = {
       </div>
       <div class="placard__foot">
         <p class="placard__statusnote">${escapeHtml(meta.note)}</p>
-        <button class="btn btn--gold btn--full placard__request" type="button" data-open-drawer${disabled ? " disabled" : ""}>
-          ${disabled ? "Allotted · Requests Closed" : "Request This Portfolio"}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-        </button>
+        ${disabled
+          ? `<button class="btn btn--gold btn--full placard__request" type="button" disabled>
+              Allotted · Requests Closed
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </button>`
+          : `<a class="btn btn--gold btn--full placard__request" href="${escapeHtml(CONFIG.googleForm.url)}" target="_blank" rel="noopener noreferrer">
+              Request This Portfolio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>`}
         <p class="placard__fine">${disabled ? "This seat is already allotted." : "Takes 30 seconds · we reply within 24 hours."}</p>
       </div>`;
 
