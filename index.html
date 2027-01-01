@@ -747,11 +747,6 @@ main:focus { outline: none; }
 .field__error { margin: 6px 0 0; font-size: 0.74rem; line-height: 1.45; color: #F0A99B; }
 .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .drawer__fine { margin: 10px 0 0; font-size: 0.73rem; line-height: 1.55; color: var(--faint); text-align: center; }
-.drawer__fallback h3 { margin: 8px 0 10px; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; color: var(--cream); }
-.drawer__fallback > p:not(.mono-label) { margin: 0 0 14px; font-size: 0.87rem; line-height: 1.65; color: var(--body); }
-.drawer__summary { margin: 0 0 16px; padding: 14px; border: 1px solid var(--line); border-left: 2px solid var(--gold); border-radius: 2px; background: rgba(11, 11, 12, 0.62); color: var(--body); font-family: var(--mono); font-size: 0.73rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
-.drawer__fallback-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-.drawer__fallback-actions .btn { flex: 1 1 190px; white-space: normal; }
 .drawer__foot { flex: none; padding: 14px 26px; border-top: 1px solid var(--line-soft); }
 .drawer__foot p { margin: 0; font-size: 0.73rem; line-height: 1.5; color: var(--faint); text-align: center; }
 
@@ -1172,7 +1167,7 @@ main:focus { outline: none; }
             <div class="browser__meta">
               <p id="resultSummary" aria-live="polite">Showing 30 of 30 portfolios</p>
               <div class="browser__legends">
-                <ul class="legend legend--blocs" id="blocLegend" aria-label="AIPPM blocs" hidden></ul>
+                <ul class="legend legend--blocs" id="blocLegend" aria-label="Committee blocs" hidden></ul>
                 <ul class="legend" aria-label="Seat status legend">
                   <li><span class="dot dot--available" aria-hidden="true"></span>Available</li>
                   <li><span class="dot dot--pending" aria-hidden="true"></span>Pending</li>
@@ -1522,21 +1517,6 @@ main:focus { outline: none; }
         </button>
         <p class="drawer__fine" id="drawerFine">Opens the official ALMUNsoc Google Form in a new tab. Committee and portfolio are already filled in here.</p>
       </form>
-
-      <div class="drawer__fallback" id="drawerFallback" hidden>
-        <p class="mono-label">One more step</p>
-        <h3 id="fallbackTitle">Your request is ready.</h3>
-        <p id="fallbackText">Copy your request summary below, or email it to the secretariat directly — we’ll reply within 24 hours.</p>
-        <pre class="drawer__summary" id="drawerSummary" tabindex="0"></pre>
-        <div class="drawer__fallback-actions">
-          <button class="btn btn--gold" id="copyRequest" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"/></svg>
-            <span>Copy request summary</span>
-          </button>
-          <a class="btn btn--ghost" id="emailRequest" href="mailto:almunsoc2027@gmail.com">Email the secretariat</a>
-        </div>
-        <button class="link-btn" id="fallbackBack" type="button">← Edit my details</button>
-      </div>
     </div>
     <footer class="drawer__foot">
       <p>We reply within 24 hours. No commitment until your seat is confirmed.</p>
@@ -1556,23 +1536,21 @@ main:focus { outline: none; }
    --------------------------------------------------------------------------
    1. GOOGLE FORM
       • Paste your Google Form share link into `googleForm.url` below.
-      • While the placeholder is present, the request drawer validates the
-        visitor's details and prepares a copy/email request instead, so nothing
-        is ever lost.
-      • Optional auto-prefill: open your Google Form → ⋮ → "Get pre-filled
-        link", fill in dummy answers for every question you want carried over
-        (Committee, Portfolio, and — if you like — Name, Email, Phone, MUN
-        experience, Questions), click "Get link", then paste each
-        `entry.XXXXXXX` key into `googleForm.prefill` below. The drawer appends
-        the matching values to the URL automatically. Leave any key as "" to
-        skip it. For dropdown questions, the option text must match exactly.
+      • Available and pending seat clicks open the form in a new tab with
+        Committee and Portfolio pre-filled from `googleForm.prefill`. Open your
+        Google Form → ⋮ → "Get pre-filled link", fill in dummy answers for
+        Committee Preference 1 and Portfolio Preference 1, click "Get link",
+        then paste each `entry.XXXXXXX` key into `googleForm.prefill` below. For
+        dropdown questions, the option text must match exactly.
 
    2. PORTFOLIOS
       • Each committee holds its full 30-seat matrix (90 seats total), loaded
         from the official Intra MUN 2027 Portfolio Matrix.
-      • AIPPM seats also carry a `bloc` ("Government / NDA" or "Opposition & Others").
+      • Every committee seat carries a `bloc` label shown on its card, tooltip,
+        placard and drawer ticket.
       • `status` must be one of: "available" | "pending" | "allotted".
-        "allotted" (Taken/Allotted in the matrix) renders disabled and cannot be requested.
+        "available" and "pending" seats open the pre-filled form; "allotted"
+        (Taken/Allotted in the matrix) renders disabled and cannot be requested.
       • `id` must be unique within the site (the drawer tracks the selection by it).
       • `code` is the short 2–4 character token shown inside the seat / placard.
       • `hook` should be ONE ready-to-speak sentence for that country or party.
@@ -1596,18 +1574,12 @@ const CONFIG = {
   },
 
   googleForm: {
-    // Official registration form (pre-filled on submit):
+    // Official registration form (pre-filled on seat click):
     url: "https://docs.google.com/forms/d/e/1FAIpQLScwRxmhH4Nia40KvbDlaK-44BZnKIBFolhP1qPXWAd-M-WqcQ/viewform?usp=pp_url",
     // Entry IDs from Google Forms → "Get pre-filled link":
     prefill: {
       committee: "entry.1582078584",
-      portfolio: "entry.40338408",
-      // Optional — carry the visitor's details across too:
-      name: "",
-      email: "",
-      phone: "",
-      experience: "",
-      notes: ""
+      portfolio: "entry.40338408"
     }
   },
 
@@ -1657,152 +1629,13 @@ const CONFIG = {
       agenda: "Regulating lethal autonomous weapons systems (LAWS) and military AI",
       brief: "Who answers when a machine decides to use force? This committee is drafting the first guardrails for military AI.",
       totalPortfolios: 30,
-      // Full 30-seat DISEC matrix · all statuses mirrored from the official sheet.
+      // Full 30-seat DISEC matrix · 9 Pro-Treaty · 13 Cautious Middle · 8 Sceptical.
       portfolios: [
-        {
-          id: "disec-us",
-          code: "US",
-          name: "United States",
-          status: "available",
-          hook: "The United States will not sign a blank cheque on autonomy: we will support a binding, verifiable ban on fully autonomous strike systems, provided clear human command-and-control red lines are written into the text."
-        },
-        {
-          id: "disec-ru",
-          code: "RU",
-          name: "Russian Federation",
-          status: "available",
-          hook: "The Russian Federation warns against a treaty that targets some militaries while leaving others free to innovate — we will back only clear, universal rules that keep human operators accountable for every use of force."
-        },
-        {
-          id: "disec-cn",
-          code: "CN",
-          name: "People's Republic of China",
-          status: "available",
-          hook: "China believes the question is not whether to govern military AI, but who writes the rules — we support a UN-centred framework that keeps human control over force and closes the loopholes that let autonomy slip through."
-        },
-        {
-          id: "disec-uk",
-          code: "UK",
-          name: "United Kingdom",
-          status: "available",
-          hook: "The United Kingdom comes to this floor with a practical test for every proposal — keep a human in the loop and make it verifiable — and we will support ambitious, implementable guardrails, not vague declarations."
-        },
-        {
-          id: "disec-fr",
-          code: "FR",
-          name: "France",
-          status: "available",
-          hook: "France believes Europe’s voice must be heard in the room where military AI is written, so we will push for a legally binding instrument with common definitions, meaningful human control, and clear accountability for lethal autonomous weapons."
-        },
-        {
-          id: "disec-in",
-          code: "IN",
-          name: "India",
-          status: "available",
-          hook: "India will speak for the Global South’s right to shape the rules it must live by, supporting a consensus-based, legally binding framework on LAWS that keeps human control and closes the accountability gap for military AI."
-        },
-        {
-          id: "disec-pk",
-          code: "PK",
-          name: "Pakistan",
-          status: "available",
-          hook: "Pakistan will not accept a framework that freezes today’s technological hierarchy in place, and we will press for a non-discriminatory treaty that prevents an AI arms race and keeps meaningful human control over the use of force."
-        },
-        {
-          id: "disec-de",
-          code: "DE",
-          name: "Germany",
-          status: "available",
-          hook: "Germany will support a legally binding instrument that draws a clear line around fully autonomous weapons, because human beings must retain meaningful control and states must be able to verify that they do."
-        },
-        {
-          id: "disec-jp",
-          code: "JP",
-          name: "Japan",
-          status: "available",
-          hook: "Japan will work for a treaty that turns human control from a slogan into a standard — clear definitions, strict testing, and an independent review mechanism for every autonomous weapons system."
-        },
-        {
-          id: "disec-ca",
-          code: "CA",
-          name: "Canada",
-          status: "available",
-          hook: "Canada will back a treaty with teeth — clear definitions, meaningful human control, and a verification regime — while insisting that allies and rivals alike are bound by the same rules."
-        },
-        {
-          id: "disec-il",
-          code: "IL",
-          name: "Israel",
-          status: "available",
-          hook: "Israel will not apologise for defending its citizens, but we will engage seriously on a framework that distinguishes lawful precision from unlawful autonomy, with clear human accountability and room for legitimate self-defence."
-        },
-        {
-          id: "disec-ir",
-          code: "IR",
-          name: "Iran",
-          status: "available",
-          hook: "Iran will resist any framework that lets powerful states write exceptions for themselves, and we will support a universal, verifiable ban on fully autonomous weapons under UN auspices."
-        },
-        {
-          id: "disec-sa",
-          code: "SA",
-          name: "Saudi Arabia",
-          status: "available",
-          hook: "Saudi Arabia will engage on rules that keep human control at the core of any weapons system, provided the process is inclusive, evidence-based, and does not single out regional states for special scrutiny."
-        },
-        {
-          id: "disec-tr",
-          code: "TR",
-          name: "Turkey",
-          status: "available",
-          hook: "Turkey will defend the right of every state to modern defence capabilities while supporting a legally binding framework that keeps meaningful human control and closes the loopholes around fully autonomous systems."
-        },
-        {
-          id: "disec-ua",
-          code: "UA",
-          name: "Ukraine",
-          status: "available",
-          hook: "Ukraine knows firsthand what happens when accountability collapses, so we will support clear rules that keep humans in command of force while leaving no ambiguity that aggression and unlawful autonomy carry consequences."
-        },
-        {
-          id: "disec-by",
-          code: "BY",
-          name: "Belarus",
-          status: "available",
-          hook: "Belarus will oppose any treaty shaped as a political instrument against sovereign states, and we will work for equal, verifiable obligations that apply to every military without exception."
-        },
-        {
-          id: "disec-pl",
-          code: "PL",
-          name: "Poland",
-          status: "available",
-          hook: "Poland will support a strong, verifiable instrument on LAWS that keeps human command over lethal force and refuses to let technological gaps become a licence for impunity."
-        },
-        {
-          id: "disec-kp",
-          code: "KP",
-          name: "DPRK (North Korea)",
-          status: "available",
-          hook: "The Democratic People’s Republic of Korea will reject any framework that is used as a pretext for military pressure or interference in the sovereign affairs of states."
-        },
-        {
-          id: "disec-kr",
-          code: "KR",
-          name: "Republic of Korea (South Korea)",
-          status: "available",
-          hook: "The Republic of Korea will back a practical, legally binding framework on military AI that keeps human control, prevents miscalculation, and avoids turning the floor into a platform for strategic rivalry."
-        },
-        {
-          id: "disec-tw",
-          code: "TW",
-          name: "Taiwan (Observer) / Indonesia",
-          status: "available",
-          hook: "This seat will bring the Indo-Pacific’s frontline experience to the committee and push for clear human-control standards, open technical dialogue, and a framework that leaves no region voiceless."
-        },
         {
           id: "disec-br",
           code: "BR",
           name: "Brazil",
+          bloc: "Pro-Treaty Bloc",
           status: "available",
           hook: "Brazil will insist that the rules for military AI are written by the many, not the few, and we support a UN treaty with a strong human-control requirement and capacity-building for developing countries."
         },
@@ -1810,6 +1643,7 @@ const CONFIG = {
           id: "disec-za",
           code: "ZA",
           name: "South Africa",
+          bloc: "Pro-Treaty Bloc",
           status: "available",
           hook: "South Africa will speak for Africa’s demand that the rules on LAWS be written multilaterally and implemented fairly, with human control at the centre and real capacity support for developing states."
         },
@@ -1817,6 +1651,7 @@ const CONFIG = {
           id: "disec-eg",
           code: "EG",
           name: "Egypt",
+          bloc: "Pro-Treaty Bloc",
           status: "available",
           hook: "Egypt will press for a comprehensive, non-discriminatory treaty on LAWS that prevents an unchecked AI arms race and keeps human responsibility clear for every lethal decision."
         },
@@ -1824,13 +1659,103 @@ const CONFIG = {
           id: "disec-ng",
           code: "NG",
           name: "Nigeria",
+          bloc: "Pro-Treaty Bloc",
           status: "available",
           hook: "Nigeria will bring the Global South’s security concerns to the table and demand a binding instrument on military AI that keeps human control, protects civilians, and includes concrete capacity-building commitments."
+        },
+        {
+          id: "disec-pk",
+          code: "PK",
+          name: "Pakistan",
+          bloc: "Pro-Treaty Bloc",
+          status: "available",
+          hook: "Pakistan will not accept a framework that freezes today’s technological hierarchy in place, and we will press for a non-discriminatory treaty that prevents an AI arms race and keeps meaningful human control over the use of force."
+        },
+        {
+          id: "disec-id",
+          code: "ID",
+          name: "Indonesia",
+          bloc: "Pro-Treaty Bloc",
+          status: "available",
+          hook: "Indonesia will speak for the Global South’s right to shape the rules it must live by, backing a UN-centred, legally binding framework that keeps meaningful human control over force and ensures fair access to peaceful technology."
+        },
+        {
+          id: "disec-ch",
+          code: "CH",
+          name: "Switzerland",
+          bloc: "Pro-Treaty Bloc",
+          status: "available",
+          hook: "Switzerland will insist that international humanitarian law remain the foundation of any deal, and we will push for binding rules that keep deliberate human judgement in every use of lethal force."
+        },
+        {
+          id: "disec-ve",
+          code: "VE",
+          name: "Venezuela (Bolivarian Republic of)",
+          bloc: "Pro-Treaty Bloc",
+          status: "available",
+          hook: "Venezuela will reject any framework designed to entrench military dominance, and we will support a universal treaty that keeps meaningful human control over force and offers fair access to peaceful technology."
+        },
+        {
+          id: "disec-ye",
+          code: "YE",
+          name: "Yemen",
+          bloc: "Pro-Treaty Bloc",
+          status: "available",
+          hook: "Yemen knows the cost when weapons outrun accountability, and we will demand a binding treaty on LAWS that puts human control and civilian protection ahead of the interests of arms industries."
+        },
+        {
+          id: "disec-uk",
+          code: "UK",
+          name: "United Kingdom",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "The United Kingdom comes to this floor with a practical test for every proposal — keep a human in the loop and make it verifiable — and we will support ambitious, implementable guardrails, not vague declarations."
+        },
+        {
+          id: "disec-fr",
+          code: "FR",
+          name: "France",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "France believes Europe’s voice must be heard in the room where military AI is written, so we will push for a legally binding instrument with common definitions, meaningful human control, and clear accountability for lethal autonomous weapons."
+        },
+        {
+          id: "disec-de",
+          code: "DE",
+          name: "Germany",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "Germany will support a legally binding instrument that draws a clear line around fully autonomous weapons, because human beings must retain meaningful control and states must be able to verify that they do."
+        },
+        {
+          id: "disec-jp",
+          code: "JP",
+          name: "Japan",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "Japan will work for a treaty that turns human control from a slogan into a standard — clear definitions, strict testing, and an independent review mechanism for every autonomous weapons system."
+        },
+        {
+          id: "disec-ca",
+          code: "CA",
+          name: "Canada",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "Canada will back a treaty with teeth — clear definitions, meaningful human control, and a verification regime — while insisting that allies and rivals alike are bound by the same rules."
+        },
+        {
+          id: "disec-kr",
+          code: "KR",
+          name: "Republic of Korea",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "The Republic of Korea will back a practical, legally binding framework on military AI that keeps human control, prevents miscalculation, and avoids turning the floor into a platform for strategic rivalry."
         },
         {
           id: "disec-au",
           code: "AU",
           name: "Australia",
+          bloc: "Cautious Middle Bloc",
           status: "available",
           hook: "Australia will work for a rigorous, verifiable agreement on LAWS — clear definitions, strong testing standards, and unambiguous human control — that can be implemented in practice, not just praised on paper."
         },
@@ -1838,36 +1763,113 @@ const CONFIG = {
           id: "disec-se",
           code: "SE",
           name: "Sweden",
+          bloc: "Cautious Middle Bloc",
           status: "available",
           hook: "Sweden will champion a legally binding instrument with robust verification and a precautionary approach, because when it comes to lethal autonomy, states must prove safety before they deploy, not after."
         },
         {
-          id: "disec-ch",
-          code: "CH",
-          name: "Switzerland",
+          id: "disec-pl",
+          code: "PL",
+          name: "Poland",
+          bloc: "Cautious Middle Bloc",
           status: "available",
-          hook: "Switzerland will insist that international humanitarian law remain the foundation of any deal, and we will push for binding rules that keep deliberate human judgement in every use of lethal force."
+          hook: "Poland will support a strong, verifiable instrument on LAWS that keeps human command over lethal force and refuses to let technological gaps become a licence for impunity."
+        },
+        {
+          id: "disec-ua",
+          code: "UA",
+          name: "Ukraine",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "Ukraine knows firsthand what happens when accountability collapses, so we will support clear rules that keep humans in command of force while leaving no ambiguity that aggression and unlawful autonomy carry consequences."
+        },
+        {
+          id: "disec-tr",
+          code: "TR",
+          name: "Türkiye",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "Türkiye will defend the right of every state to modern defence capabilities while supporting a legally binding framework that keeps meaningful human control and closes the loopholes around fully autonomous systems."
+        },
+        {
+          id: "disec-sa",
+          code: "SA",
+          name: "Saudi Arabia",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "Saudi Arabia will engage on rules that keep human control at the core of any weapons system, provided the process is inclusive, evidence-based, and does not single out regional states for special scrutiny."
+        },
+        {
+          id: "disec-cn",
+          code: "CN",
+          name: "China",
+          bloc: "Cautious Middle Bloc",
+          status: "available",
+          hook: "China believes the question is not whether to govern military AI, but who writes the rules — we support a UN-centred framework that keeps human control over force and closes the loopholes that let autonomy slip through."
+        },
+        {
+          id: "disec-us",
+          code: "US",
+          name: "United States of America",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "The United States will not sign a blank cheque on autonomy: we will support a binding, verifiable ban on fully autonomous strike systems, provided clear human command-and-control red lines are written into the text."
+        },
+        {
+          id: "disec-ru",
+          code: "RU",
+          name: "Russian Federation",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "The Russian Federation warns against a treaty that targets some militaries while leaving others free to innovate — we will back only clear, universal rules that keep human operators accountable for every use of force."
+        },
+        {
+          id: "disec-il",
+          code: "IL",
+          name: "Israel",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "Israel will not apologise for defending its citizens, but we will engage seriously on a framework that distinguishes lawful precision from unlawful autonomy, with clear human accountability and room for legitimate self-defence."
+        },
+        {
+          id: "disec-in",
+          code: "IN",
+          name: "India",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "India will speak for the Global South’s right to shape the rules it must live by, supporting a consensus-based, legally binding framework on LAWS that keeps human control and closes the accountability gap for military AI."
+        },
+        {
+          id: "disec-kp",
+          code: "KP",
+          name: "Democratic People's Republic of Korea",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "The Democratic People’s Republic of Korea will reject any framework that is used as a pretext for military pressure or interference in the sovereign affairs of states."
+        },
+        {
+          id: "disec-ir",
+          code: "IR",
+          name: "Iran (Islamic Republic of)",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "Iran will resist any framework that lets powerful states write exceptions for themselves, and we will support a universal, verifiable ban on fully autonomous weapons under UN auspices."
+        },
+        {
+          id: "disec-by",
+          code: "BY",
+          name: "Belarus",
+          bloc: "Sceptical Bloc",
+          status: "available",
+          hook: "Belarus will oppose any treaty shaped as a political instrument against sovereign states, and we will work for equal, verifiable obligations that apply to every military without exception."
         },
         {
           id: "disec-sy",
           code: "SY",
-          name: "Syria",
+          name: "Syrian Arab Republic",
+          bloc: "Sceptical Bloc",
           status: "available",
           hook: "Syria will oppose any selective or politicised process and will support a treaty that applies equally to all states, respects sovereignty, and keeps human accountability above technological ambition."
-        },
-        {
-          id: "disec-ye",
-          code: "YE",
-          name: "Yemen",
-          status: "available",
-          hook: "Yemen knows the cost when weapons outrun accountability, and we will demand a binding treaty on LAWS that puts human control and civilian protection ahead of the interests of arms industries."
-        },
-        {
-          id: "disec-ve",
-          code: "VE",
-          name: "Venezuela",
-          status: "available",
-          hook: "Venezuela will reject any framework designed to entrench military dominance, and we will support a universal treaty that keeps meaningful human control over force and offers fair access to peaceful technology."
         }
       ]
     },
@@ -1878,82 +1880,37 @@ const CONFIG = {
       agenda: "Eradicating statelessness and ensuring legal identity in the digital age",
       brief: "Millions live without a legal identity. This committee is designing a digital-age path from statelessness to belonging.",
       totalPortfolios: 30,
-      // Full 30-seat UNHCR matrix · all statuses mirrored from the official sheet.
+      // Full 30-seat UNHCR matrix · 15 Affected & Host States · 6 Reform Champions · 9 Donor & Policy States.
       portfolios: [
-        {
-          id: "unhcr-us",
-          code: "US",
-          name: "United States",
-          status: "available",
-          hook: "The United States will support practical, technology-neutral solutions to statelessness, but any digital identity framework must protect privacy, prevent exclusion, and be built with the countries that host the most displaced people."
-        },
-        {
-          id: "unhcr-de",
-          code: "DE",
-          name: "Germany",
-          status: "available",
-          hook: "Germany will champion a digital-first legal identity system that travels with the displaced, and we will push every state here to turn the 1954 and 1961 Statelessness Conventions from promises into practice."
-        },
         {
           id: "unhcr-tr",
           code: "TR",
-          name: "Turkey",
+          name: "Türkiye",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Türkiye has carried the largest refugee burden for more than a decade and will not accept a text that ignores that reality, so we demand burden-sharing, documentation, and a credible pathway to legal identity for all."
         },
         {
           id: "unhcr-ir",
           code: "IR",
-          name: "Iran",
+          name: "Iran (Islamic Republic of)",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Iran has sheltered millions of displaced Afghans for decades, and we will demand that international responsibility be shared fairly while digital identity systems are made accessible to every displaced person."
-        },
-        {
-          id: "unhcr-co",
-          code: "CO",
-          name: "Colombia",
-          status: "available",
-          hook: "Colombia knows that statelessness can be cured with political will, so we will share our own path to regularisation and call for regional, interoperable digital identity systems that leave no displaced person invisible."
         },
         {
           id: "unhcr-pk",
           code: "PK",
           name: "Pakistan",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Pakistan will press for predictable international burden-sharing and papers that work across borders, because no state should be left to carry the cost of displacement alone and no child should be born stateless."
-        },
-        {
-          id: "unhcr-pl",
-          code: "PL",
-          name: "Poland",
-          status: "available",
-          hook: "Poland has opened its borders and its homes to those fleeing war, and we will call for a rights-based digital identity system that gives every displaced person legal certainty from the day they arrive."
-        },
-        {
-          id: "unhcr-uk",
-          code: "UK",
-          name: "United Kingdom",
-          status: "available",
-          hook: "The United Kingdom will support practical, rights-based action on statelessness, provided digital identity schemes are interoperable, privacy-protecting, and backed by credible development financing."
-        },
-        {
-          id: "unhcr-fr",
-          code: "FR",
-          name: "France",
-          status: "available",
-          hook: "France will push for a binding global compact on legal identity that closes the gap between registration and protection, with special attention to displaced children and people excluded by missing paperwork."
-        },
-        {
-          id: "unhcr-ca",
-          code: "CA",
-          name: "Canada",
-          status: "available",
-          hook: "Canada will back an ambitious, rights-based outcome — universal birth registration, portable digital identity, and a global compact that makes statelessness rare, brief, and always solvable."
         },
         {
           id: "unhcr-jo",
           code: "JO",
           name: "Jordan",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Jordan has shown what hospitality looks like under pressure, and we will insist that host countries receive predictable financing and that every displaced person carries a portable legal identity."
         },
@@ -1961,6 +1918,7 @@ const CONFIG = {
           id: "unhcr-lb",
           code: "LB",
           name: "Lebanon",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Lebanon has hosted displaced families for far longer than its infrastructure can bear, and we demand that registration, birth certificates, and digital identity be treated as urgent humanitarian infrastructure, backed by real international financing."
         },
@@ -1968,6 +1926,7 @@ const CONFIG = {
           id: "unhcr-bd",
           code: "BD",
           name: "Bangladesh",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Bangladesh will not let the world forget that hosting the displaced is not the same as ending their statelessness, and we call for a time-bound pathway to legal identity and citizenship for every person in our camps."
         },
@@ -1975,6 +1934,7 @@ const CONFIG = {
           id: "unhcr-mm",
           code: "MM",
           name: "Myanmar",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Myanmar will oppose any external prescription that infringes sovereignty, while recognising that documentation and citizenship rules must not be used to erase whole communities from legal existence."
         },
@@ -1982,48 +1942,23 @@ const CONFIG = {
           id: "unhcr-af",
           code: "AF",
           name: "Afghanistan",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Afghanistan will remind this Council that displacement begins with conflict and fails when identity systems exclude women, returnees, and families who have lost their documents."
         },
         {
           id: "unhcr-sy",
           code: "SY",
-          name: "Syria",
+          name: "Syrian Arab Republic",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Syria will call for reconstruction of civil records and a practical pathway to replace lost documents, so that displaced families can return with rights, not with new forms of exclusion."
-        },
-        {
-          id: "unhcr-ua",
-          code: "UA",
-          name: "Ukraine",
-          status: "available",
-          hook: "Ukraine knows that war can erase paperwork overnight, and we will press for digital identity and civil registration that continue to function through displacement, occupation, and return."
-        },
-        {
-          id: "unhcr-ve",
-          code: "VE",
-          name: "Venezuela",
-          status: "available",
-          hook: "Venezuela will support regional cooperation on civil registration and urge the international community to address the root causes that force families to leave their homes without documents."
-        },
-        {
-          id: "unhcr-se",
-          code: "SE",
-          name: "Sweden",
-          status: "available",
-          hook: "Sweden will speak plainly: statelessness is a legal vacuum, not a fact of nature, and we support binding national action plans and digital identity systems designed with the displaced, not merely for them."
-        },
-        {
-          id: "unhcr-no",
-          code: "NO",
-          name: "Norway",
-          status: "available",
-          hook: "Norway will back robust financing and measurable national action plans, because statelessness is not inevitable and a well-funded, rights-based identity system can end it within a generation."
         },
         {
           id: "unhcr-sd",
           code: "SD",
           name: "Sudan",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Sudan hosts some of the world’s largest displacement crises and will demand that burden-sharing and digital legal identity be treated as emergency infrastructure, not distant promises."
         },
@@ -2031,6 +1966,7 @@ const CONFIG = {
           id: "unhcr-ss",
           code: "SS",
           name: "South Sudan",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "South Sudan will call for birth registration and nationality procedures that reach people beyond the capital and camps, so that a child’s legal identity does not depend on distance or displacement."
         },
@@ -2038,6 +1974,7 @@ const CONFIG = {
           id: "unhcr-cd",
           code: "CD",
           name: "Democratic Republic of the Congo",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "The Democratic Republic of the Congo will highlight the link between conflict, displacement, and missing civil records, and we call for inclusive legal identity systems that protect the displaced and their hosts alike."
         },
@@ -2045,27 +1982,63 @@ const CONFIG = {
           id: "unhcr-et",
           code: "ET",
           name: "Ethiopia",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Ethiopia has sheltered millions of displaced people and will press for predictable financing, regional cooperation, and digital identity that works for refugees and host communities alike."
-        },
-        {
-          id: "unhcr-ke",
-          code: "KE",
-          name: "Kenya",
-          status: "available",
-          hook: "Kenya has kept its doors open for generations, but responsibility cannot rest on the countries nearest the crisis — we will demand predictable, fair global sharing and a digital legal identity for every displaced child."
         },
         {
           id: "unhcr-ug",
           code: "UG",
           name: "Uganda",
+          bloc: "Affected & Host States",
           status: "available",
           hook: "Uganda gives refugees land, work, and hope, and we will press this Council to match that model with portable digital identity, birth registration, and legal status that survives displacement."
+        },
+        {
+          id: "unhcr-ve",
+          code: "VE",
+          name: "Venezuela (Bolivarian Republic of)",
+          bloc: "Affected & Host States",
+          status: "available",
+          hook: "Venezuela will support regional cooperation on civil registration and urge the international community to address the root causes that force families to leave their homes without documents."
+        },
+        {
+          id: "unhcr-co",
+          code: "CO",
+          name: "Colombia",
+          bloc: "Reform Champions",
+          status: "available",
+          hook: "Colombia knows that statelessness can be cured with political will, so we will share our own path to regularisation and call for regional, interoperable digital identity systems that leave no displaced person invisible."
+        },
+        {
+          id: "unhcr-ke",
+          code: "KE",
+          name: "Kenya",
+          bloc: "Reform Champions",
+          status: "available",
+          hook: "Kenya has kept its doors open for generations, but responsibility cannot rest on the countries nearest the crisis — we will demand predictable, fair global sharing and a digital legal identity for every displaced child."
+        },
+        {
+          id: "unhcr-ua",
+          code: "UA",
+          name: "Ukraine",
+          bloc: "Reform Champions",
+          status: "available",
+          hook: "Ukraine knows that war can erase paperwork overnight, and we will press for digital identity and civil registration that continue to function through displacement, occupation, and return."
+        },
+        {
+          id: "unhcr-pl",
+          code: "PL",
+          name: "Poland",
+          bloc: "Reform Champions",
+          status: "available",
+          hook: "Poland has opened its borders and its homes to those fleeing war, and we will call for a rights-based digital identity system that gives every displaced person legal certainty from the day they arrive."
         },
         {
           id: "unhcr-gr",
           code: "GR",
           name: "Greece",
+          bloc: "Reform Champions",
           status: "available",
           hook: "Greece will speak to the frontline reality of displacement and call for a common European and global system of registration, identification, and fair burden-sharing."
         },
@@ -2073,13 +2046,71 @@ const CONFIG = {
           id: "unhcr-it",
           code: "IT",
           name: "Italy",
+          bloc: "Reform Champions",
           status: "available",
           hook: "Italy will support a practical, humane approach to legal identity that protects privacy, fights trafficking, and ensures that the displaced are not left in legal limbo while states argue over jurisdiction."
+        },
+        {
+          id: "unhcr-us",
+          code: "US",
+          name: "United States of America",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "The United States will support practical, technology-neutral solutions to statelessness, but any digital identity framework must protect privacy, prevent exclusion, and be built with the countries that host the most displaced people."
+        },
+        {
+          id: "unhcr-de",
+          code: "DE",
+          name: "Germany",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "Germany will champion a digital-first legal identity system that travels with the displaced, and we will push every state here to turn the 1954 and 1961 Statelessness Conventions from promises into practice."
+        },
+        {
+          id: "unhcr-uk",
+          code: "UK",
+          name: "United Kingdom",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "The United Kingdom will support practical, rights-based action on statelessness, provided digital identity schemes are interoperable, privacy-protecting, and backed by credible development financing."
+        },
+        {
+          id: "unhcr-fr",
+          code: "FR",
+          name: "France",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "France will push for a binding global compact on legal identity that closes the gap between registration and protection, with special attention to displaced children and people excluded by missing paperwork."
+        },
+        {
+          id: "unhcr-ca",
+          code: "CA",
+          name: "Canada",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "Canada will back an ambitious, rights-based outcome — universal birth registration, portable digital identity, and a global compact that makes statelessness rare, brief, and always solvable."
+        },
+        {
+          id: "unhcr-se",
+          code: "SE",
+          name: "Sweden",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "Sweden will speak plainly: statelessness is a legal vacuum, not a fact of nature, and we support binding national action plans and digital identity systems designed with the displaced, not merely for them."
+        },
+        {
+          id: "unhcr-no",
+          code: "NO",
+          name: "Norway",
+          bloc: "Donor & Policy States",
+          status: "available",
+          hook: "Norway will back robust financing and measurable national action plans, because statelessness is not inevitable and a well-funded, rights-based identity system can end it within a generation."
         },
         {
           id: "unhcr-au",
           code: "AU",
           name: "Australia",
+          bloc: "Donor & Policy States",
           status: "available",
           hook: "Australia will back a rights-based digital identity framework with strong privacy safeguards and will push for fair data governance, equitable burden-sharing, and results that reach the displaced themselves."
         },
@@ -2087,6 +2118,7 @@ const CONFIG = {
           id: "unhcr-in",
           code: "IN",
           name: "India",
+          bloc: "Donor & Policy States",
           status: "available",
           hook: "India, with a billion-plus digital identity story to share and a long tradition of sheltering the displaced, will argue that legal identity must be portable, inclusive, and never a tool of exclusion."
         }
@@ -2921,6 +2953,7 @@ const CONFIG = {
         }
       });
     }
+    return portfolio;
   }
 
   function renderPlacard(options = {}) {
@@ -2997,7 +3030,10 @@ const CONFIG = {
     container.addEventListener("click", (event) => {
       const seat = event.target.closest("[data-portfolio-id]");
       if (!seat) return;
-      selectPortfolio(seat.dataset.portfolioId, { scroll: container === seatGrid });
+      const committee = getCommittee();
+      const portfolio = selectPortfolio(seat.dataset.portfolioId, { scroll: container === seatGrid });
+      if (!committee || !portfolio) return;
+      launchPrefilledForm({ committee, portfolio });
     });
   });
 
@@ -3045,7 +3081,6 @@ const CONFIG = {
   const drawerBackdrop = $("#drawerBackdrop");
   const drawerClose = $("#drawerClose");
   const requestForm = $("#requestForm");
-  const drawerFallback = $("#drawerFallback");
   const drawerCommittee = $("#drawerCommittee");
   const drawerPortfolio = $("#drawerPortfolio");
   const drawerName = $("#drawerName");
@@ -3053,14 +3088,6 @@ const CONFIG = {
   const drawerPhone = $("#drawerPhone");
   const drawerExperience = $("#drawerExperience");
   const drawerNotes = $("#drawerNotes");
-  const drawerSubmitLabel = $("#drawerSubmitLabel");
-  const drawerFine = $("#drawerFine");
-  const drawerSummary = $("#drawerSummary");
-  const emailRequest = $("#emailRequest");
-  const copyRequest = $("#copyRequest");
-  const fallbackBack = $("#fallbackBack");
-  const fallbackTitle = $("#fallbackTitle");
-  const fallbackText = $("#fallbackText");
   const nameError = $("#nameError");
   const emailError = $("#emailError");
 
@@ -3069,37 +3096,31 @@ const CONFIG = {
     return /^https?:\/\//i.test(url) && !/REPLACE_WITH/i.test(url);
   }
 
-  function syncDrawerMode() {
-    if (isFormConfigured()) {
-      drawerSubmitLabel.textContent = "Continue to registration form";
-      drawerFine.textContent = "Opens the official ALMUNsoc Google Form in a new tab. Committee and portfolio are already filled in here.";
-    } else {
-      drawerSubmitLabel.textContent = "Prepare my request";
-      drawerFine.textContent = "Committee and portfolio are already filled in. Next, copy or email your request to the secretariat — we’ll reply within 24 hours.";
-    }
+  function buildFormUrl(context) {
+    const base = String(CONFIG.googleForm.url || "").trim();
+    const prefill = CONFIG.googleForm.prefill || {};
+    const committeeEntry = String(prefill.committee || "").trim();
+    const portfolioEntry = String(prefill.portfolio || "").trim();
+    const committee = encodeURIComponent(committeeLabel(context.committee));
+    const portfolio = encodeURIComponent(context.portfolio.name);
+    return `${base}&${committeeEntry}=${committee}&${portfolioEntry}=${portfolio}`;
   }
 
-  function buildFormUrl(context) {
-    const raw = String(CONFIG.googleForm.url || "").trim();
-    if (!raw) return raw;
-    const target = new URL(raw, window.location.href);
-    const prefill = CONFIG.googleForm.prefill || {};
-    let added = 0;
-    const addParam = (entryKey, value) => {
-      const key = String(entryKey || "").trim();
-      if (!key || value === "" || value == null) return;
-      target.searchParams.set(key, value);
-      added += 1;
-    };
-    addParam(prefill.committee, committeeLabel(context.committee));
-    addParam(prefill.portfolio, context.portfolio.name);
-    addParam(prefill.name, drawerName.value.trim());
-    addParam(prefill.email, drawerEmail.value.trim());
-    addParam(prefill.phone, drawerPhone.value.trim());
-    addParam(prefill.experience, drawerExperience.value);
-    addParam(prefill.notes, drawerNotes.value.trim());
-    if (added && !target.searchParams.has("usp")) target.searchParams.set("usp", "pp_url");
-    return target.toString();
+  function openFormInNewTab(url) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  function launchPrefilledForm(context) {
+    if (!isFormConfigured()) return false;
+    openFormInNewTab(buildFormUrl(context));
+    showToast("Opening the official registration form in a new tab…");
+    return true;
   }
 
   function openDrawer(options = {}) {
@@ -3118,7 +3139,6 @@ const CONFIG = {
 
     state.drawerContext = { committee, portfolio };
     state.drawerTrigger = options.trigger || document.activeElement;
-    syncDrawerMode();
 
     const meta = statusMeta(portfolio.status);
     const seatNumber = pad2(committee.portfolios.indexOf(portfolio) + 1);
@@ -3137,8 +3157,6 @@ const CONFIG = {
     drawerCommittee.value = committeeLabel(committee);
     drawerPortfolio.value = `${portfolio.name} (Seat ${seatNumber} of ${total})`;
 
-    requestForm.hidden = false;
-    drawerFallback.hidden = true;
     clearFieldError(drawerName, nameError);
     clearFieldError(drawerEmail, emailError);
 
@@ -3216,45 +3234,6 @@ const CONFIG = {
     return valid;
   }
 
-  function buildRequestSummary(context) {
-    const { committee, portfolio } = context;
-    const seatNumber = pad2(committee.portfolios.indexOf(portfolio) + 1);
-    const total = committee.totalPortfolios || committee.portfolios.length;
-    const meta = statusMeta(portfolio.status);
-    const lines = [
-      `Portfolio request — ${CONFIG.event.name}`,
-      "",
-      `Committee: ${committee.code} — ${committee.name}`,
-      `Portfolio: ${portfolio.name} (Seat ${seatNumber} of ${total})`
-    ];
-    if (portfolio.bloc) lines.push(`Bloc: ${portfolio.bloc}`);
-    lines.push(
-      `Current status: ${meta.label}`,
-      "",
-      `Name: ${drawerName.value.trim()}`,
-      `Email: ${drawerEmail.value.trim()}`
-    );
-    const phone = drawerPhone.value.trim();
-    if (phone) lines.push(`Phone: ${phone}`);
-    lines.push(`MUN experience: ${drawerExperience.value}`);
-    const notes = drawerNotes.value.trim();
-    if (notes) lines.push(`Questions / access needs: ${notes}`);
-    lines.push("", "Please consider this my request for the portfolio above. I understand my seat is confirmed only after the secretariat replies.");
-    return lines.join("\n");
-  }
-
-  function showFallback(context) {
-    const summary = buildRequestSummary(context);
-    drawerSummary.textContent = summary;
-    emailRequest.href = `mailto:${CONFIG.contact.email}?subject=${encodeURIComponent(`Portfolio request — ${context.committee.code} · ${context.portfolio.name}`)}&body=${encodeURIComponent(summary)}`;
-    fallbackTitle.textContent = `Your request for ${context.portfolio.name} is ready.`;
-    fallbackText.textContent = "Send it straight to the secretariat by email, or copy it for later. We’ll reply within 24 hours and hold your place in the queue.";
-    requestForm.hidden = true;
-    drawerFallback.hidden = false;
-    copyRequest.focus({ preventScroll: true });
-    announce("Request summary ready. Copy it or email the secretariat.");
-  }
-
   document.addEventListener("click", (event) => {
     const opener = event.target.closest("[data-open-drawer]");
     if (opener) {
@@ -3303,37 +3282,9 @@ const CONFIG = {
     if (!validateForm()) return;
     const context = state.drawerContext;
     if (!context) return;
-
-    if (isFormConfigured()) {
-      const url = buildFormUrl(context);
-      const link = document.createElement("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      showToast("Opening the official registration form in a new tab…");
-    } else {
-      showFallback(context);
+    if (!launchPrefilledForm(context)) {
+      showToast("The registration form is not configured yet.");
     }
-  });
-
-  copyRequest.addEventListener("click", () => {
-    copyText(drawerSummary.textContent).then((ok) => {
-      if (ok) {
-        flashCopyButton(copyRequest, "Copied");
-        showToast("Request summary copied to clipboard.");
-      } else {
-        showToast("Couldn’t copy automatically — select the summary text and copy it.");
-      }
-    });
-  });
-
-  fallbackBack.addEventListener("click", () => {
-    drawerFallback.hidden = true;
-    requestForm.hidden = false;
-    drawerName.focus({ preventScroll: true });
   });
 
   drawer.addEventListener("keydown", (event) => {
@@ -3422,7 +3373,6 @@ const CONFIG = {
   /* ---------- Boot ---------- */
   initCountdown();
   initPlacardTilt();
-  syncDrawerMode();
   syncStageHint();
   selectCommittee("disec", { initial: true });
 })();
