@@ -966,7 +966,7 @@ main:focus { outline: none; }
         <a href="./delegate-handbook.pdf" target="_blank" rel="noopener">Handbook</a>
       </nav>
       <div class="header__actions">
-        <a class="btn btn--small btn--gold header__cta" href="https://docs.google.com/forms/d/e/1FAIpQLScwRxmhH4Nia40KvbDlaK-44BZnKIBFolhP1qPXWAd-M-WqcQ/viewform?usp=pp_url" target="_blank" rel="noopener noreferrer">Request a seat</a>
+        <a class="btn btn--small btn--gold header__cta" href="https://forms.gle/iZGwZUXsiCYjNcUU6" target="_blank" rel="noopener noreferrer">Request a seat</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">
           <span class="nav-toggle__bar" aria-hidden="true"></span>
           <span class="nav-toggle__bar" aria-hidden="true"></span>
@@ -1528,7 +1528,7 @@ main:focus { outline: none; }
           <span id="drawerSubmitLabel">Continue to registration form</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
         </button>
-        <p class="drawer__fine" id="drawerFine">Opens the official ALMUNsoc Google Form in a new tab. Committee and portfolio are already filled in here.</p>
+        <p class="drawer__fine" id="drawerFine">Opens the official ALMUNsoc registration form in a new tab.</p>
       </form>
     </div>
     <footer class="drawer__foot">
@@ -1549,12 +1549,8 @@ main:focus { outline: none; }
    --------------------------------------------------------------------------
    1. GOOGLE FORM
       • Paste your Google Form share link into `googleForm.url` below.
-      • Available and pending seat clicks open the form in a new tab with
-        Committee and Portfolio pre-filled from `googleForm.prefill`. Open your
-        Google Form → ⋮ → "Get pre-filled link", fill in dummy answers for
-        Committee Preference 1 and Portfolio Preference 1, click "Get link",
-        then paste each `entry.XXXXXXX` key into `googleForm.prefill` below. For
-        dropdown questions, the option text must match exactly.
+      • All "Request a seat" links, portfolio requests and available/pending
+        seat clicks open the registration form in a new tab.
 
    2. PORTFOLIOS
       • Each committee holds its full 30-seat matrix (90 seats total), loaded
@@ -1562,7 +1558,7 @@ main:focus { outline: none; }
       • Every committee seat carries a `bloc` label shown on its card, tooltip,
         placard and drawer ticket.
       • `status` must be one of: "available" | "pending" | "allotted".
-        "available" and "pending" seats open the pre-filled form; "allotted"
+        "available" and "pending" seats open the registration form; "allotted"
         (Taken/Allotted in the matrix) renders disabled and cannot be requested.
       • `id` must be unique within the site (the drawer tracks the selection by it).
       • `code` is the short 2–4 character token shown inside the seat / placard.
@@ -1587,13 +1583,8 @@ const CONFIG = {
   },
 
   googleForm: {
-    // Official registration form (pre-filled on seat click):
-    url: "https://docs.google.com/forms/d/e/1FAIpQLScwRxmhH4Nia40KvbDlaK-44BZnKIBFolhP1qPXWAd-M-WqcQ/viewform?usp=pp_url",
-    // Entry IDs from Google Forms → "Get pre-filled link":
-    prefill: {
-      committee: "entry.1582078584",
-      portfolio: "entry.40338408"
-    }
+    // Official registration form:
+    url: "https://forms.gle/iZGwZUXsiCYjNcUU6"
   },
 
   statusMeta: {
@@ -3051,7 +3042,7 @@ const CONFIG = {
       const committee = getCommittee();
       const portfolio = selectPortfolio(seat.dataset.portfolioId, { scroll: container === seatGrid });
       if (!committee || !portfolio) return;
-      launchPrefilledForm({ committee, portfolio });
+      launchRegistrationForm();
     });
   });
 
@@ -3114,14 +3105,8 @@ const CONFIG = {
     return /^https?:\/\//i.test(url) && !/REPLACE_WITH/i.test(url);
   }
 
-  function buildFormUrl(context) {
-    const base = String(CONFIG.googleForm.url || "").trim();
-    const prefill = CONFIG.googleForm.prefill || {};
-    const committeeEntry = String(prefill.committee || "").trim();
-    const portfolioEntry = String(prefill.portfolio || "").trim();
-    const committee = encodeURIComponent(committeeLabel(context.committee));
-    const portfolio = encodeURIComponent(context.portfolio.name);
-    return `${base}&${committeeEntry}=${committee}&${portfolioEntry}=${portfolio}`;
+  function registrationFormUrl() {
+    return String(CONFIG.googleForm.url || "").trim();
   }
 
   function openFormInNewTab(url) {
@@ -3134,9 +3119,9 @@ const CONFIG = {
     link.remove();
   }
 
-  function launchPrefilledForm(context) {
+  function launchRegistrationForm() {
     if (!isFormConfigured()) return false;
-    openFormInNewTab(buildFormUrl(context));
+    openFormInNewTab(registrationFormUrl());
     showToast("Opening the official registration form in a new tab…");
     return true;
   }
@@ -3300,7 +3285,7 @@ const CONFIG = {
     if (!validateForm()) return;
     const context = state.drawerContext;
     if (!context) return;
-    if (!launchPrefilledForm(context)) {
+    if (!launchRegistrationForm()) {
       showToast("The registration form is not configured yet.");
     }
   });
