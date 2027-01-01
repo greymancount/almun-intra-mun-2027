@@ -1476,6 +1476,8 @@ main:focus { outline: none; }
       • `status` must be one of: "available" | "pending" | "allotted".
         "available" and "pending" seats can be selected; "allotted"
         (Taken/Allotted in the matrix) renders disabled and cannot be selected.
+      • Live seat statuses are refreshed on page load from portfolios.json
+        (cache-busted) and override the inline values when available.
       • `id` must be unique within the site (seat selection tracks it by id).
       • `code` is the short 2–4 character token shown inside the seat / placard.
       • `hook` should be ONE ready-to-speak sentence for that country or party.
@@ -2354,6 +2356,57 @@ const CONFIG = {
     return Boolean(portfolio) && portfolio.status === "allotted";
   }
 
+  /* ---------- Live seat sync (portfolios.json) ---------- */
+  function applyPortfolioData(data) {
+    if (!data || typeof data !== "object" || !data.committees || typeof data.committees !== "object") return false;
+    let changed = false;
+    Object.keys(CONFIG.committees).forEach((key) => {
+      const committee = CONFIG.committees[key];
+      const incoming = data.committees[key];
+      if (!committee || !Array.isArray(committee.portfolios) || !committee.portfolios.length) return;
+      if (!incoming || !Array.isArray(incoming.portfolios)) return;
+      const incomingById = new Map();
+      incoming.portfolios.forEach((portfolio) => {
+        if (portfolio && typeof portfolio.id === "string") incomingById.set(portfolio.id, portfolio);
+      });
+      committee.portfolios.forEach((portfolio) => {
+        const live = incomingById.get(portfolio.id);
+        if (!live) return;
+        ["code", "name", "bloc", "hook"].forEach((field) => {
+          if (typeof live[field] === "string" && live[field] !== portfolio[field]) {
+            portfolio[field] = live[field];
+            changed = true;
+          }
+        });
+        if (["available", "pending", "allotted"].includes(live.status) && live.status !== portfolio.status) {
+          portfolio.status = live.status;
+          changed = true;
+        }
+      });
+    });
+    return changed;
+  }
+
+  async function syncPortfoliosFromJson() {
+    try {
+      const response = await fetch(`portfolios.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!applyPortfolioData(data)) return;
+      const committee = getCommittee();
+      if (!committee || !committee.portfolios.length) return;
+      const selected = getPortfolio(committee, state.selectedId);
+      if (!selected || isDisabledPortfolio(selected)) {
+        const firstAvailable = committee.portfolios.find((portfolio) => !isDisabledPortfolio(portfolio));
+        state.selectedId = firstAvailable ? firstAvailable.id : (committee.portfolios[0] ? committee.portfolios[0].id : null);
+      }
+      renderFloor();
+      renderPlacard({ animate: false });
+    } catch (error) {
+      console.warn("Using built-in portfolio data; could not load portfolios.json.", error);
+    }
+  }
+
   function committeeLabel(committee) {
     return `${committee.code} — ${committee.name}`;
   }
@@ -3108,6 +3161,7 @@ const CONFIG = {
   initPlacardTilt();
   syncStageHint();
   selectCommittee("disec", { initial: true });
+  syncPortfoliosFromJson();
 })();
 
 </script>

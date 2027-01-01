@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10271f">
+  <title>Seat Manager — ALMUN Intra MUN 2027</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #f2f5f3;
+      color: #17211c;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    button, input { font: inherit; }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e8eeea;
+      color: #1c3a2b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      padding: 18px 0 20px;
+      background: linear-gradient(135deg, #10271f 0%, #173a2d 100%);
+      border-bottom: 3px solid #d4af37;
+      color: #f4f1e7;
+    }
+    .topbar__row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar__link {
+      display: inline-block;
+      margin-bottom: 4px;
+      color: #e5c77b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .topbar__link:hover { text-decoration: underline; }
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .topbar__sub {
+      margin: 4px 0 0;
+      color: rgba(244, 241, 231, 0.74);
+      font-size: 0.86rem;
+    }
+    .counter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: none;
+      min-width: 154px;
+      margin-left: auto;
+      padding: 8px 16px 10px;
+      border: 1px solid rgba(229, 199, 123, 0.45);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .counter__value {
+      color: #f8f5ec;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .counter__value strong { color: #86efac; font-size: 1.55rem; }
+    .counter__label {
+      color: #e5c77b;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .search {
+      position: relative;
+      margin-top: 16px;
+    }
+    .search svg {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 20px;
+      height: 20px;
+      transform: translateY(-50%);
+      color: #65756a;
+      pointer-events: none;
+    }
+    .search input {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px 12px 44px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      background: #fbfdfb;
+      color: #17211c;
+      font-size: 1rem;
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .search input::placeholder { color: #738178; }
+    .search input:focus-visible {
+      outline: 3px solid rgba(229, 199, 123, 0.8);
+      outline-offset: 2px;
+      border-color: #e5c77b;
+    }
+
+    /* ---------- Main ---------- */
+    main { padding-top: 18px; padding-bottom: 40px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 60px;
+      padding: 10px 8px;
+      border: 1px solid #cfd8d1;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #33443a;
+      font-size: clamp(0.78rem, 2.4vw, 1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tab:hover { border-color: #8ba696; }
+    .tab:focus-visible { outline: 3px solid #e5c77b; outline-offset: 2px; }
+    .tab.is-active {
+      border-color: #143a2b;
+      background: #143a2b;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(20, 58, 43, 0.18);
+    }
+    .tab__count { font-weight: 600; opacity: 0.82; white-space: nowrap; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 10px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 1px solid #cfd8d1;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #415247;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .pill:hover { border-color: #8ba696; }
+    .pill:focus-visible { outline: 3px solid #e5c77b; outline-offset: 2px; }
+    .pill.is-active {
+      border-color: #1c4635;
+      background: #1c4635;
+      color: #ffffff;
+    }
+    .result-count {
+      min-height: 1.35em;
+      margin: 2px 0 12px;
+      color: #5c6d62;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 16px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:focus-visible { outline: 3px solid #e5c77b; outline-offset: 2px; }
+    .btn:disabled { cursor: wait; opacity: 0.62; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn--reset {
+      border-color: #d9b650;
+      background: #fffdf5;
+      color: #745808;
+    }
+    .btn--reset:hover { background: #fff7dc; border-color: #c49a24; }
+    .btn--download {
+      border-color: #bfcac2;
+      background: #ffffff;
+      color: #1d3a2b;
+    }
+    .btn--download:hover { background: #f5f8f6; border-color: #95aa9d; }
+    .btn--publish {
+      border-color: #143a2b;
+      background: linear-gradient(180deg, #1b4a37 0%, #143a2b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(20, 58, 43, 0.2);
+    }
+    .btn--publish:hover:not(:disabled) { background: #0e2c20; transform: translateY(-1px); }
+
+    /* ---------- Portfolio grid ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+      gap: 12px;
+    }
+    .seat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      min-height: 138px;
+      padding: 15px 16px;
+      border: 2px solid;
+      border-radius: 14px;
+      text-align: left;
+      color: #17211c;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .seat-card:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(15, 35, 25, 0.1); }
+    .seat-card:active { transform: scale(0.988); }
+    .seat-card:focus-visible { outline: 3px solid #143a2b; outline-offset: 2px; }
+    .seat-card--available {
+      border-color: #2ca85c;
+      background: #e9f9ef;
+    }
+    .seat-card--available .seat-card__code { background: #c9f0d7; color: #0c5a2b; }
+    .seat-card--available .seat-card__badge { background: #15803d; color: #ffffff; }
+    .seat-card--available .seat-card__name { color: #0d3b22; }
+    .seat-card--available .seat-card__bloc { color: #416b54; }
+    .seat-card--allotted {
+      border-color: #dc4c46;
+      background: #fdecec;
+    }
+    .seat-card--allotted .seat-card__code { background: #f8cfcd; color: #8b1e1e; }
+    .seat-card--allotted .seat-card__badge { background: #b91c1c; color: #ffffff; }
+    .seat-card--allotted .seat-card__name { color: #5c1515; }
+    .seat-card--allotted .seat-card__bloc { color: #804f4b; }
+    .seat-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .seat-card__code {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+    }
+    .seat-card__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .seat-card__name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .seat-card__bloc {
+      margin-top: auto;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .empty {
+      margin: 0;
+      padding: 32px 20px;
+      border: 1px dashed #b9c8be;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #5c6d62;
+      text-align: center;
+    }
+
+    /* ---------- Save panel ---------- */
+    .save-panel {
+      margin-top: 26px;
+      padding: 18px;
+      border: 1px solid #d9e2db;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 4px 18px rgba(20, 40, 30, 0.05);
+    }
+    .save-panel h2 { margin: 0 0 4px; font-size: 1.12rem; }
+    .save-panel__head p { margin: 0; color: #5c6d62; font-size: 0.86rem; }
+    .settings {
+      margin-top: 14px;
+      border: 1px solid #d9e2db;
+      border-radius: 12px;
+      background: #f8faf8;
+      overflow: hidden;
+    }
+    .settings summary {
+      padding: 12px 14px;
+      color: #1b3e2e;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .settings summary:hover { background: #f0f6f2; }
+    .settings summary:focus-visible { outline: 3px solid #e5c77b; outline-offset: -3px; }
+    .settings[open] summary { border-bottom: 1px solid #d9e2db; }
+    .settings__body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      color: #3b4d42;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #c5d1c8;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #17211c;
+      font-size: 1rem;
+      line-height: 1.2;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input:focus-visible { outline: 2px solid #1c4635; outline-offset: 1px; border-color: #1c4635; }
+    .settings__note {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: #58685e;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .save-panel__actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .status {
+      min-height: 1.25em;
+      margin: 12px 0 0;
+      color: #5c6d62;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .status.is-success { color: #166534; }
+    .status.is-error { color: #b91c1c; }
+    .status.is-info { color: #2f4f3f; }
+    .admin-footer {
+      margin-top: 20px;
+      color: #66766c;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .admin-footer p { margin: 0; }
+
+    @media (max-width: 620px) {
+      .settings__body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 14px; }
+      .topbar { padding: 14px 0 16px; }
+      .counter { min-width: 130px; padding: 6px 11px 8px; }
+      .counter__value { font-size: 1.15rem; }
+      .counter__value strong { font-size: 1.35rem; }
+      .tabs { gap: 6px; }
+      .tab { min-height: 56px; padding: 9px 4px; font-size: 0.76rem; gap: 2px 4px; }
+      .toolbar { align-items: stretch; }
+      .toolbar .btn { width: 100%; }
+      .save-panel { padding: 15px 14px; }
+      .save-panel__actions { grid-template-columns: 1fr; }
+      .seat-card { min-height: 124px; padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar__row">
+        <div>
+          <a class="topbar__link" href="./index.html">← Main site</a>
+          <h1>Seat Manager</h1>
+          <p class="topbar__sub">ALMUN Intra MUN 2027 · 90 portfolios</p>
+        </div>
+        <div class="counter" aria-live="polite" aria-atomic="true">
+          <span class="counter__value"><strong id="totalAvailable">–</strong> / <span id="totalSeats">–</span></span>
+          <span class="counter__label">Available</span>
+        </div>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="M15.6 15.6L21 21"/></svg>
+        <input id="searchInput" type="search" placeholder="Search portfolios by name…" aria-label="Search portfolios by name" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" id="committeeTabs" role="tablist" aria-label="Committees"></nav>
+
+    <div class="toolbar">
+      <div class="pills" id="filterPills" role="group" aria-label="Filter by status">
+        <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-filter="available" aria-pressed="false">Available Only</button>
+        <button class="pill" type="button" data-filter="allotted" aria-pressed="false">Allotted Only</button>
+      </div>
+      <button class="btn btn--reset" id="markAllAvailable" type="button">Mark All Available</button>
+    </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <section class="grid" id="portfolioGrid" role="tabpanel" aria-live="off"></section>
+    <p class="empty" id="emptyState" hidden>No portfolios match your search or filter.</p>
+
+    <section class="save-panel" aria-labelledby="saveTitle">
+      <div class="save-panel__head">
+        <h2 id="saveTitle">Save changes</h2>
+        <p>Download the JSON for a manual commit, or publish it directly to <code>main</code>.</p>
+      </div>
+
+      <details class="settings" id="githubSettings">
+        <summary>GitHub Settings</summary>
+        <div class="settings__body">
+          <label class="field" for="repoInput">
+            <span>Repository (owner/repo)</span>
+            <input id="repoInput" type="text" placeholder="owner/repo" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field" for="tokenInput">
+            <span>GitHub Personal Access Token</span>
+            <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+          </label>
+          <p class="settings__note">Saved only in this browser’s <code>localStorage</code> and never written into the repository. Use a fine-grained token with <strong>Contents: Read and write</strong> access to this repository.</p>
+        </div>
+      </details>
+
+      <div class="save-panel__actions">
+        <button class="btn btn--download" id="downloadButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+          Download portfolios.json
+        </button>
+        <button class="btn btn--publish" id="publishButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9m0 0l-4 4m4-4l4 4M5 4h14"/></svg>
+          <span id="publishLabel">Publish Live to GitHub</span>
+        </button>
+      </div>
+      <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="admin-footer">
+      <p>Loads <code>portfolios.json</code> with cache busting. The main site refreshes the same file on every page load, so published changes appear on refresh.</p>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const STORAGE_KEYS = {
+      repo: "almunSeatManager.repo",
+      token: "almunSeatManager.token"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const els = {
+      totalAvailable: $("#totalAvailable"),
+      totalSeats: $("#totalSeats"),
+      searchInput: $("#searchInput"),
+      tabs: $("#committeeTabs"),
+      filterPills: $("#filterPills"),
+      markAllAvailable: $("#markAllAvailable"),
+      resultCount: $("#resultCount"),
+      grid: $("#portfolioGrid"),
+      emptyState: $("#emptyState"),
+      settings: $("#githubSettings"),
+      repoInput: $("#repoInput"),
+      tokenInput: $("#tokenInput"),
+      downloadButton: $("#downloadButton"),
+      publishButton: $("#publishButton"),
+      publishLabel: $("#publishLabel"),
+      statusMessage: $("#statusMessage")
+    };
+
+    const state = {
+      data: null,
+      activeCommittee: null,
+      filter: "all",
+      query: "",
+      publishInFlight: false
+    };
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function normalize(value) {
+      return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    }
+
+    function isAvailable(portfolio) {
+      return Boolean(portfolio) && portfolio.status === "available";
+    }
+
+    function committeeKeys() {
+      if (!state.data || !state.data.committees || typeof state.data.committees !== "object") return [];
+      return Object.keys(state.data.committees).filter((key) => {
+        const committee = state.data.committees[key];
+        return committee && Array.isArray(committee.portfolios) && committee.portfolios.length > 0;
+      });
+    }
+
+    function activeCommittee() {
+      return state.data && state.activeCommittee ? state.data.committees[state.activeCommittee] : null;
+    }
+
+    function committeeStats(key) {
+      const committee = state.data && state.data.committees ? state.data.committees[key] : null;
+      const list = committee && Array.isArray(committee.portfolios) ? committee.portfolios : [];
+      return {
+        available: list.filter(isAvailable).length,
+        total: list.length
+      };
+    }
+
+    function totals() {
+      return committeeKeys().reduce((acc, key) => {
+        const stats = committeeStats(key);
+        acc.available += stats.available;
+        acc.total += stats.total;
+        return acc;
+      }, { available: 0, total: 0 });
+    }
+
+    function findPortfolio(id) {
+      for (const key of committeeKeys()) {
+        const portfolio = state.data.committees[key].portfolios.find((item) => item.id === id);
+        if (portfolio) return portfolio;
+      }
+      return null;
+    }
+
+    function setStatus(message, tone) {
+      els.statusMessage.textContent = message || "";
+      els.statusMessage.classList.remove("is-success", "is-error", "is-info");
+      if (tone) els.statusMessage.classList.add(`is-${tone}`);
+    }
+
+    function renderCounters() {
+      const all = totals();
+      els.totalAvailable.textContent = String(all.available);
+      els.totalSeats.textContent = String(all.total);
+
+      els.tabs.innerHTML = committeeKeys().map((key) => {
+        const committee = state.data.committees[key];
+        const stats = committeeStats(key);
+        const active = key === state.activeCommittee;
+        const code = committee.code || key.toUpperCase();
+        return `<button class="tab${active ? " is-active" : ""}" type="button" role="tab" id="tab-${escapeHtml(key)}" aria-selected="${active}" aria-controls="portfolioGrid" tabindex="${active ? "0" : "-1"}" data-committee="${escapeHtml(key)}" title="${escapeHtml(committee.name || code)}"><span>${escapeHtml(code)}</span> <span class="tab__count">(${stats.available}/${stats.total})</span></button>`;
+      }).join("");
+
+      if (activeCommittee()) els.grid.setAttribute("aria-labelledby", `tab-${state.activeCommittee}`);
+    }
+
+    function renderGrid() {
+      const committee = activeCommittee();
+      if (!committee) return;
+      const list = committee.portfolios;
+      const query = normalize(state.query);
+      const code = committee.code || state.activeCommittee.toUpperCase();
+
+      const visible = list.filter((portfolio) => {
+        if (state.filter === "available" && !isAvailable(portfolio)) return false;
+        if (state.filter === "allotted" && isAvailable(portfolio)) return false;
+        if (query) {
+          const haystack = `${normalize(portfolio.name)} ${normalize(portfolio.code)}`;
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      els.resultCount.textContent = `Showing ${visible.length} of ${list.length} portfolios in ${code}`;
+      els.grid.hidden = visible.length === 0;
+      els.emptyState.hidden = visible.length !== 0;
+      if (!visible.length) {
+        els.grid.innerHTML = "";
+        return;
+      }
+
+      els.grid.innerHTML = visible.map((portfolio) => {
+        const available = isAvailable(portfolio);
+        const stateLabel = available ? "Available" : "Allotted";
+        const nextLabel = available ? "mark allotted" : "mark available";
+        return `<button class="seat-card seat-card--${available ? "available" : "allotted"}" type="button" data-id="${escapeHtml(portfolio.id)}" title="Click to ${nextLabel}" aria-label="${escapeHtml(portfolio.name)}, ${stateLabel}. Click to ${nextLabel}.">
+          <span class="seat-card__top">
+            <span class="seat-card__code">${escapeHtml(portfolio.code || "")}</span>
+            <span class="seat-card__badge">${available ? "AVAILABLE" : "ALLOTTED"}</span>
+          </span>
+          <span class="seat-card__name">${escapeHtml(portfolio.name)}</span>
+          ${portfolio.bloc ? `<span class="seat-card__bloc">${escapeHtml(portfolio.bloc)}</span>` : ""}
+        </button>`;
+      }).join("");
+    }
+
+    function syncFilterPills() {
+      els.filterPills.querySelectorAll(".pill").forEach((pill) => {
+        const active = pill.dataset.filter === state.filter;
+        pill.classList.toggle("is-active", active);
+        pill.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function selectCommittee(key) {
+      if (!state.data || !state.data.committees[key]) return;
+      state.activeCommittee = key;
+      renderCounters();
+      renderGrid();
+    }
+
+    function togglePortfolio(id) {
+      const portfolio = findPortfolio(id);
+      if (!portfolio) return;
+      const hadFocus = els.grid.contains(document.activeElement);
+      portfolio.status = isAvailable(portfolio) ? "allotted" : "available";
+      state.data.updatedAt = new Date().toISOString();
+      renderCounters();
+      renderGrid();
+      if (hadFocus) {
+        const cards = Array.from(els.grid.querySelectorAll(".seat-card"));
+        const sameCard = cards.find((card) => card.dataset.id === id);
+        (sameCard || cards[0] || els.markAllAvailable).focus({ preventScroll: true });
+      }
+    }
+
+    function serializeData() {
+      if (!state.data) return null;
+      state.data.updatedAt = new Date().toISOString();
+      return JSON.stringify(state.data, null, 2) + "\n";
+    }
+
+    function downloadJson() {
+      const json = serializeData();
+      if (!json) return;
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "portfolios.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("Downloaded portfolios.json. Upload it to the repository root to update the site.", "success");
+    }
+
+    function utf8ToBase64(text) {
+      const bytes = new TextEncoder().encode(text);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let index = 0; index < bytes.length; index += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(index, index + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    async function githubRequest(url, options, token) {
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...((options && options.body) ? { "Content-Type": "application/json" } : {}),
+        ...((options && options.headers) || {})
+      };
+      return fetch(url, { ...(options || {}), headers, cache: "no-store" });
+    }
+
+    async function githubErrorMessage(response) {
+      let detail = "";
+      try {
+        const body = await response.json();
+        if (body && typeof body.message === "string") detail = body.message;
+      } catch (error) { /* response may not be JSON */ }
+      if (response.status === 401) return "GitHub rejected the token (401). Check that it is valid and has Contents: Read and write access.";
+      if (response.status === 403) return `GitHub refused access (403)${detail ? `: ${detail}` : ""}. Check the token’s repository permissions.`;
+      if (response.status === 404) return "Repository or portfolios.json was not found (404). Check owner/repo and token access.";
+      return `GitHub request failed (${response.status})${detail ? `: ${detail}` : ""}.`;
+    }
+
+    async function publishToGitHub() {
+      if (state.publishInFlight || !state.data) return;
+      const repoValue = els.repoInput.value.trim();
+      const token = els.tokenInput.value.trim();
+
+      if (!repoValue || !token) {
+        els.settings.open = true;
+        setStatus("Enter your repository (owner/repo) and GitHub token in GitHub Settings first.", "error");
+        (!repoValue ? els.repoInput : els.tokenInput).focus();
+        return;
+      }
+
+      const repoMatch = repoValue.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+      if (!repoMatch) {
+        els.settings.open = true;
+        setStatus("Repository must be in owner/repo format.", "error");
+        els.repoInput.focus();
+        return;
+      }
+
+      const [, owner, repo] = repoMatch;
+      try {
+        localStorage.setItem(STORAGE_KEYS.repo, repoValue);
+        localStorage.setItem(STORAGE_KEYS.token, token);
+      } catch (error) { /* storage can be unavailable in private contexts */ }
+
+      const json = serializeData();
+      if (!json) return;
+      const content = utf8ToBase64(json);
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/portfolios.json`;
+
+      state.publishInFlight = true;
+      els.publishButton.disabled = true;
+      els.publishLabel.textContent = "Publishing…";
+      setStatus(`Publishing to ${owner}/${repo} on main…`, "info");
+
+      try {
+        let sha = null;
+        let response = await githubRequest(`${apiUrl}?ref=main`, { method: "GET" }, token);
+        if (response.status === 200) {
+          const meta = await response.json();
+          sha = meta && meta.sha ? meta.sha : null;
+        } else if (response.status !== 404) {
+          throw new Error(await githubErrorMessage(response));
+        }
+
+        const body = {
+          message: "Update seat availability",
+          content,
+          branch: "main"
+        };
+        if (sha) body.sha = sha;
+
+        response = await githubRequest(apiUrl, { method: "PUT", body: JSON.stringify(body) }, token);
+
+        if (response.status === 409) {
+          const freshLookup = await githubRequest(`${apiUrl}?ref=main`, { method: "GET" }, token);
+          if (freshLookup.ok) {
+            const freshMeta = await freshLookup.json();
+            if (freshMeta && freshMeta.sha) {
+              response = await githubRequest(apiUrl, {
+                method: "PUT",
+                body: JSON.stringify({ ...body, sha: freshMeta.sha })
+              }, token);
+            }
+          }
+        }
+
+        if (!response.ok) throw new Error(await githubErrorMessage(response));
+        const result = await response.json();
+        const commitSha = result && result.commit && result.commit.sha ? result.commit.sha.slice(0, 7) : "";
+        setStatus(`Published to ${owner}/${repo} on main${commitSha ? ` (commit ${commitSha})` : ""}. Refresh the main site to see the new seat statuses.`, "success");
+      } catch (error) {
+        const message = error && error.message ? error.message : "Check your connection and token permissions.";
+        setStatus(`Publish failed: ${message}`, "error");
+      } finally {
+        state.publishInFlight = false;
+        els.publishButton.disabled = false;
+        els.publishLabel.textContent = "Publish Live to GitHub";
+      }
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch(`portfolios.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data || typeof data !== "object" || !data.committees || typeof data.committees !== "object") {
+          throw new Error("Invalid portfolios.json format");
+        }
+        const keys = Object.keys(data.committees).filter((key) => {
+          const committee = data.committees[key];
+          return committee && Array.isArray(committee.portfolios) && committee.portfolios.length > 0;
+        });
+        if (!keys.length) throw new Error("No portfolios found");
+        state.data = data;
+        state.activeCommittee = keys[0];
+        renderCounters();
+        syncFilterPills();
+        renderGrid();
+      } catch (error) {
+        const message = error && error.message ? error.message : "Unknown error";
+        setStatus(`Could not load portfolios.json: ${message}`, "error");
+        els.resultCount.textContent = "";
+        els.grid.innerHTML = "";
+        els.grid.hidden = true;
+        els.emptyState.hidden = false;
+        els.emptyState.textContent = "Could not load portfolios.json. Make sure this dashboard is served from the site root.";
+      }
+    }
+
+    function loadSettings() {
+      try {
+        els.repoInput.value = localStorage.getItem(STORAGE_KEYS.repo) || "";
+        els.tokenInput.value = localStorage.getItem(STORAGE_KEYS.token) || "";
+      } catch (error) { /* storage can be unavailable */ }
+    }
+
+    function persistSetting(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (error) { /* ignore storage errors */ }
+    }
+
+    els.searchInput.addEventListener("input", () => {
+      state.query = els.searchInput.value;
+      renderGrid();
+    });
+    els.searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && els.searchInput.value) {
+        event.preventDefault();
+        els.searchInput.value = "";
+        state.query = "";
+        renderGrid();
+      }
+    });
+
+    els.tabs.addEventListener("click", (event) => {
+      const tab = event.target.closest(".tab");
+      if (!tab) return;
+      selectCommittee(tab.dataset.committee);
+    });
+    els.tabs.addEventListener("keydown", (event) => {
+      const tabs = Array.from(els.tabs.querySelectorAll(".tab"));
+      const currentIndex = tabs.indexOf(document.activeElement);
+      if (currentIndex === -1) return;
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      const nextKey = tabs[nextIndex].dataset.committee;
+      selectCommittee(nextKey);
+      const activeTab = els.tabs.querySelector(".tab.is-active");
+      if (activeTab) activeTab.focus();
+    });
+
+    els.filterPills.addEventListener("click", (event) => {
+      const pill = event.target.closest(".pill");
+      if (!pill) return;
+      state.filter = pill.dataset.filter;
+      syncFilterPills();
+      renderGrid();
+    });
+
+    els.grid.addEventListener("click", (event) => {
+      const card = event.target.closest(".seat-card");
+      if (!card) return;
+      togglePortfolio(card.dataset.id);
+    });
+
+    els.markAllAvailable.addEventListener("click", () => {
+      if (!state.data) return;
+      const all = totals();
+      const confirmed = window.confirm(`Mark all ${all.total} portfolios as available? This will reset any allotted seats.`);
+      if (!confirmed) return;
+      committeeKeys().forEach((key) => {
+        state.data.committees[key].portfolios.forEach((portfolio) => {
+          portfolio.status = "available";
+        });
+      });
+      state.data.updatedAt = new Date().toISOString();
+      renderCounters();
+      renderGrid();
+      setStatus(`All ${all.total} portfolios marked available.`, "success");
+    });
+
+    els.repoInput.addEventListener("input", () => persistSetting(STORAGE_KEYS.repo, els.repoInput.value.trim()));
+    els.tokenInput.addEventListener("input", () => persistSetting(STORAGE_KEYS.token, els.tokenInput.value.trim()));
+
+    els.downloadButton.addEventListener("click", downloadJson);
+    els.publishButton.addEventListener("click", publishToGitHub);
+
+    loadSettings();
+    loadData();
+  })();
+  </script>
+</body>
+</html>
