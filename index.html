@@ -727,6 +727,10 @@ main:focus { outline: none; }
   .glossary__item:nth-child(odd) { padding-left: 0; border-left: 0; }
   .glossary__item:nth-child(even) { padding-right: 0; }
 }
+@media (min-width: 941px) and (max-width: 1020px) {
+  .header__inner { gap: 14px; }
+  .nav { gap: 12px; }
+}
 @media (max-width: 979px) {
   .stage { grid-template-columns: 1fr; gap: 22px; }
   .hemicycle { display: none; }
@@ -914,6 +918,7 @@ main:focus { outline: none; }
         <a href="#note">Builder’s Note</a>
         <a href="#contact">Secretariat</a>
         <a href="./delegate-handbook.pdf" target="_blank" rel="noopener">Handbook</a>
+        <a href="./brochure.pdf" target="_blank" rel="noopener noreferrer">Brochure</a>
       </nav>
       <div class="header__actions">
         <a class="btn btn--small btn--gold header__cta" href="https://forms.gle/iZGwZUXsiCYjNcUU6" target="_blank" rel="noopener noreferrer">Request a seat</a>
@@ -931,6 +936,7 @@ main:focus { outline: none; }
         <a href="#note">Builder’s Note <span>04</span></a>
         <a href="#contact">Secretariat &amp; Contact <span>05</span></a>
         <a href="./delegate-handbook.pdf" target="_blank" rel="noopener">Delegate Handbook <span>PDF</span></a>
+        <a href="./brochure.pdf" target="_blank" rel="noopener noreferrer">Conference Brochure <span>PDF</span></a>
       </div>
     </nav>
   </header>
@@ -1162,6 +1168,14 @@ main:focus { outline: none; }
                   <a class="btn btn--ghost btn--small" href="./delegate-handbook.pdf" download>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow-down"/></svg>
                     Download Delegate Handbook (PDF)
+                  </a>
+                </div>
+                <div class="handbook-cta">
+                  <span class="mono-label">Conference Brochure</span>
+                  <a class="link-btn" href="./brochure.pdf" target="_blank" rel="noopener noreferrer">View PDF</a>
+                  <a class="btn btn--ghost btn--small" href="./brochure.pdf" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-external"/></svg>
+                    Open Conference Brochure (PDF)
                   </a>
                 </div>
               </div>
