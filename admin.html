@@ -28,6 +28,7 @@
       font-size: 0.88em;
     }
     .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .topbar .wrap { position: relative; }
 
     /* ---------- Header ---------- */
     .topbar {
@@ -42,6 +43,7 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      padding-right: 46px;
     }
     .topbar__link {
       display: inline-block;
@@ -63,18 +65,50 @@
       color: rgba(244, 241, 231, 0.74);
       font-size: 0.86rem;
     }
+    .topbar__tools {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-left: auto;
+    }
     .counter {
       display: flex;
       flex-direction: column;
       align-items: center;
       flex: none;
       min-width: 154px;
-      margin-left: auto;
       padding: 8px 16px 10px;
       border: 1px solid rgba(229, 199, 123, 0.45);
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.08);
     }
+    .settings-button {
+      position: absolute;
+      top: 0;
+      right: 20px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      margin: 0;
+      border: 1px solid rgba(229, 199, 123, 0.24);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(244, 241, 231, 0.72);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .settings-button:hover {
+      border-color: rgba(229, 199, 123, 0.5);
+      background: rgba(255, 255, 255, 0.12);
+      color: #e5c77b;
+    }
+    .settings-button:focus-visible { outline: 3px solid #e5c77b; outline-offset: 2px; }
+    .settings-button svg { width: 17px; height: 17px; }
     .counter__value {
       color: #f8f5ec;
       font-size: 1.35rem;
@@ -125,7 +159,7 @@
     }
 
     /* ---------- Main ---------- */
-    main { padding-top: 18px; padding-bottom: 40px; }
+    main.wrap { padding-top: 18px; padding-bottom: 160px; }
 
     .tabs {
       display: grid;
@@ -221,12 +255,6 @@
       color: #745808;
     }
     .btn--reset:hover { background: #fff7dc; border-color: #c49a24; }
-    .btn--download {
-      border-color: #bfcac2;
-      background: #ffffff;
-      color: #1d3a2b;
-    }
-    .btn--download:hover { background: #f5f8f6; border-color: #95aa9d; }
     .btn--publish {
       border-color: #143a2b;
       background: linear-gradient(180deg, #1b4a37 0%, #143a2b 100%);
@@ -234,6 +262,12 @@
       box-shadow: 0 4px 12px rgba(20, 58, 43, 0.2);
     }
     .btn--publish:hover:not(:disabled) { background: #0e2c20; transform: translateY(-1px); }
+    .btn--ghost {
+      border-color: #cfd8d1;
+      background: #ffffff;
+      color: #33443a;
+    }
+    .btn--ghost:hover { background: #f5f8f6; border-color: #a9b8ae; }
 
     /* ---------- Portfolio grid ---------- */
     .grid {
@@ -328,40 +362,102 @@
       text-align: center;
     }
 
-    /* ---------- Save panel ---------- */
-    .save-panel {
-      margin-top: 26px;
-      padding: 18px;
-      border: 1px solid #d9e2db;
-      border-radius: 16px;
+    /* ---------- Save bar ---------- */
+    .save-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid #d9e2db;
+      background: rgba(242, 245, 243, 0.95);
+      box-shadow: 0 -8px 24px rgba(20, 40, 30, 0.09);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .save-bar__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .btn--save {
+      width: min(100%, 420px);
+      min-height: 56px;
+      padding: 15px 24px;
+      border-radius: 13px;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+    }
+    .status {
+      min-height: 1.25em;
+      margin: 0;
+      color: #5c6d62;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .status.is-success { color: #166534; font-weight: 600; }
+    .status.is-error { color: #b91c1c; }
+    .status.is-info { color: #2f4f3f; }
+
+    /* ---------- GitHub setup modal ---------- */
+    body.modal-open { overflow: hidden; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 24, 17, 0.62);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .modal {
+      width: min(100%, 460px);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 18px;
       background: #ffffff;
-      box-shadow: 0 4px 18px rgba(20, 40, 30, 0.05);
+      box-shadow: 0 22px 60px rgba(8, 26, 18, 0.28);
     }
-    .save-panel h2 { margin: 0 0 4px; font-size: 1.12rem; }
-    .save-panel__head p { margin: 0; color: #5c6d62; font-size: 0.86rem; }
-    .settings {
-      margin-top: 14px;
-      border: 1px solid #d9e2db;
-      border-radius: 12px;
-      background: #f8faf8;
-      overflow: hidden;
-    }
-    .settings summary {
-      padding: 12px 14px;
-      color: #1b3e2e;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-    }
-    .settings summary:hover { background: #f0f6f2; }
-    .settings summary:focus-visible { outline: 3px solid #e5c77b; outline-offset: -3px; }
-    .settings[open] summary { border-bottom: 1px solid #d9e2db; }
-    .settings__body {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .modal__head h2 { margin: 0; font-size: 1.15rem; }
+    .modal__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #eef3ef;
+      color: #415247;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal__close:hover { background: #e2ebe5; }
+    .modal__close:focus-visible { outline: 3px solid #e5c77b; outline-offset: 2px; }
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
     .field {
       display: flex;
@@ -386,45 +482,33 @@
       appearance: none;
     }
     .field input:focus-visible { outline: 2px solid #1c4635; outline-offset: 1px; border-color: #1c4635; }
-    .settings__note {
-      grid-column: 1 / -1;
+    .modal__note {
       margin: 0;
       color: #58685e;
       font-size: 0.78rem;
       line-height: 1.5;
     }
-    .save-panel__actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .status {
+    .modal__error {
       min-height: 1.25em;
-      margin: 12px 0 0;
-      color: #5c6d62;
-      font-size: 0.84rem;
+      margin: -4px 0 0;
+      color: #b91c1c;
+      font-size: 0.82rem;
       line-height: 1.45;
-      overflow-wrap: anywhere;
     }
-    .status.is-success { color: #166534; }
-    .status.is-error { color: #b91c1c; }
-    .status.is-info { color: #2f4f3f; }
-    .admin-footer {
-      margin-top: 20px;
-      color: #66766c;
-      font-size: 0.78rem;
-      line-height: 1.55;
-      text-align: center;
+    .modal__actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 2px;
     }
-    .admin-footer p { margin: 0; }
-
-    @media (max-width: 620px) {
-      .settings__body { grid-template-columns: 1fr; }
-    }
+    .modal__actions .btn { min-width: 104px; }
     @media (max-width: 560px) {
       .wrap { padding: 0 14px; }
       .topbar { padding: 14px 0 16px; }
+      .topbar__row { padding-right: 42px; }
+      .topbar__tools { gap: 8px; }
+      .settings-button { top: 0; right: 14px; width: 32px; height: 32px; }
+      .settings-button svg { width: 16px; height: 16px; }
       .counter { min-width: 130px; padding: 6px 11px 8px; }
       .counter__value { font-size: 1.15rem; }
       .counter__value strong { font-size: 1.35rem; }
@@ -432,9 +516,10 @@
       .tab { min-height: 56px; padding: 9px 4px; font-size: 0.76rem; gap: 2px 4px; }
       .toolbar { align-items: stretch; }
       .toolbar .btn { width: 100%; }
-      .save-panel { padding: 15px 14px; }
-      .save-panel__actions { grid-template-columns: 1fr; }
       .seat-card { min-height: 124px; padding: 14px; }
+      .save-bar { padding-right: 14px; padding-left: 14px; }
+      .modal-backdrop { padding: 14px; }
+      .modal { max-height: calc(100dvh - 28px); padding: 20px 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -446,13 +531,18 @@
     <div class="wrap">
       <div class="topbar__row">
         <div>
-          <a class="topbar__link" href="./index.html">← Main site</a>
+          <a class="topbar__link" href="./index.html">← View site</a>
           <h1>Seat Manager</h1>
           <p class="topbar__sub">ALMUN Intra MUN 2027 · 90 portfolios</p>
         </div>
-        <div class="counter" aria-live="polite" aria-atomic="true">
-          <span class="counter__value"><strong id="totalAvailable">–</strong> / <span id="totalSeats">–</span></span>
-          <span class="counter__label">Available</span>
+        <div class="topbar__tools">
+          <div class="counter" aria-live="polite" aria-atomic="true">
+            <span class="counter__value"><strong id="totalAvailable">–</strong> / <span id="totalSeats">–</span></span>
+            <span class="counter__label">Available</span>
+          </div>
+          <button class="settings-button" id="settingsButton" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
         </div>
       </div>
       <div class="search">
@@ -478,44 +568,42 @@
     <section class="grid" id="portfolioGrid" role="tabpanel" aria-live="off"></section>
     <p class="empty" id="emptyState" hidden>No portfolios match your search or filter.</p>
 
-    <section class="save-panel" aria-labelledby="saveTitle">
-      <div class="save-panel__head">
-        <h2 id="saveTitle">Save changes</h2>
-        <p>Download the JSON for a manual commit, or publish it directly to <code>main</code>.</p>
-      </div>
-
-      <details class="settings" id="githubSettings">
-        <summary>GitHub Settings</summary>
-        <div class="settings__body">
-          <label class="field" for="repoInput">
-            <span>Repository (owner/repo)</span>
-            <input id="repoInput" type="text" placeholder="owner/repo" autocomplete="off" spellcheck="false">
-          </label>
-          <label class="field" for="tokenInput">
-            <span>GitHub Personal Access Token</span>
-            <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
-          </label>
-          <p class="settings__note">Saved only in this browser’s <code>localStorage</code> and never written into the repository. Use a fine-grained token with <strong>Contents: Read and write</strong> access to this repository.</p>
-        </div>
-      </details>
-
-      <div class="save-panel__actions">
-        <button class="btn btn--download" id="downloadButton" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
-          Download portfolios.json
-        </button>
-        <button class="btn btn--publish" id="publishButton" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9m0 0l-4 4m4-4l4 4M5 4h14"/></svg>
-          <span id="publishLabel">Publish Live to GitHub</span>
-        </button>
-      </div>
-      <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
-    </section>
-
-    <footer class="admin-footer">
-      <p>Loads <code>portfolios.json</code> with cache busting. The main site refreshes the same file on every page load, so published changes appear on refresh.</p>
-    </footer>
   </main>
+
+  <div class="save-bar">
+    <div class="save-bar__inner">
+      <button class="btn btn--publish btn--save" id="saveButton" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9m0 0l-4 4m4-4l4 4M5 4h14"/></svg>
+        <span id="saveLabel">Save Changes</span>
+      </button>
+      <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal__head">
+        <h2 id="settingsTitle">GitHub setup</h2>
+        <button class="modal__close" id="closeSettings" type="button" aria-label="Close settings">×</button>
+      </div>
+      <form class="settings-form" id="settingsForm" novalidate>
+        <label class="field" for="repoInput">
+          <span>Repository (owner/repo)</span>
+          <input id="repoInput" type="text" placeholder="owner/repo" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field" for="tokenInput">
+          <span>Personal access token</span>
+          <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="modal__note">Kept privately in this browser. Use a fine-grained token with <strong>Contents: Read and write</strong> access to this repository.</p>
+        <p class="modal__error" id="settingsError" role="alert"></p>
+        <div class="modal__actions">
+          <button class="btn btn--ghost" id="cancelSettings" type="button">Cancel</button>
+          <button class="btn btn--publish" id="settingsSubmit" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
   (() => {
@@ -525,6 +613,9 @@
       repo: "almunSeatManager.repo",
       token: "almunSeatManager.token"
     };
+    const REPO_PATTERN = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/;
+    const DATA_FILE = "portfolios.json";
+    const DATA_BRANCH = "main";
 
     const $ = (selector) => document.querySelector(selector);
     const els = {
@@ -537,12 +628,16 @@
       resultCount: $("#resultCount"),
       grid: $("#portfolioGrid"),
       emptyState: $("#emptyState"),
-      settings: $("#githubSettings"),
+      settingsButton: $("#settingsButton"),
+      settingsModal: $("#settingsModal"),
+      settingsForm: $("#settingsForm"),
+      settingsError: $("#settingsError"),
+      closeSettings: $("#closeSettings"),
+      cancelSettings: $("#cancelSettings"),
       repoInput: $("#repoInput"),
       tokenInput: $("#tokenInput"),
-      downloadButton: $("#downloadButton"),
-      publishButton: $("#publishButton"),
-      publishLabel: $("#publishLabel"),
+      saveButton: $("#saveButton"),
+      saveLabel: $("#saveLabel"),
       statusMessage: $("#statusMessage")
     };
 
@@ -551,8 +646,11 @@
       activeCommittee: null,
       filter: "all",
       query: "",
-      publishInFlight: false
+      publishInFlight: false,
+      pendingSave: false
     };
+
+    let lastFocusedBeforeModal = null;
 
     function escapeHtml(value) {
       return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
@@ -614,6 +712,34 @@
       els.statusMessage.textContent = message || "";
       els.statusMessage.classList.remove("is-success", "is-error", "is-info");
       if (tone) els.statusMessage.classList.add(`is-${tone}`);
+    }
+
+    function setModalError(message) {
+      els.settingsError.textContent = message || "";
+    }
+
+    function openSettingsModal(focusTarget, message) {
+      lastFocusedBeforeModal = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setModalError(message || "");
+      els.settingsModal.hidden = false;
+      document.body.classList.add("modal-open");
+      const target = focusTarget || (!els.repoInput.value.trim() ? els.repoInput : els.tokenInput);
+      window.requestAnimationFrame(() => {
+        if (target && typeof target.focus === "function") target.focus();
+      });
+    }
+
+    function closeSettingsModal() {
+      if (els.settingsModal.hidden) return;
+      els.settingsModal.hidden = true;
+      document.body.classList.remove("modal-open");
+      setModalError("");
+      state.pendingSave = false;
+      const previous = lastFocusedBeforeModal;
+      lastFocusedBeforeModal = null;
+      if (previous && document.contains(previous) && typeof previous.focus === "function") {
+        previous.focus();
+      }
     }
 
     function renderCounters() {
@@ -695,6 +821,7 @@
       state.data.updatedAt = new Date().toISOString();
       renderCounters();
       renderGrid();
+      if (els.statusMessage.classList.contains("is-success")) setStatus("", "");
       if (hadFocus) {
         const cards = Array.from(els.grid.querySelectorAll(".seat-card"));
         const sameCard = cards.find((card) => card.dataset.id === id);
@@ -706,21 +833,6 @@
       if (!state.data) return null;
       state.data.updatedAt = new Date().toISOString();
       return JSON.stringify(state.data, null, 2) + "\n";
-    }
-
-    function downloadJson() {
-      const json = serializeData();
-      if (!json) return;
-      const blob = new Blob([json], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "portfolios.json";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setStatus("Downloaded portfolios.json. Upload it to the repository root to update the site.", "success");
     }
 
     function utf8ToBase64(text) {
@@ -750,9 +862,9 @@
         const body = await response.json();
         if (body && typeof body.message === "string") detail = body.message;
       } catch (error) { /* response may not be JSON */ }
-      if (response.status === 401) return "GitHub rejected the token (401). Check that it is valid and has Contents: Read and write access.";
+      if (response.status === 401) return "GitHub rejected the token (401). Check that it is valid and has read/write access.";
       if (response.status === 403) return `GitHub refused access (403)${detail ? `: ${detail}` : ""}. Check the token’s repository permissions.`;
-      if (response.status === 404) return "Repository or portfolios.json was not found (404). Check owner/repo and token access.";
+      if (response.status === 404) return "Repository not found (404). Check owner/repo and token access.";
       return `GitHub request failed (${response.status})${detail ? `: ${detail}` : ""}.`;
     }
 
@@ -762,17 +874,18 @@
       const token = els.tokenInput.value.trim();
 
       if (!repoValue || !token) {
-        els.settings.open = true;
-        setStatus("Enter your repository (owner/repo) and GitHub token in GitHub Settings first.", "error");
-        (!repoValue ? els.repoInput : els.tokenInput).focus();
+        state.pendingSave = true;
+        openSettingsModal(
+          !repoValue ? els.repoInput : els.tokenInput,
+          "Add your GitHub details to save changes."
+        );
         return;
       }
 
-      const repoMatch = repoValue.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+      const repoMatch = repoValue.match(REPO_PATTERN);
       if (!repoMatch) {
-        els.settings.open = true;
-        setStatus("Repository must be in owner/repo format.", "error");
-        els.repoInput.focus();
+        state.pendingSave = true;
+        openSettingsModal(els.repoInput, "Repository must be in owner/repo format.");
         return;
       }
 
@@ -785,16 +898,16 @@
       const json = serializeData();
       if (!json) return;
       const content = utf8ToBase64(json);
-      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/portfolios.json`;
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${DATA_FILE}`;
 
       state.publishInFlight = true;
-      els.publishButton.disabled = true;
-      els.publishLabel.textContent = "Publishing…";
-      setStatus(`Publishing to ${owner}/${repo} on main…`, "info");
+      els.saveButton.disabled = true;
+      els.saveLabel.textContent = "Saving...";
+      setStatus("Saving...", "info");
 
       try {
         let sha = null;
-        let response = await githubRequest(`${apiUrl}?ref=main`, { method: "GET" }, token);
+        let response = await githubRequest(`${apiUrl}?ref=${DATA_BRANCH}`, { method: "GET" }, token);
         if (response.status === 200) {
           const meta = await response.json();
           sha = meta && meta.sha ? meta.sha : null;
@@ -805,14 +918,14 @@
         const body = {
           message: "Update seat availability",
           content,
-          branch: "main"
+          branch: DATA_BRANCH
         };
         if (sha) body.sha = sha;
 
         response = await githubRequest(apiUrl, { method: "PUT", body: JSON.stringify(body) }, token);
 
         if (response.status === 409) {
-          const freshLookup = await githubRequest(`${apiUrl}?ref=main`, { method: "GET" }, token);
+          const freshLookup = await githubRequest(`${apiUrl}?ref=${DATA_BRANCH}`, { method: "GET" }, token);
           if (freshLookup.ok) {
             const freshMeta = await freshLookup.json();
             if (freshMeta && freshMeta.sha) {
@@ -825,45 +938,43 @@
         }
 
         if (!response.ok) throw new Error(await githubErrorMessage(response));
-        const result = await response.json();
-        const commitSha = result && result.commit && result.commit.sha ? result.commit.sha.slice(0, 7) : "";
-        setStatus(`Published to ${owner}/${repo} on main${commitSha ? ` (commit ${commitSha})` : ""}. Refresh the main site to see the new seat statuses.`, "success");
+        try { await response.json(); } catch (error) { /* response body is optional */ }
+        setStatus("Saved! Live in ~30 seconds.", "success");
       } catch (error) {
         const message = error && error.message ? error.message : "Check your connection and token permissions.";
-        setStatus(`Publish failed: ${message}`, "error");
+        setStatus(`Couldn't save. ${message}`, "error");
       } finally {
         state.publishInFlight = false;
-        els.publishButton.disabled = false;
-        els.publishLabel.textContent = "Publish Live to GitHub";
+        els.saveButton.disabled = false;
+        els.saveLabel.textContent = "Save Changes";
       }
     }
 
     async function loadData() {
       try {
-        const response = await fetch(`portfolios.json?t=${Date.now()}`, { cache: "no-store" });
+        const response = await fetch(`${DATA_FILE}?t=${Date.now()}`, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (!data || typeof data !== "object" || !data.committees || typeof data.committees !== "object") {
-          throw new Error("Invalid portfolios.json format");
+          throw new Error("Invalid seat data");
         }
         const keys = Object.keys(data.committees).filter((key) => {
           const committee = data.committees[key];
           return committee && Array.isArray(committee.portfolios) && committee.portfolios.length > 0;
         });
-        if (!keys.length) throw new Error("No portfolios found");
+        if (!keys.length) throw new Error("No seats found");
         state.data = data;
         state.activeCommittee = keys[0];
         renderCounters();
         syncFilterPills();
         renderGrid();
       } catch (error) {
-        const message = error && error.message ? error.message : "Unknown error";
-        setStatus(`Could not load portfolios.json: ${message}`, "error");
+        setStatus("Could not load seats. Please refresh and try again.", "error");
         els.resultCount.textContent = "";
         els.grid.innerHTML = "";
         els.grid.hidden = true;
         els.emptyState.hidden = false;
-        els.emptyState.textContent = "Could not load portfolios.json. Make sure this dashboard is served from the site root.";
+        els.emptyState.textContent = "Could not load seats. Make sure this page is opened from the site.";
       }
     }
 
@@ -942,14 +1053,72 @@
       state.data.updatedAt = new Date().toISOString();
       renderCounters();
       renderGrid();
-      setStatus(`All ${all.total} portfolios marked available.`, "success");
+      if (els.statusMessage.classList.contains("is-success")) setStatus("", "");
     });
 
-    els.repoInput.addEventListener("input", () => persistSetting(STORAGE_KEYS.repo, els.repoInput.value.trim()));
-    els.tokenInput.addEventListener("input", () => persistSetting(STORAGE_KEYS.token, els.tokenInput.value.trim()));
+    els.repoInput.addEventListener("input", () => {
+      persistSetting(STORAGE_KEYS.repo, els.repoInput.value.trim());
+      setModalError("");
+    });
+    els.tokenInput.addEventListener("input", () => {
+      persistSetting(STORAGE_KEYS.token, els.tokenInput.value.trim());
+      setModalError("");
+    });
 
-    els.downloadButton.addEventListener("click", downloadJson);
-    els.publishButton.addEventListener("click", publishToGitHub);
+    els.settingsButton.addEventListener("click", () => openSettingsModal());
+    els.closeSettings.addEventListener("click", closeSettingsModal);
+    els.cancelSettings.addEventListener("click", closeSettingsModal);
+    els.settingsModal.addEventListener("click", (event) => {
+      if (event.target === els.settingsModal) closeSettingsModal();
+    });
+    els.settingsForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const repoValue = els.repoInput.value.trim();
+      const token = els.tokenInput.value.trim();
+      if (!repoValue) {
+        setModalError("Enter your repository as owner/repo.");
+        els.repoInput.focus();
+        return;
+      }
+      if (!REPO_PATTERN.test(repoValue)) {
+        setModalError("Repository must be in owner/repo format.");
+        els.repoInput.focus();
+        return;
+      }
+      if (!token) {
+        setModalError("Enter your personal access token.");
+        els.tokenInput.focus();
+        return;
+      }
+      persistSetting(STORAGE_KEYS.repo, repoValue);
+      persistSetting(STORAGE_KEYS.token, token);
+      const shouldSave = state.pendingSave;
+      closeSettingsModal();
+      if (shouldSave) publishToGitHub();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (els.settingsModal.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeSettingsModal();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(els.settingsModal.querySelectorAll("button, input")).filter((node) => !node.disabled);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    els.saveButton.addEventListener("click", publishToGitHub);
 
     loadSettings();
     loadData();
