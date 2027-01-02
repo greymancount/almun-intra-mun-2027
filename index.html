@@ -330,6 +330,28 @@ main:focus { outline: none; }
 .tab.is-active .tab__code { color: var(--gold-pale); }
 .tab__desc { font-family: var(--mono); font-size: 9.5px; line-height: 1.45; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); }
 .tab.is-active .tab__desc { color: var(--body); }
+.tab__availability {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: auto; padding: 3px 7px;
+  border: 1px solid rgba(155, 201, 165, 0.38); border-radius: 999px; background: var(--jade-bg); color: var(--jade);
+  font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.35;
+  text-transform: uppercase; white-space: nowrap;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.tab__availability::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none; }
+.tab__availability.is-depleted { color: var(--rose); border-color: rgba(208, 160, 147, 0.4); background: var(--rose-bg); }
+.tab__availability--press { color: var(--gold-soft); border-color: var(--line-strong); background: rgba(229, 199, 123, 0.06); }
+.tab.is-active .tab__availability { background: rgba(155, 201, 165, 0.16); }
+.tab.is-active .tab__availability.is-depleted { background: rgba(208, 160, 147, 0.14); }
+.tab.is-active .tab__availability--press { background: rgba(229, 199, 123, 0.1); }
+
+.floor-status {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 3px;
+  background: linear-gradient(90deg, rgba(155, 201, 165, 0.07), rgba(244, 239, 230, 0.015));
+}
+.floor-status__label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.floor-status__count { display: inline-flex; align-items: baseline; gap: 4px; margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.floor-status__count strong { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; color: var(--jade); }
 
 .committee-panel { border: 1px solid var(--line); border-radius: 0 0 3px 3px; background: linear-gradient(180deg, rgba(244, 239, 230, 0.025), rgba(244, 239, 230, 0.008)); }
 .committee-panel:focus-visible { outline-offset: 4px; }
@@ -452,7 +474,7 @@ main:focus { outline: none; }
 .seat--available::after { background: var(--jade); }
 .seat--pending { border-color: var(--gold); border-style: dashed; }
 .seat--pending::after { background: var(--gold-soft); }
-.seat--allotted { border-color: rgba(208, 160, 147, 0.42); background: #171514; color: #9A8B84; }
+.seat--allotted { border-color: rgba(208, 160, 147, 0.42); background: #171514; color: #9A8B84; opacity: 0.74; }
 .seat--allotted::after { background: var(--rose); }
 .seat:disabled, .seat-card:disabled { cursor: not-allowed; }
 .seat:disabled:hover { transform: translate(-50%, -50%); border-color: rgba(208, 160, 147, 0.42); border-style: solid; box-shadow: none; color: #9A8B84; }
@@ -499,20 +521,26 @@ main:focus { outline: none; }
 .seat-card__top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; }
 .seat-card__code { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 26px; padding: 0 7px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--gold-pale); }
 .seat-card__name { font-family: var(--serif); font-size: 0.93rem; font-weight: 500; line-height: 1.32; color: var(--cream); overflow-wrap: anywhere; }
-.seat-card__bloc { font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.45; text-transform: uppercase; color: var(--gold-soft); }
-.seat-card__status { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.seat-card--available { border-color: rgba(155, 201, 165, 0.3); }
+.seat-card__bloc { margin-top: auto; font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.45; text-transform: uppercase; color: var(--gold-soft); }
+.seat-card__status {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(244, 239, 230, 0.04);
+  font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; line-height: 1; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.seat-card__status .dot { width: 5px; height: 5px; box-shadow: none; }
+.seat-card--available { border-color: rgba(155, 201, 165, 0.34); }
 .seat-card--available .seat-card__code { border-color: var(--jade-line); color: var(--jade); }
-.seat-card--available .seat-card__status { color: var(--jade); }
+.seat-card--available .seat-card__status { color: var(--jade); border-color: rgba(155, 201, 165, 0.4); background: var(--jade-bg); }
 .seat-card--pending { border-color: rgba(229, 199, 123, 0.32); }
 .seat-card--pending .seat-card__code { border-color: var(--gold); border-style: dashed; color: var(--gold-soft); }
-.seat-card--pending .seat-card__status { color: var(--gold-soft); }
-.seat-card--allotted { border-color: rgba(208, 160, 147, 0.24); background: rgba(20, 18, 17, 0.72); }
-.seat-card--allotted .seat-card__code { border-color: rgba(208, 160, 147, 0.36); color: #B49A90; }
-.seat-card--allotted .seat-card__name { color: #B5AA9D; }
-.seat-card--allotted .seat-card__status { color: var(--rose); }
+.seat-card--pending .seat-card__status { color: var(--gold-soft); border-color: rgba(229, 199, 123, 0.38); background: rgba(229, 199, 123, 0.07); }
+.seat-card--allotted { border-color: rgba(208, 160, 147, 0.2); background: rgba(16, 15, 14, 0.74); opacity: 0.78; }
+.seat-card--allotted .seat-card__code { border-color: rgba(208, 160, 147, 0.32); color: #B49A90; }
+.seat-card--allotted .seat-card__name { color: #A99D91; }
+.seat-card--allotted .seat-card__bloc { color: #8E7E76; }
+.seat-card--allotted .seat-card__status { color: var(--rose); border-color: rgba(208, 160, 147, 0.36); background: var(--rose-bg); }
 .seat-card:hover { border-color: var(--gold-soft); transform: translateY(-2px); }
-.seat-card:disabled:hover { transform: none; border-color: rgba(208, 160, 147, 0.24); }
+.seat-card:disabled:hover { transform: none; border-color: rgba(208, 160, 147, 0.2); box-shadow: none; }
 .seat-card.is-selected { border-color: var(--gold-soft); background: linear-gradient(160deg, rgba(229, 199, 123, 0.16), rgba(229, 199, 123, 0.04)); box-shadow: 0 0 0 1px var(--gold-soft), 0 12px 26px rgba(0, 0, 0, 0.35); }
 .seat-card.is-selected .seat-card__name { color: var(--gold-pale); }
 
@@ -812,6 +840,8 @@ main:focus { outline: none; }
   .tab__index { top: 9px; right: 10px; font-size: 8.5px; }
   .tab__code { font-size: clamp(1.08rem, 4.6vw, 1.35rem); letter-spacing: 0.03em; }
   .tab__desc { display: none; }
+  .tab__availability { font-size: 8px; padding: 2px 6px; }
+  .floor-status { padding: 9px 12px; }
   .committee-brief { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px; }
   .committee-brief__agenda { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .committee-brief__meta { gap: 14px 28px; padding-top: 14px; }
@@ -861,7 +891,12 @@ main:focus { outline: none; }
   .header__cta { padding: 9px 10px; font-size: 0.73rem; }
   .tab { padding-left: 10px; padding-right: 10px; }
   .tab__code { font-size: 1rem; }
+  .tab__availability { font-size: 7.5px; letter-spacing: 0.02em; }
   .filter { padding: 0 8px; }
+}
+@media (max-width: 340px) {
+  .seat-grid { grid-template-columns: 1fr; }
+  .seat-card { min-height: 92px; }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -1069,26 +1104,35 @@ main:focus { outline: none; }
           </dl>
         </div>
 
+        <div class="floor-status">
+          <p class="floor-status__label"><span class="dot dot--available" aria-hidden="true"></span>Live seat availability</p>
+          <p class="floor-status__count" aria-live="polite" aria-atomic="true"><strong id="overallAvailable">90</strong> / <span id="overallTotal">90</span> seats available</p>
+        </div>
+
         <div class="tabs" role="tablist" aria-label="Committees">
           <button class="tab is-active" id="tab-disec" type="button" role="tab" aria-selected="true" aria-controls="committeePanel" tabindex="0" data-committee="disec">
             <span class="tab__index">01</span>
             <span class="tab__code">DISEC</span>
             <span class="tab__desc">Security &amp; disarmament</span>
+            <span class="tab__availability" data-availability="disec">30 / 30 Available</span>
           </button>
           <button class="tab" id="tab-unhcr" type="button" role="tab" aria-selected="false" aria-controls="committeePanel" tabindex="-1" data-committee="unhcr">
             <span class="tab__index">02</span>
             <span class="tab__code">UNHCR</span>
             <span class="tab__desc">Refugees &amp; legal identity</span>
+            <span class="tab__availability" data-availability="unhcr">30 / 30 Available</span>
           </button>
           <button class="tab" id="tab-aippm" type="button" role="tab" aria-selected="false" aria-controls="committeePanel" tabindex="-1" data-committee="aippm">
             <span class="tab__index">03</span>
             <span class="tab__code">AIPPM</span>
             <span class="tab__desc">Indian politics &amp; policy</span>
+            <span class="tab__availability" data-availability="aippm">30 / 30 Available</span>
           </button>
           <button class="tab" id="tab-ipj" type="button" role="tab" aria-selected="false" aria-controls="committeePanel" tabindex="-1" data-committee="ipj">
             <span class="tab__index">04</span>
             <span class="tab__code">IPJ</span>
             <span class="tab__desc">Press &amp; journalism</span>
+            <span class="tab__availability tab__availability--press">Press Corps</span>
           </button>
         </div>
 
@@ -1107,6 +1151,7 @@ main:focus { outline: none; }
             <div class="committee-brief__meta">
               <div><span class="mono-label" id="committeeStatOneLabel">Portfolios</span><span class="committee-brief__stat" id="committeeStatOne"><strong id="committeeTotal">30</strong><span id="committeeTotalSuffix"> curated</span></span></div>
               <div><span class="mono-label" id="committeeStatTwoLabel">In this committee</span><span class="committee-brief__stat" id="committeeStatTwo"><strong id="committeeLoaded">30</strong><span id="committeeLoadedSuffix"> seats loaded</span></span></div>
+              <div id="committeeAvailStat"><span class="mono-label">Seats available</span><span class="committee-brief__stat"><strong id="committeeAvailable">30</strong><span id="committeeAvailableSuffix"> of 30 available</span></span></div>
             </div>
           </div>
 
@@ -2356,6 +2401,42 @@ const CONFIG = {
     return Boolean(portfolio) && portfolio.status === "allotted";
   }
 
+  function updateAvailabilityCounters() {
+    let overallAvailable = 0;
+    let overallTotal = 0;
+
+    Object.keys(CONFIG.committees).forEach((key) => {
+      const committee = CONFIG.committees[key];
+      const portfolios = Array.isArray(committee.portfolios) ? committee.portfolios : [];
+      const total = portfolios.length;
+      const available = portfolios.filter((portfolio) => portfolio.status === "available").length;
+      overallAvailable += available;
+      overallTotal += total;
+      $$(`[data-availability="${key}"]`).forEach((node) => {
+        node.textContent = `${available} / ${total} Available`;
+        node.classList.toggle("is-depleted", available === 0);
+      });
+    });
+
+    const overallAvailableNode = $("#overallAvailable");
+    const overallTotalNode = $("#overallTotal");
+    if (overallAvailableNode) overallAvailableNode.textContent = String(overallAvailable);
+    if (overallTotalNode) overallTotalNode.textContent = String(overallTotal);
+
+    const committee = getCommittee();
+    const hasPortfolios = Boolean(committee && committee.portfolios.length);
+    const availStat = $("#committeeAvailStat");
+    if (availStat) availStat.hidden = !hasPortfolios;
+    if (hasPortfolios) {
+      const total = committee.portfolios.length;
+      const available = committee.portfolios.filter((portfolio) => portfolio.status === "available").length;
+      const availableNode = $("#committeeAvailable");
+      const suffixNode = $("#committeeAvailableSuffix");
+      if (availableNode) availableNode.textContent = String(available);
+      if (suffixNode) suffixNode.textContent = ` of ${total} available`;
+    }
+  }
+
   /* ---------- Live seat sync (portfolios.json) ---------- */
   function applyPortfolioData(data) {
     if (!data || typeof data !== "object" || !data.committees || typeof data.committees !== "object") return false;
@@ -2392,13 +2473,15 @@ const CONFIG = {
       const response = await fetch(`portfolios.json?t=${Date.now()}`, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (!applyPortfolioData(data)) return;
+      const changed = applyPortfolioData(data);
+      updateAvailabilityCounters();
+      if (!changed) return;
       const committee = getCommittee();
       if (!committee || !committee.portfolios.length) return;
       const selected = getPortfolio(committee, state.selectedId);
       if (!selected || isDisabledPortfolio(selected)) {
         const firstAvailable = committee.portfolios.find((portfolio) => !isDisabledPortfolio(portfolio));
-        state.selectedId = firstAvailable ? firstAvailable.id : (committee.portfolios[0] ? committee.portfolios[0].id : null);
+        state.selectedId = firstAvailable ? firstAvailable.id : null;
       }
       renderFloor();
       renderPlacard({ animate: false });
@@ -2543,7 +2626,9 @@ const CONFIG = {
     state.query = "";
     const hasPortfolios = committee.portfolios.length > 0;
     const defaultPortfolio = hasPortfolios
-      ? committee.portfolios.find((p) => p.status === "available") || committee.portfolios[0] || null
+      ? committee.portfolios.find((p) => p.status === "available")
+        || committee.portfolios.find((p) => !isDisabledPortfolio(p))
+        || null
       : null;
     state.selectedId = defaultPortfolio ? defaultPortfolio.id : null;
 
@@ -2585,6 +2670,7 @@ const CONFIG = {
     $("#howItRuns").hidden = !hasPortfolios;
     $("#portfolioBrowser").hidden = !hasPortfolios;
     $("#pressCorps").hidden = hasPortfolios;
+    updateAvailabilityCounters();
     updateBlocLegend(committee);
 
     const search = $("#seatSearch");
@@ -2855,11 +2941,10 @@ const CONFIG = {
       const selected = portfolio.id === state.selectedId;
       const disabled = isDisabledPortfolio(portfolio);
       return `
-        <button class="seat-card seat-card--${portfolio.status}${selected ? " is-selected" : ""}" type="button" data-portfolio-id="${escapeHtml(portfolio.id)}" aria-pressed="${selected}"${disabled ? " disabled" : ""}>
-          <span class="seat-card__top"><span class="seat-card__code" aria-hidden="true">${escapeHtml(portfolio.code)}</span><span class="dot dot--${portfolio.status}" aria-hidden="true"></span></span>
+        <button class="seat-card seat-card--${portfolio.status}${selected ? " is-selected" : ""}" type="button" data-portfolio-id="${escapeHtml(portfolio.id)}" aria-pressed="${selected}" aria-label="${escapeHtml(portfolio.name)}${portfolio.bloc ? `, ${escapeHtml(portfolio.bloc)}` : ""} — ${escapeHtml(meta.label)}${disabled ? ", unavailable" : ", select portfolio"}"${disabled ? " disabled" : ""}>
+          <span class="seat-card__top"><span class="seat-card__code" aria-hidden="true">${escapeHtml(portfolio.code)}</span><span class="seat-card__status"><span class="dot dot--${portfolio.status}" aria-hidden="true"></span>${escapeHtml(meta.label)}</span></span>
           <span class="seat-card__name">${escapeHtml(portfolio.name)}</span>
           ${portfolio.bloc ? `<span class="seat-card__bloc">${escapeHtml(portfolio.bloc)}</span>` : ""}
-          <span class="seat-card__status">${escapeHtml(meta.label)}</span>
         </button>`;
     }).join("");
 
@@ -2872,6 +2957,7 @@ const CONFIG = {
     const visible = getVisiblePortfolios(committee);
     const filtered = state.status !== "all" || state.query.trim() !== "";
 
+    updateAvailabilityCounters();
     updateFilterCounts(committee);
     searchClear.hidden = state.query === "";
     resultSummary.textContent = filtered
