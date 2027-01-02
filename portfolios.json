@@ -1,6 +1,6 @@
 {
   "event": "ALMUN Intra MUN 2027",
-  "updatedAt": "2027-01-02T04:44:03.988Z",
+  "updatedAt": "2027-01-02T04:44:31.839Z",
   "committees": {
     "disec": {
       "code": "DISEC",
@@ -59,7 +59,7 @@
           "code": "CH",
           "name": "Switzerland",
           "bloc": "Pro-Treaty Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Switzerland will insist that international humanitarian law remain the foundation of any deal, and we will push for binding rules that keep deliberate human judgement in every use of lethal force."
         },
         {
