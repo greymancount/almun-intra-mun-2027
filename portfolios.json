@@ -1,6 +1,6 @@
 {
   "event": "ALMUN Intra MUN 2027",
-  "updatedAt": "2027-01-02T04:09:30.394Z",
+  "updatedAt": "2027-01-02T04:18:43.078Z",
   "committees": {
     "disec": {
       "code": "DISEC",
@@ -83,7 +83,7 @@
           "code": "UK",
           "name": "United Kingdom",
           "bloc": "Cautious Middle Bloc",
-          "status": "allotted",
+          "status": "available",
           "hook": "The United Kingdom comes to this floor with a practical test for every proposal — keep a human in the loop and make it verifiable — and we will support ambitious, implementable guardrails, not vague declarations."
         },
         {
@@ -91,7 +91,7 @@
           "code": "FR",
           "name": "France",
           "bloc": "Cautious Middle Bloc",
-          "status": "allotted",
+          "status": "available",
           "hook": "France believes Europe’s voice must be heard in the room where military AI is written, so we will push for a legally binding instrument with common definitions, meaningful human control, and clear accountability for lethal autonomous weapons."
         },
         {
@@ -115,7 +115,7 @@
           "code": "CA",
           "name": "Canada",
           "bloc": "Cautious Middle Bloc",
-          "status": "allotted",
+          "status": "available",
           "hook": "Canada will back a treaty with teeth — clear definitions, meaningful human control, and a verification regime — while insisting that allies and rivals alike are bound by the same rules."
         },
         {
@@ -123,7 +123,7 @@
           "code": "KR",
           "name": "Republic of Korea",
           "bloc": "Cautious Middle Bloc",
-          "status": "allotted",
+          "status": "available",
           "hook": "The Republic of Korea will back a practical, legally binding framework on military AI that keeps human control, prevents miscalculation, and avoids turning the floor into a platform for strategic rivalry."
         },
         {
