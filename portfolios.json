@@ -1,6 +1,6 @@
 {
   "event": "ALMUN Intra MUN 2027",
-  "updatedAt": "2027-01-02T04:37:31.322Z",
+  "updatedAt": "2027-01-02T04:37:46.190Z",
   "committees": {
     "disec": {
       "code": "DISEC",
@@ -51,7 +51,7 @@
           "code": "ID",
           "name": "Indonesia",
           "bloc": "Pro-Treaty Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Indonesia will speak for the Global South’s right to shape the rules it must live by, backing a UN-centred, legally binding framework that keeps meaningful human control over force and ensures fair access to peaceful technology."
         },
         {
@@ -59,7 +59,7 @@
           "code": "CH",
           "name": "Switzerland",
           "bloc": "Pro-Treaty Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Switzerland will insist that international humanitarian law remain the foundation of any deal, and we will push for binding rules that keep deliberate human judgement in every use of lethal force."
         },
         {
@@ -83,7 +83,7 @@
           "code": "UK",
           "name": "United Kingdom",
           "bloc": "Cautious Middle Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "The United Kingdom comes to this floor with a practical test for every proposal — keep a human in the loop and make it verifiable — and we will support ambitious, implementable guardrails, not vague declarations."
         },
         {
@@ -91,7 +91,7 @@
           "code": "FR",
           "name": "France",
           "bloc": "Cautious Middle Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "France believes Europe’s voice must be heard in the room where military AI is written, so we will push for a legally binding instrument with common definitions, meaningful human control, and clear accountability for lethal autonomous weapons."
         },
         {
@@ -115,7 +115,7 @@
           "code": "CA",
           "name": "Canada",
           "bloc": "Cautious Middle Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Canada will back a treaty with teeth — clear definitions, meaningful human control, and a verification regime — while insisting that allies and rivals alike are bound by the same rules."
         },
         {
@@ -123,7 +123,7 @@
           "code": "KR",
           "name": "Republic of Korea",
           "bloc": "Cautious Middle Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "The Republic of Korea will back a practical, legally binding framework on military AI that keeps human control, prevents miscalculation, and avoids turning the floor into a platform for strategic rivalry."
         },
         {
@@ -147,7 +147,7 @@
           "code": "PL",
           "name": "Poland",
           "bloc": "Cautious Middle Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Poland will support a strong, verifiable instrument on LAWS that keeps human command over lethal force and refuses to let technological gaps become a licence for impunity."
         },
         {
@@ -163,7 +163,7 @@
           "code": "TR",
           "name": "Türkiye",
           "bloc": "Cautious Middle Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Türkiye will defend the right of every state to modern defence capabilities while supporting a legally binding framework that keeps meaningful human control and closes the loopholes around fully autonomous systems."
         },
         {
