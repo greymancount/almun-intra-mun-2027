@@ -1,6 +1,6 @@
 {
   "event": "ALMUN Intra MUN 2027",
-  "updatedAt": "2027-01-02T04:46:23.581Z",
+  "updatedAt": "2027-01-02T05:20:04.313Z",
   "committees": {
     "disec": {
       "code": "DISEC",
@@ -503,7 +503,7 @@
           "code": "BJP",
           "name": "Narendra Modi (BJP) – Prime Minister · Lok Sabha, Varanasi",
           "bloc": "Government / NDA",
-          "status": "available",
+          "status": "allotted",
           "hook": "The BJP comes to this House with a clear mandate: implement the Delimitation Bill 2026 without further delay, finish the women’s reservation rollout, and let every citizen — North or South — see fair, transparent representation."
         },
         {
