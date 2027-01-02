@@ -1,6 +1,6 @@
 {
   "event": "ALMUN Intra MUN 2027",
-  "updatedAt": "2027-01-01T14:51:27.932Z",
+  "updatedAt": "2027-01-02T04:07:54.609Z",
   "committees": {
     "disec": {
       "code": "DISEC",
@@ -11,7 +11,7 @@
           "code": "BR",
           "name": "Brazil",
           "bloc": "Pro-Treaty Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Brazil will insist that the rules for military AI are written by the many, not the few, and we support a UN treaty with a strong human-control requirement and capacity-building for developing countries."
         },
         {
@@ -19,7 +19,7 @@
           "code": "ZA",
           "name": "South Africa",
           "bloc": "Pro-Treaty Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "South Africa will speak for Africa’s demand that the rules on LAWS be written multilaterally and implemented fairly, with human control at the centre and real capacity support for developing states."
         },
         {
