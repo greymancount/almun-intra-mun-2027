@@ -1,6 +1,6 @@
 {
   "event": "ALMUN Intra MUN 2027",
-  "updatedAt": "2027-01-02T04:39:19.261Z",
+  "updatedAt": "2027-01-02T04:43:42.488Z",
   "committees": {
     "disec": {
       "code": "DISEC",
@@ -11,7 +11,7 @@
           "code": "BR",
           "name": "Brazil",
           "bloc": "Pro-Treaty Bloc",
-          "status": "available",
+          "status": "allotted",
           "hook": "Brazil will insist that the rules for military AI are written by the many, not the few, and we support a UN treaty with a strong human-control requirement and capacity-building for developing countries."
         },
         {
